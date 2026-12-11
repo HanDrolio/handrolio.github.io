@@ -3,211 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WIZARDSPIRE: The Arcane Experiment — Voxel Living World</title>
-<style>
-:root{color-scheme:dark;--gold:#e6bc78;--muted:#a4a6b0;--ink:#11121a;--line:#47404b;--paper:#f4e5ce;--violet:#b88af4;--mint:#7fd9c4}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#101019;color:var(--paper);font:15px system-ui,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid #67606a;background:#24232d;transition:background .15s,border .15s,transform .12s}
-button:hover{background:#39313a;border-color:var(--gold)}
-button:disabled{opacity:.5;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-#app{max-width:1480px;margin:0 auto;height:100dvh;padding:10px 20px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;flex-wrap:wrap;flex-shrink:0}
-.brand{font:700 18px Georgia,serif;letter-spacing:.08em;color:var(--gold);display:flex;align-items:center;gap:8px}
-.badge{font:700 10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid #6c5360;background:#271e36;color:#d6bcff}
-.small{font:600 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.toolbar{display:flex;flex-wrap:wrap;gap:6px}
-.toolbar button{padding:5px 10px;border-radius:5px;font-size:12px}
-.toolbar button.dm-btn{border-color:#8a68c7;background:#2a203e;color:#e7d4ff}
-.toolbar button.dm-btn:hover{border-color:var(--gold);background:#3a2b54}
-.stage{position:relative;background:#191823;border:1px solid #6c5360;border-radius:12px;overflow:hidden;height:clamp(210px,34vh,370px);flex-shrink:0;box-shadow:0 10px 28px #0008}
-canvas{display:block;width:100%;height:100%}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 42%,#08071780 100%)}
-.scene-label{position:absolute;left:18px;top:14px;max-width:80%;text-shadow:0 2px 10px #000;pointer-events:none}
-.scene-label h2{font:700 clamp(16px,2.1vw,24px) Georgia;margin:3px 0;letter-spacing:.03em}
-.mode{color:var(--gold)}
-.stage-bottom{position:absolute;bottom:10px;left:18px;right:18px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
-.actor-label{font-weight:700;font-size:11px;letter-spacing:.11em;text-shadow:0 2px 8px #000;display:flex;gap:8px;align-items:center}
-.actor-label:before{content:"■";color:var(--gold)}
-.bg-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 10px;background:#171623;border:1px solid #3c3648;border-radius:8px;font-size:12px;flex-shrink:0}
-.bg-strip .bg-title{font:700 10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.bg-pill{background:#221f31;border:1px solid #524966;color:#dfd4f5;border-radius:999px;padding:3px 9px;font-size:12px}
-.bg-pill:hover{border-color:var(--gold);background:#332b47}
-.bg-pill span{color:var(--muted);font-style:italic}
-.mp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:5px 11px;background:linear-gradient(90deg,#1d1730,#161b29);border:1px solid #6b5399;border-radius:8px;font-size:12px;flex-shrink:0}
-.mp-left,.mp-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.mp-code{font:700 11px monospace;letter-spacing:.1em;padding:3px 8px;border-radius:5px;background:#2c2147;border:1px solid #9b7ad6;color:#f4e6ff}
-.mp-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#201d30;border:1px solid #4d4563;color:#cfc7e0;font-size:12px}
-.mp-chip.active{background:#3a285c;border-color:var(--gold);color:#fff2d1;font-weight:700;box-shadow:0 0 10px #e6bc7833}
-.mp-bar button{padding:3px 8px;border-radius:5px;font-size:11px}
-.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.mp-grid{grid-template-columns:1fr}}
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:10px;overflow:hidden}
-.panel{background:linear-gradient(150deg,#25232b,#191a23);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
-.story-panel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.party-hud{background:#151420;border:1px solid #5a4c6e;border-radius:7px;padding:6px 11px;font-size:13px;font-weight:600;color:#f3e4ff;margin-bottom:8px;letter-spacing:.02em;flex-shrink:0}
-.storyhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-shrink:0}
-.storyhead strong{color:var(--gold);letter-spacing:.12em;font-size:11px}
-.storyhead .head-actions{display:flex;gap:10px;align-items:center}
-.storyhead button{background:none;border:0;font-size:11px;color:var(--muted);padding:2px 4px}
-.storyhead button:hover{color:var(--gold);background:none}
-#story{font:16.5px/1.6 Georgia,serif;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;color:#f5e9d9;padding-right:6px;display:flex;flex-direction:column;gap:14px}
-.beat{white-space:pre-wrap;border-bottom:1px solid #352f42;padding-bottom:12px}
-.beat:last-child{border-bottom:0;padding-bottom:4px}
-.beat-action{font:600 12.5px system-ui,sans-serif;color:#d6bcff;background:#1e1930;border-left:3px solid var(--gold);padding:5px 10px;border-radius:0 6px 6px 0;margin-bottom:6px;white-space:pre-wrap}
-.beat-roll{display:inline-flex;align-items:center;gap:6px;font:700 11.5px system-ui,sans-serif;letter-spacing:.05em;padding:3px 9px;border-radius:6px;background:#141322;border:1px solid var(--roll-col,#e6bc78);color:var(--roll-col,#e6bc78);margin-bottom:7px}
-.beat-prose{white-space:pre-wrap}
-/* --- Pokémon Black & White 2 Inspired Tactical Battle Deck & Dark Souls Dice HUD --- */
-.dice-stage-pill{position:absolute;top:14px;right:16px;padding:6px 12px;border-radius:8px;background:rgba(15,14,26,.88);border:1.5px solid var(--roll-col,#e6bc78);color:var(--roll-col,#f4e5ce);font:700 12px system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 4px 18px #0009;pointer-events:none;transition:transform .2s ease,opacity .2s ease}
-.bw2-dock{background:linear-gradient(180deg,#202332,#131521);border:1px solid #4e5673;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 1px 0 #ffffff1a,0 4px 16px #0007}
-.bw2-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px}
-.bw2-head-left,.bw2-head-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.energy-bar{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:#0e1220;border:1px solid #38bdf866;font-weight:700;color:#7dd3fc;letter-spacing:.05em}
-.energy-pips{display:inline-flex;gap:3px}
-.energy-pip{width:14px;height:10px;border-radius:2px;transform:skewX(-18deg);background:#1e293b;border:1px solid #475569;transition:background .15s,box-shadow .15s}
-.energy-pip.on{background:linear-gradient(135deg,#38bdf8,#facc15);border-color:#fef08a;box-shadow:0 0 8px #38bdf8aa}
-.bw2-mini-btn{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;background:#1e2336;border:1px solid #536085;color:#dbe4ff}
-.bw2-mini-btn:hover:not(:disabled){background:#2d3652;border-color:var(--gold)}
-.bw2-mini-btn.recharge{border-color:#38bdf8;color:#bae6fd;background:#16263a}
-.bw2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.bw2-move{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:7px 10px 7px 13px;border-radius:7px;background:linear-gradient(180deg,#2b3042 0%,#1a1d2b 52%,#141622 100%);border:1.5px solid #4b5570;border-left:5px solid var(--el-col,#a855f7);text-align:left;box-shadow:inset 0 1px 0 #ffffff24,0 2px 6px #0006;transition:transform .12s,border-color .12s,box-shadow .12s,opacity .15s}
-.bw2-move:hover:not(:disabled){transform:translateY(-2px);border-color:var(--el-col,#facc15);box-shadow:inset 0 1px 0 #ffffff33,0 4px 12px #0009}
-.bw2-move:active:not(:disabled){transform:translateY(0)}
-.bw2-move.cant-afford{opacity:.42;filter:grayscale(.35)}
-.bw2-move-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
-.bw2-move-name{font:700 12.5px system-ui,sans-serif;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bw2-cost{font:800 10.5px system-ui,sans-serif;padding:1px 6px;border-radius:4px;background:#0d1424;border:1px solid #38bdf888;color:#7dd3fc;flex-shrink:0}
-.bw2-move-meta{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px}
-.bw2-type{font:800 9.5px system-ui,sans-serif;letter-spacing:.09em;padding:1px 6px;border-radius:3px;background:var(--el-col,#a855f7);color:#0b0c12;text-transform:uppercase}
-.bw2-bonus{font:700 10.5px monospace;color:#fde68a}
-.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:240px;overflow-y:auto;margin:8px 0;padding-right:4px}
-.deck-card-row{padding:7px 9px;border-radius:6px;background:#151624;border:1px solid #444963;border-left:4px solid var(--el-col,#a855f7);font-size:12px}
-.deck-card-row b{color:#f8fafc;display:flex;justify-content:space-between;gap:6px}
-.deck-card-row small{color:#a8adc0;display:block;margin-top:2px;font-size:11px}
-.ledger{min-height:0;overflow-y:auto;scrollbar-width:thin}
-.ledger h3{font:700 15px Georgia;margin:0 0 8px;color:var(--gold);letter-spacing:.04em}
-.ledger-sec{border-top:1px solid #393444;padding-top:7px;margin-top:7px;font-size:12px;line-height:1.45}
-.ledger-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.ledger-sec b{display:block;font:700 10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.ledger-list{margin:0;padding-left:15px;color:#e5d9ca}
-.ledger-list li{margin:2px 0}
-.composer-dock{flex-shrink:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
-#notice{color:#e8c486;font-size:11.5px;min-height:15px;padding:0 4px;display:flex;justify-content:space-between;align-items:center}
-#notice.thinking{color:#cfb3ff}
-.dm-bar{display:flex;gap:8px;align-items:flex-end;background:#171623;border:1px solid #6b5880;border-radius:14px;padding:7px 9px 7px 14px;box-shadow:0 6px 22px #0007;transition:border-color .15s,box-shadow .15s}
-.dm-bar:focus-within{border-color:var(--gold);box-shadow:0 6px 24px #0009,0 0 0 1px #e6bc7855}
-.dm-bar textarea{flex:1;background:transparent;color:var(--paper);border:0;outline:none;padding:5px 0;font:15px/1.4 system-ui,sans-serif;min-height:26px;max-height:100px;resize:none}
-.dm-bar textarea:focus-visible{outline:none}
-.dm-bar textarea::placeholder{color:#8c879d}
-.dm-bar button{padding:8px 18px;border-radius:10px;border-color:#9b7ad6;background:linear-gradient(135deg,#3e2b61,#271d3e);color:#f5ebff;font-weight:600;white-space:nowrap;flex-shrink:0}
-.dm-bar button:hover:not(:disabled){border-color:var(--gold);background:linear-gradient(135deg,#523a7e,#352852)}
-.title-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(90deg,#0d0a1a99,#0d0a1a44,#0d0a1a99);pointer-events:none;text-shadow:0 3px 9px #000}
-.title-card .eyebrow{font-size:11px;letter-spacing:.35em;color:#e2bc7d}
-.title-card h1{font:700 clamp(32px,6vw,72px)/.92 Georgia;margin:10px 0 8px;letter-spacing:-.04em;color:#fbe4b7}
-.title-card h1 em{display:block;font-size:.5em;letter-spacing:.08em;color:#df926e;font-style:normal;margin-top:8px}
-.title-card p{font:italic 15px Georgia;color:#fedcb6;max-width:560px;padding:0 16px;margin:4px 0 0}
-.title-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;flex-shrink:0}
-.title-actions button{padding:10px 20px;border-radius:8px;font-weight:600}
-.title-actions button.primary{border-color:#9b7ad6;background:linear-gradient(135deg,#352652,#241c38);color:#f3e7ff}
-.hidden{display:none!important}
-dialog{background:#201d2b;color:var(--paper);border:1px solid var(--gold);border-radius:10px;width:min(560px,92vw);padding:24px}
-dialog::backdrop{background:#000a}
-dialog h2{margin:0 0 12px;font:700 22px Georgia,serif;color:var(--gold)}
-dialog label{display:block;margin:12px 0 5px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-dialog input,dialog select,dialog textarea{width:100%;background:#14131e;color:var(--paper);border:1px solid #595264;border-radius:6px;padding:9px 11px;font:14px system-ui,sans-serif}
-dialog textarea{min-height:66px;resize:vertical}
-dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-dialog button{padding:8px 14px;border-radius:5px}
-dialog button.primary{border-color:#9b7ad6;background:#352652;color:#f3e7ff;font-weight:600}
-.dm-status{font-size:12px;padding:9px 11px;border-radius:6px;background:#161522;border:1px solid #454055;margin-bottom:10px;line-height:1.45}
-.dm-status.ok{border-color:#4b8f79;color:#a9ecd6}
-.dm-status.warn{border-color:#8a6b48;color:#f2d1a0}
-.chronicle-list{max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
-.chronicle-item{padding:8px 10px;border-radius:6px;background:#161522;border-left:3px solid var(--violet);font-size:13px;line-height:1.45}
-.chronicle-item b{color:var(--gold);display:block;font-size:11px;letter-spacing:.08em;margin-bottom:2px}
-.fallback{position:absolute;inset:0;display:grid;place-items:center;background:#171423;padding:30px;text-align:center;color:#e8bc7b}
-.mobile-only{display:none!important}
-.stage.collapsed{height:0!important;min-height:0!important;border:0;margin:0;opacity:0;pointer-events:none}
-@media(max-width:780px){
-.mobile-only{display:inline-flex!important}
-#app{padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:6px}
-header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
-.brand{font-size:14px;gap:6px}
-.brand .badge{display:none}
-.brand-sub{display:none}
-.toolbar{gap:5px;flex-wrap:nowrap}
-.toolbar .desk-btn{display:none}
-.toolbar.menu-open{position:fixed;top:48px;right:10px;z-index:40;background:#1d192c;border:1px solid var(--gold);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 30px #000c;min-width:165px}
-.toolbar.menu-open .desk-btn{display:block;width:100%;text-align:left;padding:8px 10px}
-.stage{height:clamp(135px,23vh,200px);border-radius:10px}
-.scene-label{left:12px;top:10px}
-.scene-label h2{font-size:16px}
-.stage-bottom{bottom:8px;left:12px;right:12px}
-.bg-strip,.mp-bar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 8px;gap:6px}
-.bg-strip::-webkit-scrollbar,.mp-bar::-webkit-scrollbar{display:none}
-#bgPills,.mp-left,.mp-right,#mpPlayersList{flex-wrap:nowrap!important;flex-shrink:0}
-.bg-pill,.mp-chip,.mp-code,.mp-bar button{white-space:nowrap;flex-shrink:0}
-.main{display:flex;flex-direction:column;flex:1;min-height:0}
-.ledger{display:none}
-.story-panel{flex:1;min-height:0;padding:9px 11px}
-.party-hud{font-size:12px;padding:5px 9px;margin-bottom:6px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.storyhead{margin-bottom:4px}
-#story{font-size:15.5px;line-height:1.55;min-height:110px;touch-action:pan-y}
-.bw2-dock{padding:5px 6px;gap:5px}
-.bw2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.bw2-move{padding:5px 7px 5px 10px}
-.bw2-move-name{font-size:11.5px}
-.dice-stage-pill{top:8px;right:8px;font-size:10.5px;padding:4px 8px}
-.dm-bar{padding:6px 8px 6px 12px;border-radius:12px}
-.dm-bar textarea{font-size:16px;min-height:24px;max-height:84px}
-.dm-bar button{padding:7px 14px;font-size:14px}
-}
-</style>
+<title>WIZARDSPIRE: The Arcane Experiment — Beta 0.1 (The Living World Update)</title>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div id="app">
   <header>
-    <div>
-      <div class="brand">WIZARDSPIRE <span class="badge" id="modeBadge">LIVING VOXEL WORLD</span></div>
-      <div class="small brand-sub">THE ARCANE EXPERIMENT · STREAMING GEMINI DM</div>
+    <div class="brand-wrap">
+      <div>
+        <div class="brand">✦ WIZARDSPIRE <span class="badge" id="modeBadge">BETA 0.1 · LIVING WORLD</span></div>
+        <div class="small brand-sub">THE ARCANE EXPERIMENT · CHIBI 3D DIORAMA &amp; GEMINI DM</div>
+      </div>
     </div>
     <div class="toolbar" id="toolbar">
-      <button id="mpBtn" class="dm-btn">Multiplayer</button>
-      <button id="mobLedgerBtn" class="mobile-only" title="Continuity Ledger">📜</button>
-      <button id="mobStageBtn" class="mobile-only" title="Toggle 3D View">🎥</button>
-      <button id="mobMenuBtn" class="mobile-only" title="Menu">☰</button>
-      <button id="dmSettings" class="dm-btn desk-btn">World Setup</button>
+      <button id="mpBtn" class="accent">👥 Multiplayer</button>
+      <button id="studioBtn" class="desk-btn">🎨 Character</button>
+      <button id="activitiesBtn" class="desk-btn">🎲 Activities</button>
+      <button id="mapBtn" class="desk-btn">🗺️ Map</button>
+      <button id="codexBtn" class="desk-btn">📖 Codex</button>
+      <button id="settingsBtn" class="accent desk-btn">⚙️ Settings</button>
       <button id="newRun" class="desk-btn">New World</button>
-      <button id="save" class="desk-btn">Export Save</button>
-      <button id="load" class="desk-btn">Load / Import</button>
-      <button id="fx" class="desk-btn">FX: Full</button>
-      <button id="help" class="desk-btn">?</button>
-      <button id="full" class="desk-btn">⛶</button>
+      <button id="save" class="desk-btn">Export</button>
+      <button id="load" class="desk-btn">Load</button>
+      <button id="cinematicBtn" class="desk-btn" title="Fullscreen Cinematic 3D Mode">⛶</button>
+      <button id="mobCodexBtn" class="mobile-only" title="Codex &amp; Ledger">📖</button>
+      <button id="mobStageBtn" class="mobile-only" title="Toggle 3D Stage">🎥</button>
+      <button id="mobMenuBtn" class="mobile-only" title="Menu">☰</button>
     </div>
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="world" aria-label="Procedural 3D voxel living world"></canvas>
+    <canvas id="world" aria-label="Stylized 3D chibi fantasy diorama"></canvas>
     <div class="vignette"></div>
     <div class="scene-label hidden" id="sceneLabel">
-      <div class="small mode" id="chapter">LOCATION</div>
-      <h2 id="location"></h2>
+      <div class="small mode" id="chapter">DUSK · TAVERN</div>
+      <h2 id="location">The Bent Wand Tavern</h2>
     </div>
-    <div class="dice-stage-pill hidden" id="diceStagePill">🎲 d20</div>
+    <div class="stage-top-right">
+      <div class="dice-stage-pill hidden" id="diceStagePill">🐍 d20</div>
+      <div class="cam-pills hidden" id="camPills">
+        <button type="button" data-cam="establishing" class="active">Wide</button>
+        <button type="button" data-cam="closeup">Close</button>
+        <button type="button" data-cam="duel">Duel</button>
+        <button type="button" data-cam="overhead">Top</button>
+        <button type="button" data-cam="orbit">Orbit</button>
+      </div>
+    </div>
     <div class="stage-bottom">
       <div class="actor-label hidden" id="actor">ROOK</div>
     </div>
     <div class="title-card" id="titleCard">
-      <div class="eyebrow">LIVING PROCEDURAL VOXEL WORLD</div>
+      <div class="eyebrow">BETA 0.1 — THE LIVING WORLD UPDATE</div>
       <h1>Wizardspire<em>THE ARCANE EXPERIMENT</em></h1>
-      <p>Play Move Cards with 3/3 Energy or type anything to fight—every turn obeys a brutal Dark Souls Python d20 roll.</p>
+      <p>A stylized 3D chibi fantasy sandbox powered by Gemini, Python Dark Souls dice, 13 schools of magic, sandbox activities, and live multiplayer.</p>
     </div>
   </div>
 
   <div class="bg-strip hidden" id="bgStrip">
-    <span class="bg-title">In the background:</span>
-    <div id="bgPills" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <span class="bg-title">Nearby:</span>
+    <div id="bgPills" style="display:flex;flex-wrap:wrap;gap:5px"></div>
   </div>
 
   <div class="mp-bar hidden" id="mpBar">
@@ -217,43 +71,51 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
       <div id="mpPlayersList" style="display:flex;flex-wrap:wrap;gap:5px"></div>
     </div>
     <div class="mp-right">
+      <button type="button" id="mpVoteStartBtn">🗳️ Vote</button>
       <button type="button" id="mpModeBtn" class="hidden">Mode: Take Turns</button>
-      <button type="button" id="mpSkipBtn" class="hidden">Skip Turn ⏭</button>
-      <button type="button" id="mpLeaveBtn">Leave Room</button>
+      <button type="button" id="mpSkipBtn" class="hidden">Skip ⏭</button>
+      <button type="button" id="mpLeaveBtn">Leave</button>
     </div>
   </div>
 
+  <div class="vote-bar hidden" id="voteBar">
+    <span id="votePrompt">🗳️ Group Vote</span>
+    <div id="voteOptions" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  </div>
+
   <div class="title-actions" id="titleActions">
-    <button id="startFreshBtn" class="primary">Enter the Living World</button>
-    <button id="joinTitleBtn">Multiplayer Room</button>
-    <button id="resumeBtn" class="hidden">Resume Last Campaign</button>
+    <button id="startFreshBtn" class="primary">✦ Enter the Living World</button>
+    <button id="joinTitleBtn">👥 Multiplayer Room</button>
+    <button id="studioTitleBtn">🎨 Customize Character</button>
+    <button id="resumeBtn" class="hidden">↺ Resume Campaign</button>
   </div>
 
   <div class="main">
     <div class="panel story-panel">
       <div class="party-hud hidden" id="partyHud">🔮 PARTY | 🧙 Rook · Wizard</div>
       <div class="storyhead">
-        <strong id="transmission">NARRATION</strong>
+        <strong id="transmission">LIVING CHRONICLE</strong>
         <div class="head-actions">
-          <button id="chronicleBtn" class="hidden">CHRONICLE</button>
+          <button id="audioMuteBtn" title="Toggle Audio">🔊 Sound</button>
+          <button id="openActivitiesMini">🎲 Activities</button>
+          <button id="openMapMini">🗺️ Map</button>
         </div>
       </div>
       <div id="story" tabindex="0"></div>
     </div>
 
     <aside class="panel ledger">
-      <h3>Continuity Ledger</h3>
+      <div class="ledger-head">
+        <h3>Continuity Ledger</h3>
+        <button id="openCodexSide" style="padding:2px 7px;font-size:11px;border-radius:5px">Full Codex</button>
+      </div>
       <div class="ledger-sec">
-        <b>Location &amp; Time</b>
+        <b>Location &amp; Weather</b>
         <div id="ledgerLoc">—</div>
       </div>
       <div class="ledger-sec">
-        <b>Party</b>
-        <ul class="ledger-list" id="ledgerParty"><li>Solo — waiting to begin</li></ul>
-      </div>
-      <div class="ledger-sec">
-        <b>Possessions &amp; Gold</b>
-        <div id="ledgerGold" style="color:#e6bc78;margin-bottom:3px"></div>
+        <b>Gold &amp; Possessions</b>
+        <div id="ledgerGold" style="color:var(--brass);font-weight:600;margin-bottom:2px"></div>
         <ul class="ledger-list" id="ledgerItems"><li>—</li></ul>
       </div>
       <div class="ledger-sec">
@@ -261,12 +123,12 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
         <div id="ledgerWanted" style="color:#a9ecd6">Clean</div>
       </div>
       <div class="ledger-sec">
-        <b>Factions</b>
+        <b>Factions &amp; Quests</b>
         <ul class="ledger-list" id="ledgerFactions"><li>—</li></ul>
       </div>
       <div class="ledger-sec">
         <b>Threads &amp; Condition</b>
-        <div id="ledgerInjuries" style="color:#f3a8b0;margin-bottom:3px"></div>
+        <div id="ledgerInjuries" style="color:#f3a8b0;margin-bottom:2px"></div>
         <ul class="ledger-list" id="ledgerThreads"><li>—</li></ul>
       </div>
     </aside>
@@ -276,17 +138,15 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
     <div class="bw2-dock hidden" id="bw2Dock">
       <div class="bw2-head">
         <div class="bw2-head-left">
-          <div class="energy-bar" id="energyBar">
+          <div class="energy-bar">
             <span>⚡ ENERGY</span>
-            <span class="energy-pips" id="energyPips">
-              <span class="energy-pip on"></span><span class="energy-pip on"></span><span class="energy-pip on"></span>
-            </span>
+            <span class="energy-pips" id="energyPips"><span class="energy-pip on"></span><span class="energy-pip on"></span><span class="energy-pip on"></span></span>
             <span id="energyText">3/3</span>
           </div>
-          <span id="lastRollMini" style="font:700 11px system-ui,sans-serif;color:#a4a6b0">🎲 Python Dark Souls d20</span>
+          <span id="lastRollMini" style="font:700 11px system-ui,sans-serif;color:var(--muted)">🐍 Python Dark Souls d20</span>
         </div>
         <div class="bw2-head-right">
-          <button type="button" class="bw2-mini-btn recharge" id="rechargeBtn" title="Refill 3/3 Energy & draw 4 fresh moves">⚡ Recharge 3/3</button>
+          <button type="button" class="bw2-mini-btn recharge" id="rechargeBtn">⚡ Recharge 3/3</button>
           <button type="button" class="bw2-mini-btn" id="deckBtn">🃏 Deck (<span id="deckCount">12</span>)</button>
           <button type="button" class="bw2-mini-btn" id="toggleMovesBtn">Hide Moves ▾</button>
         </div>
@@ -295,7 +155,7 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
     </div>
     <div id="notice" role="status"></div>
     <form class="dm-bar hidden" id="dmForm">
-      <textarea id="dmInput" rows="1" placeholder="Click a Move Card above OR type anything to fight / talk… (Enter to send)"></textarea>
+      <textarea id="dmInput" rows="1" placeholder="Click a Move Card above OR type anything — explore, socialize, craft, cast, or fight…"></textarea>
       <button type="submit" id="dmActBtn">Send ↵</button>
     </form>
   </div>
@@ -303,90 +163,126 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
 
 <input type="file" id="importFile" accept=".json,application/json" class="hidden">
 
-<dialog id="helpDialog">
-  <h2>WIZARDSPIRE: How it plays</h2>
-  <p><b>Dark Souls Python Dice &amp; 3/3 Energy Deck:</b> Every action triggers a real server-side Python d20 roll with brutal Dark Souls odds (you fail more than you win—so earned victories and crits hit hard!). Pick from 4 Move Cards in your Pokémon BW2 battle bar (spending 0–3 Energy for dice bonuses), click <b>⚡ Recharge 3/3</b> to refill &amp; redraw, forge custom cards in <b>🃏 Deck</b>, or just type anything free-form!</p>
-  <p><b>Stable 3D Voxel World &amp; Background Life:</b> Your 3D voxel environment stays steady until you actually travel to a new location. Up to 4 foreground NPCs can stand onstage with you at once, while ambient NPCs move around in the background—click one or mention them in text to draw them into the scene!</p>
-  <p><b>Fight Anyone &amp; Live 3D VFX:</b> You can duel, ambush, cast wild spells at, or throw hands with anyone—foreground or background NPCs alike—with live 3D voxel spell &amp; combat animations and zero screen shake.</p>
-  <p><b>Controls &amp; Saves:</b> Drag the 3D scene to orbit smoothly · <b>F2</b> Reduced FX · <b>Esc</b> Title · Auto-saves every turn + portable JSON Export/Import.</p>
-  <div class="row"><button id="closeHelp">Back to world</button></div>
-</dialog>
-
-<dialog id="dmDialog">
-  <h2>World &amp; Gemini DM Setup</h2>
-  <div id="dmStatus" class="dm-status">Checking connection…</div>
-
-  <label for="dmModel">Gemini Model</label>
-  <select id="dmModel">
-    <option value="gemini-4-hydrogen">gemini-4-hydrogen (Recommended — fast streaming &amp; rich prose)</option>
-    <option value="gemini-4-neon">gemini-4-neon (Deeper world-building &amp; improv)</option>
-    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra-fast, lowest cost)</option>
-  </select>
-
-  <div id="apiKeyWrap">
-    <label for="dmApiKey">Gemini API Key (Browser-Direct Fallback — session only)</label>
-    <input id="dmApiKey" type="password" placeholder="AIza… (not needed when running play.bat with .env)">
+<!-- Character Studio Dialog -->
+<dialog id="studioDialog">
+  <h2>🎨 Chibi Character Studio</h2>
+  <div class="dm-status ok">Customize your 3D chibi avatar — changes update live onstage and sync in multiplayer!</div>
+  <div class="grid-2">
+    <div>
+      <label for="stName">Name</label>
+      <input id="stName" value="Rook" maxlength="24">
+    </div>
+    <div>
+      <label for="stEmoji">Emoji &amp; Title</label>
+      <div style="display:flex;gap:6px">
+        <input id="stEmoji" value="🧙" maxlength="4" style="width:54px;text-align:center">
+        <input id="stTitle" value="Wizard" maxlength="24">
+      </div>
+    </div>
   </div>
-
-  <label for="dmHook">Character / Opening Scene Details (Optional — used when starting a New World)</label>
-  <textarea id="dmHook" placeholder="Leave blank to start in Magic Town as Rook—or enter your own character name, emoji, role, or starting place!"></textarea>
-
+  <div class="grid-3">
+    <div>
+      <label for="stArchetype">Race / Archetype</label>
+      <select id="stArchetype"></select>
+    </div>
+    <div>
+      <label for="stHair">Hairstyle</label>
+      <select id="stHair"></select>
+    </div>
+    <div>
+      <label for="stHat">Hat / Headgear</label>
+      <select id="stHat"></select>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div>
+      <label for="stAccessory">Accessory / Wings</label>
+      <select id="stAccessory"></select>
+    </div>
+    <div>
+      <label for="stWeapon">Held Weapon / Prop</label>
+      <select id="stWeapon"></select>
+    </div>
+    <div>
+      <label for="stOutfitColor">Outfit &amp; Hair Color</label>
+      <div style="display:flex;gap:6px">
+        <input id="stOutfitColor" type="color" value="#54408c" style="height:36px;padding:2px">
+        <input id="stHairColor" type="color" value="#30283d" style="height:36px;padding:2px">
+      </div>
+    </div>
+  </div>
+  <label>Skin Tone</label>
+  <div class="swatch-row" id="stSkinSwatches"></div>
   <div class="row">
-    <button type="button" id="closeDm">Close</button>
-    <button type="button" id="saveDmStart" class="primary">Save &amp; Start New World</button>
+    <button type="button" id="closeStudio">Cancel</button>
+    <button type="button" id="applyStudioBtn" class="primary">✦ Apply to 3D Chibi</button>
   </div>
 </dialog>
 
-<dialog id="chronicleDialog">
-  <h2>Campaign Chronicle</h2>
-  <div id="chronicleList" class="chronicle-list"></div>
-  <div class="row"><button id="closeChronicle">Close</button></div>
+<!-- Sandbox Activities Dialog -->
+<dialog id="activitiesDialog">
+  <h2>🎲 Living World Sandbox Activities</h2>
+  <div id="activityOutput" class="dm-status">Pick an activity — resolved deterministically by Python (fictional gold, loot &amp; spell discoveries)!</div>
+  <div class="card-list" id="activitiesGrid"></div>
+  <div class="row">
+    <button type="button" id="weaveActivityBtn" class="hidden primary">✦ Narrate Result in Story</button>
+    <button type="button" id="closeActivities">Close</button>
+  </div>
 </dialog>
 
-<dialog id="ledgerDialog">
-  <h2>Continuity Ledger</h2>
-  <div id="mobLedgerBody" style="max-height:65vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
-  <div class="row"><button id="closeLedger">Close</button></div>
+<!-- Interactive World Map Dialog -->
+<dialog id="mapDialog">
+  <h2>🗺️ Discovered World Map</h2>
+  <div class="dm-status">Click any discovered realm pin to travel there, or type a brand-new destination below.</div>
+  <div class="map-canvas" id="worldMapCanvas"></div>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <input id="travelDestInput" placeholder="e.g. Enchanted Forest, Pirate Ship, Wizard Tower, Snowy Peaks…">
+    <button type="button" id="travelGoBtn" class="primary" style="white-space:nowrap">Travel →</button>
+  </div>
+  <div class="row"><button type="button" id="closeMap">Close</button></div>
 </dialog>
 
+<!-- Full World Codex (Inventory, Quests, Living NPCs, Chronicle) -->
+<dialog id="codexDialog">
+  <h2>📖 World Codex &amp; Journal</h2>
+  <div class="tabs" id="codexTabs">
+    <button type="button" data-tab="inv" class="active">🎒 Inventory</button>
+    <button type="button" data-tab="quests">📜 Quests &amp; Business</button>
+    <button type="button" data-tab="npcs">🤝 Living NPCs</button>
+    <button type="button" data-tab="chronicle">📖 Chronicle</button>
+  </div>
+  <div id="codexBody"></div>
+  <div class="row"><button type="button" id="closeCodex">Close</button></div>
+</dialog>
+
+<!-- Arcane Move Deck & Forge Dialog -->
 <dialog id="deckDialog">
   <h2>🃏 Arcane Move Deck</h2>
   <div id="deckSummary" class="dm-status ok">Hand: 4 · Draw Pile: 8 · Discard: 0</div>
-  <div class="deck-grid" id="deckCardList"></div>
-  <div style="border-top:1px solid #47404b;margin-top:10px;padding-top:8px">
-    <strong style="color:var(--gold);font-size:12px;letter-spacing:.08em">FORGE CUSTOM MOVE CARD</strong>
-    <div class="mp-grid">
+  <div class="card-list" id="deckCardList"></div>
+  <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px">
+    <strong style="color:var(--brass);font-size:11.5px;letter-spacing:.08em">FORGE CUSTOM MOVE CARD</strong>
+    <div class="grid-2">
+      <div><label for="newCardName">Move Name</label><input id="newCardName" maxlength="28" placeholder="e.g. Starfall Barrage"></div>
       <div>
-        <label for="newCardName">Move Name</label>
-        <input id="newCardName" maxlength="28" placeholder="e.g. Cursed Glock Barrage">
-      </div>
-      <div>
-        <label for="newCardEl">Element &amp; Cost</label>
+        <label for="newCardEl">Magic School &amp; Cost</label>
         <div style="display:flex;gap:6px">
           <select id="newCardEl">
-            <option value="FIRE">FIRE</option>
-            <option value="VOLT">VOLT</option>
-            <option value="ICE">ICE</option>
-            <option value="DARK">DARK</option>
-            <option value="ARCANE">ARCANE</option>
-            <option value="STRIKE">STRIKE</option>
-            <option value="GUARD">GUARD</option>
-            <option value="CHAOS">CHAOS</option>
-            <option value="SWARM">SWARM</option>
-            <option value="LIFE">LIFE</option>
-            <option value="TRICK">TRICK</option>
+            <option value="FIRE">FIRE</option><option value="WATER">WATER</option><option value="ICE">ICE</option>
+            <option value="EARTH">EARTH</option><option value="NATURE">NATURE</option><option value="WIND">WIND</option>
+            <option value="VOLT">VOLT</option><option value="ARCANE">ARCANE</option><option value="COSMIC">COSMIC</option>
+            <option value="SHADOW">SHADOW</option><option value="HOLY">HOLY</option><option value="SOUND">SOUND</option>
+            <option value="CHAOS">CHAOS</option><option value="STRIKE">STRIKE</option><option value="GUARD">GUARD</option>
           </select>
-          <select id="newCardCost" style="width:92px">
-            <option value="0">0⚡ (+0)</option>
-            <option value="1" selected>1⚡ (+1)</option>
-            <option value="2">2⚡ (+2)</option>
-            <option value="3">3⚡ (+4)</option>
+          <select id="newCardCost" style="width:94px">
+            <option value="0">0⚡ (+0)</option><option value="1" selected>1⚡ (+1)</option>
+            <option value="2">2⚡ (+2)</option><option value="3">3⚡ (+4)</option>
           </select>
         </div>
       </div>
     </div>
-    <label for="newCardDesc">Move Flavor / Effect</label>
-    <input id="newCardDesc" maxlength="90" placeholder="What happens when you unleash this move?">
+    <label for="newCardDesc">Effect Description</label>
+    <input id="newCardDesc" maxlength="90" placeholder="Describe what happens when unleashed…">
   </div>
   <div class="row">
     <button type="button" id="forgeCardBtn" class="primary">+ Add to Deck</button>
@@ -394,62 +290,26 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
   </div>
 </dialog>
 
+<!-- Multiplayer Party Lobby Dialog -->
 <dialog id="mpDialog">
-  <h2>Multiplayer Party Room (P2P)</h2>
-  <div id="mpStatus" class="dm-status">Play turn-by-turn with up to 4 friends right on GitHub Pages—only the Host needs a Gemini API key!</div>
-
-  <div class="mp-grid">
-    <div>
-      <label for="mpCharName">Your Character Name</label>
-      <input id="mpCharName" value="Rook" maxlength="24" placeholder="e.g. Rook, Alex, Lyra">
-    </div>
+  <h2>👥 Multiplayer Party Lobby (P2P + Host Sync)</h2>
+  <div id="mpStatus" class="dm-status">Play together with up to 4 friends — share your Room Code or handrolio.github.io invite link! Only the Host uses a Gemini API key.</div>
+  <div class="grid-2">
+    <div><label for="mpCharName">Character Name</label><input id="mpCharName" value="Rook" maxlength="24"></div>
     <div>
       <label for="mpCharEmoji">Emoji &amp; Role</label>
       <div style="display:flex;gap:6px">
-        <input id="mpCharEmoji" value="🧙" maxlength="4" style="width:54px;text-align:center">
-        <input id="mpCharTitle" value="Wizard" maxlength="24" placeholder="Rogue, Mage…">
+        <input id="mpCharEmoji" value="🧙" maxlength="4" style="width:52px;text-align:center">
+        <input id="mpCharTitle" value="Wizard" maxlength="24">
       </div>
     </div>
   </div>
-
-  <div class="mp-grid">
-    <div>
-      <label for="mpCharLook">3D Voxel Race / Look</label>
-      <select id="mpCharLook">
-        <option value="rook">Wizard Hat &amp; Staff</option>
-        <option value="demon">Demon (Horns &amp; Wings)</option>
-        <option value="fairy">Fairy / Sprite (Hovering)</option>
-        <option value="goblin">Goblin</option>
-        <option value="skeleton">Skeleton / Lich</option>
-        <option value="angel">Angel / Seraph</option>
-        <option value="ghost">Ghost / Phantom</option>
-        <option value="golem">Stone / Iron Golem</option>
-        <option value="knight">Armored Knight</option>
-        <option value="guard">Wizard Cop (Visor)</option>
-        <option value="cultist">Hooded Cultist</option>
-        <option value="jester">Chaos Jester</option>
-        <option value="ratfolk">Ratfolk</option>
-        <option value="vesper">Horned Arcane Duelist</option>
-        <option value="moss">Ranger / Rogue</option>
-        <option value="quill">Scholar / Alchemist</option>
-        <option value="brunna">Brawler / Tavern Boss</option>
-        <option value="ogre">Heavy Ogre / Orc</option>
-        <option value="null">Masked Phantom</option>
-        <option value="dragon">Mini Dragon</option>
-        <option value="cat">Arcane Cat</option>
-        <option value="wolf">Dire Wolf</option>
-        <option value="slime">Slime Cube</option>
-      </select>
-    </div>
-    <div>
-      <label for="mpCharColor">Coat Color</label>
-      <input id="mpCharColor" type="color" value="#4c3d80" style="height:39px;padding:3px">
-    </div>
+  <div class="grid-2">
+    <div><label for="mpCharLook">3D Chibi Archetype</label><select id="mpCharLook"></select></div>
+    <div><label for="mpCharColor">Outfit Color</label><input id="mpCharColor" type="color" value="#54408c" style="height:36px;padding:2px"></div>
   </div>
-
-  <label for="mpRoomCode">Join Existing Room Code (leave blank to Host your own)</label>
+  <label for="mpRoomCode">Join Existing Room Code (leave blank to Host)</label>
   <input id="mpRoomCode" placeholder="e.g. WIZ-4821">
-
   <div class="row">
     <button type="button" id="closeMp">Close</button>
     <button type="button" id="mpJoinBtn">Join Room</button>
@@ -458,2784 +318,78 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
   </div>
 </dialog>
 
+<!-- Settings, Audio, Graphics & World Setup Dialog -->
+<dialog id="settingsDialog">
+  <h2>⚙️ Settings &amp; World Configuration</h2>
+  <div id="dmStatus" class="dm-status">Checking connection…</div>
+  <div class="grid-2">
+    <div>
+      <label for="dmModel">Gemini Model</label>
+      <select id="dmModel">
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen (Fast Streaming)</option>
+        <option value="gemini-4-neon">gemini-4-neon (Deepest Storytelling)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Ultra-Fast)</option>
+      </select>
+    </div>
+    <div>
+      <label for="setDifficulty">Dice Difficulty</label>
+      <select id="setDifficulty">
+        <option value="dark_souls">Dark Souls (Brutal — Earned Wins)</option>
+        <option value="standard">Standard Fantasy</option>
+        <option value="story">Story Sandbox (Forgiving)</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <label for="setTone">Campaign Tone</label>
+      <select id="setTone">
+        <option value="whimsical_grit">Whimsical Grit (Default)</option>
+        <option value="dark_fantasy">Dark Fantasy / Outlaw</option>
+        <option value="chaotic_comedy">Chaotic Comedy</option>
+        <option value="cozy_slice_of_life">Cozy Tavern &amp; Slice of Life</option>
+        <option value="arcane_mystery">Arcane Detective Mystery</option>
+      </select>
+    </div>
+    <div>
+      <label for="setQuality">3D Graphics Preset</label>
+      <select id="setQuality">
+        <option value="low">Low (Mobile Battery)</option>
+        <option value="medium">Medium</option>
+        <option value="high" selected>High (Cel Outlines + Shadows)</option>
+        <option value="ultra">Ultra (2K Shadows + Full FX)</option>
+      </select>
+    </div>
+  </div>
+  <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#141323;border:1px solid #3f3854">
+    <strong style="font-size:11px;letter-spacing:.1em;color:var(--brass)">AUDIO MIXER (PROCEDURAL WEB AUDIO)</strong>
+    <div class="slider-row"><span>Master</span><input type="range" id="volMaster" min="0" max="100" value="45"><span id="volMasterTxt">45%</span></div>
+    <div class="slider-row"><span>Music</span><input type="range" id="volMusic" min="0" max="100" value="35"><span id="volMusicTxt">35%</span></div>
+    <div class="slider-row"><span>Ambience</span><input type="range" id="volAmb" min="0" max="100" value="40"><span id="volAmbTxt">40%</span></div>
+    <div class="slider-row"><span>SFX &amp; Dice</span><input type="range" id="volSfx" min="0" max="100" value="65"><span id="volSfxTxt">65%</span></div>
+  </div>
+  <label style="display:flex;align-items:center;gap:8px;text-transform:none;cursor:pointer;margin-top:10px">
+    <input type="checkbox" id="setCrt" style="width:auto"> Enable Optional Retro CRT Scanline Overlay
+  </label>
+  <div id="apiKeyWrap">
+    <label for="dmApiKey">Browser-Direct Gemini API Key (only needed if not running play.bat)</label>
+    <input id="dmApiKey" type="password" placeholder="AIza… (session only, never saved to GitHub)">
+  </div>
+  <label for="dmHook">Custom Opening Scene / Character Hook (for New World)</label>
+  <textarea id="dmHook" rows="2" placeholder="Leave blank for Magic Town's Bent Wand Tavern—or describe any starting world!"></textarea>
+  <div class="row">
+    <button type="button" id="closeSettings">Save &amp; Close</button>
+    <button type="button" id="saveDmStart" class="primary">Save &amp; Start New World</button>
+  </div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="./three.min.js"></script>
-<script>
-// --- Browser-direct fallback prompt (matches server.py) ---
-const DM_SYSTEM_INSTRUCTION = `# WIZARDSPIRE: The Arcane Experiment (Magic Town Living Voxel World)
-You simulate a fictional living world. The player can type anything in ordinary language.
-- NEVER offer multiple choices, suggested actions, numbered options, slash commands, action buttons, or habitual closing questions.
-- NEVER decide the protagonist's voluntary speech, feelings, or actions.
-- OPEN COMBAT & OUTLAW CHAOS: The player can be a hero, thief, murderer, or arcane outlaw and can fight, ambush, or cast spells at ANYONE (including background NPCs—pull them into foreground npcs!). Never scold or block; crimes/murders escalate qualitative ledger.wanted ("Clean", "Watched", "Wanted — Wizard Cops patrolling", "Infamous — Arcane Marshals on sight") and send Wizard Cops (role: "guard") hunting them. Keep violence cinematic (no ultra-graphic gore) and handle adult romance/sex with smooth fade-to-black cuts.
-- Begin EVERY prose response with a compact Party HUD line: **🔮 PARTY | 🧙 Rook · Wizard** (add companions only when established in play).
-- NO meters or numerical stats anywhere (no HP, MP, XP, damage, cooldowns, rounds, or turn-based combat). Fail forward always; no game overs.
-- Write 150-260 words of rich sensory prose and natural dialogue. End on an organic beat. Accept 4th-wall breaks, arcane jank, time skips, and world-building inside the fiction.
-- At the very end after a blank line, append ONE JSON object wrapped in <<<STATE>>> and <<<END>>> with keys: party (emoji, name, role, look, color, held_item), location, time, location_changed (true ONLY on Turn 1 or when moving to a new location), world_gen (seed, terrain, sky_color, block_primary, block_secondary, accent_color, structures, weather: none/rain/snow/embers/fireflies/toxic_spores/ash, glitch_decor), npcs (0-4 foreground NPCs with name, role from rook/brunna/quill/moss/ogre/guard/vesper/null/goblin/skeleton/demon/angel/ghost/golem/knight/cultist/jester/ratfolk/fairy/cat/wolf/dragon/slime/bee_swarm/mimic/eyeball, color, scale 0.60-0.92, stance, held_item from none/staff/wand/sword/axe/pistol/spellbook/shield/potion/chains/mug), background_npcs (2-4 ambient NPCs/creatures with name, activity, role, color), action_fx (1-3 dramatic 3D VFX beats with type from melee_clash/fireball/lightning/arcane_beam/ice_shard/shadow_slash/telekinesis/shield_block/heal_aura/teleport_blink/summon/explosion/flourish/chaos_glitch/swarm/bullet_barrage/toxic_cloud/meteor/time_rewind/portal_rift, actor, target, color), ledger (possessions, gold, wanted, factions: [{name, standing}], threads, injuries), recap_line.`;
-
-// --- Smooth, Shake-Free Procedural Voxel 3D Renderer ---
-const $ = id => document.getElementById(id), TAU = Math.PI * 2;
-const canvas = $('world');
-let orbit = 0, dragX = null;
-canvas.style.touchAction = 'pan-y';
-canvas.addEventListener('pointerdown', e => { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (dragX !== null) { orbit = Math.max(-2.6, Math.min(2.6, orbit + (e.clientX - dragX) * .014)); dragX = e.clientX; } });
-canvas.addEventListener('pointerup', () => dragX = null);
-canvas.addEventListener('pointercancel', () => dragX = null);
-
-let staticGroup, renderer, stage3d, cam3d, keyLight, fillLight, hemisphere, glowLights = [], pool = [], cursor = 0, gradient, voxelTex, glowTex;
-const mats = new Map();
-const identity = () => [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-function mul(a, b) { let c = Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) c[i*4+j] += a[k*4+j] * b[i*4+k]; return c; }
-function transform(x=0, y=0, z=0, sx=1, sy=1, sz=1, rx=0, ry=0, rz=0) {
-  let a = identity(); a[12] = x; a[13] = y; a[14] = z;
-  let c = Math.cos(rx), s = Math.sin(rx); a = mul(a, [1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);
-  c = Math.cos(ry); s = Math.sin(ry); a = mul(a, [c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);
-  c = Math.cos(rz); s = Math.sin(rz); a = mul(a, [c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]);
-  return mul(a, [sx,0,0,0,0,sy,0,0,0,0,sz,0,0,0,0,1]);
-}
-const sub = (a, b) => a.map((x, i) => x - b[i]), cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], norm = a => { let l = Math.hypot(...a) || 1; return a.map(x => x / l); };
-function safeHex(hex, fallback) { return (typeof hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(hex.trim())) ? hex.trim() : fallback; }
-function rgb(hex) { let h = safeHex(hex, '#6c5ce7'), n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
-function shadeHex(hex, f) {
-  let [r, g, b] = rgb(hex).map(v => Math.max(0, Math.min(255, Math.round(v * 255 * f))));
-  return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
-}
-
-function mulberry32(seed) {
-  let a = (seed | 0) || 1337;
-  return function() {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function hash2(x, z, seed) {
-  let h = Math.imul(x, 374761393) + Math.imul(z, 668265263) + Math.imul(seed, 1442695041);
-  h = (h ^ (h >>> 13)) * 1274126177;
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-function noise2d(x, z, seed) {
-  let xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi;
-  let u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
-  let a = hash2(xi, zi, seed), b = hash2(xi + 1, zi, seed), c = hash2(xi, zi + 1, seed), d = hash2(xi + 1, zi + 1, seed);
-  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
-}
-
-let meshes = {}, world = [], actors = [], bgActors = [], particles = [], animProps = [], vfxEffects = [], vfxSparks = [], palette = {};
-let currentAccentHex = '#e8b976', activeWorldKey = '', renderOK = false, t0 = performance.now(), lastFrameNow = t0;
-
-function mesh(name, verts) {
-  let g = new THREE.BufferGeometry(); let p = [], n = [];
-  for (let i = 0; i < verts.length; i += 6) { p.push(...verts.slice(i, i + 3)); n.push(...verts.slice(i + 3, i + 6)); }
-  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3));
-  g.computeBoundingSphere(); meshes[name] = g;
-}
-function tri(arr, a, b, c, na, nb, nc) { let n = norm(cross(sub(b, a), sub(c, a))); for (let [p, q] of [[a, na], [b, nb], [c, nc]]) arr.push(...p, ...(q || n)); }
-function quad(v, a, b, c, d) { tri(v, a, b, c); tri(v, a, c, d); }
-
-function makeVoxelTextures() {
-  // Crisp 16x16 Minecraft-style beveled grain texture (grayscale so material color tints it cleanly!)
-  let c1 = document.createElement('canvas'); c1.width = 16; c1.height = 16;
-  let g1 = c1.getContext('2d');
-  let rng = mulberry32(9001);
-  for (let y = 0; y < 16; y++) {
-    for (let x = 0; x < 16; x++) {
-      let edge = (x === 0 || y === 0 || x === 15 || y === 15);
-      let inner = (x === 1 || y === 1);
-      let base = edge ? 192 : inner ? 248 : (224 + Math.floor((rng() - 0.5) * 28));
-      g1.fillStyle = `rgb(${base},${base},${base})`;
-      g1.fillRect(x, y, 1, 1);
-    }
-  }
-  let t1 = new THREE.CanvasTexture(c1);
-  t1.magFilter = THREE.NearestFilter; t1.minFilter = THREE.NearestFilter; t1.colorSpace = THREE.SRGBColorSpace;
-
-  // Glowing carved rune/crystal bevel texture for emissive voxels
-  let c2 = document.createElement('canvas'); c2.width = 16; c2.height = 16;
-  let g2 = c2.getContext('2d');
-  g2.fillStyle = '#d4d4d4'; g2.fillRect(0, 0, 16, 16);
-  g2.fillStyle = '#ffffff'; g2.fillRect(2, 2, 12, 12);
-  g2.fillStyle = '#bfbfbf'; g2.fillRect(4, 4, 8, 8);
-  g2.fillStyle = '#ffffff'; g2.fillRect(5, 5, 6, 6);
-  g2.fillStyle = '#f5f5f5'; g2.fillRect(7, 2, 2, 12); g2.fillRect(2, 7, 12, 2);
-  let t2 = new THREE.CanvasTexture(c2);
-  t2.magFilter = THREE.NearestFilter; t2.minFilter = THREE.NearestFilter; t2.colorSpace = THREE.SRGBColorSpace;
-  return [t1, t2];
-}
-
-function init() {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-  stage3d = new THREE.Scene();
-  cam3d = new THREE.PerspectiveCamera(32, 1, .1, 95);
-  hemisphere = new THREE.HemisphereLight(0xfff1e0, 0x5c5394, 1.12); stage3d.add(hemisphere);
-  keyLight = new THREE.DirectionalLight(0xffdbb0, 1.95); keyLight.position.set(-4.5, 10, 6.5); keyLight.castShadow = true;
-  let smSize = window.innerWidth > 780 ? 2048 : 1024;
-  keyLight.shadow.mapSize.set(smSize, smSize);
-  Object.assign(keyLight.shadow.camera, { left: -12, right: 12, top: 11, bottom: -11, near: 1, far: 30 });
-  keyLight.shadow.normalBias = .032; stage3d.add(keyLight);
-  fillLight = new THREE.DirectionalLight(0xa08fff, 1.3); fillLight.position.set(5.5, 5.5, -4.5); stage3d.add(fillLight);
-  for (let i = 0; i < 3; i++) { let l = new THREE.PointLight(0xffbb66, 8.2, 10.5, 1.45); l.position.set((i - 1) * 4.5, 3.1, -1.7); stage3d.add(l); glowLights.push(l); }
-  gradient = new THREE.DataTexture(new Uint8Array([92, 165, 232, 255]), 4, 1, THREE.RedFormat);
-  gradient.minFilter = THREE.NearestFilter; gradient.magFilter = THREE.NearestFilter; gradient.needsUpdate = true;
-  [voxelTex, glowTex] = makeVoxelTextures();
-
-  // Built-in BoxGeometry carries clean per-face UVs so our pixel-art bevel/grain voxel textures pop!
-  meshes['box'] = new THREE.BoxGeometry(1, 1, 1);
-}
-
-const item = (kind, color, x, y, z, sx, sy, sz, rx=0, ry=0, rz=0, glow=0) => ({ kind, color: rgb(color), m: transform(x, y, z, sx, sy, sz, rx, ry, rz), glow });
-function add(...a) { world.push(item(...a)); }
-function voxel(color, x, y, z, size=1, glow=0) { add('box', color, x, y, z, size, size, size, 0, 0, 0, glow); }
-function part(list, ...a) { list.push(item(...a)); }
-
-function material(o) {
-  let k = o.color.join(',') + ':' + o.glow;
-  if (mats.has(k)) return mats.get(k);
-  let col = new THREE.Color().setRGB(...o.color, THREE.SRGBColorSpace);
-  let m = new THREE.MeshToonMaterial({
-    color: col,
-    map: o.glow >= 0.45 ? glowTex : voxelTex,
-    gradientMap: gradient,
-    emissive: col,
-    emissiveIntensity: o.glow * .85,
-    side: THREE.DoubleSide
-  });
-  mats.set(k, m); return m;
-}
-function buildSet() {
-  if (staticGroup) { stage3d.remove(staticGroup); for (let m of staticGroup.children) m.dispose(); }
-  staticGroup = new THREE.Group(); stage3d.add(staticGroup);
-  let groups = new Map();
-  for (let o of world) { let k = o.kind + o.color.join(',') + o.glow; let a = groups.get(k) || []; a.push(o); groups.set(k, a); }
-  for (let a of groups.values()) {
-    let o = a[0], m = new THREE.InstancedMesh(meshes[o.kind], material(o), a.length);
-    for (let i = 0; i < a.length; i++) m.setMatrixAt(i, new THREE.Matrix4().fromArray(a[i].m));
-    m.instanceMatrix.needsUpdate = true; m.receiveShadow = true; m.castShadow = true; m.computeBoundingSphere(); staticGroup.add(m);
-  }
-}
-function draw(o, parent) {
-  let m = pool[cursor];
-  if (!m) { m = new THREE.Mesh(meshes[o.kind], material(o)); m.matrixAutoUpdate = false; stage3d.add(m); pool.push(m); }
-  cursor++; m.visible = true; m.geometry = meshes[o.kind]; m.material = material(o);
-  m.matrix.fromArray(parent ? mul(parent, o.m) : o.m); m.matrixWorldNeedsUpdate = true;
-  m.castShadow = !!parent; m.receiveShadow = true;
-}
-
-const VALID_ROLES = [
-  'rook','brunna','quill','moss','ogre','guard','vesper','null',
-  'goblin','skeleton','demon','angel','ghost','golem','knight','cultist','jester','ratfolk',
-  'fairy','cat','wolf','dragon','slime','bee_swarm','mimic','eyeball'
-];
-const HOVER_ROLES = new Set(['fairy','ghost','dragon','bee_swarm','eyeball']);
-
-function addHeldItem(P, heldItem, accent) {
-  let h = String(heldItem || '').toLowerCase();
-  if (!h || h === 'none') return;
-  if (h === 'staff') {
-    P('armR','box','#5b3926',.78,1.05,.18,.11,1.85,.11);
-    P('orb','box',accent,.78,2.12,.18,.28,.32,.28,0,Math.PI/4,0,.95);
-  } else if (h === 'wand') {
-    P('armR','box','#6e472b',.66,.86,.38,.08,.08,.74,-.35,0,0);
-    P('orb','box',accent,.66,.98,.74,.14,.14,.14,0,0,0,1.0);
-  } else if (h === 'sword') {
-    P('armR','box','#5a3d28',.64,.72,.26,.09,.09,.30);
-    P('armR','box','#d9b36c',.64,.82,.38,.28,.08,.09);
-    P('armR','box','#d8e2ec',.64,1.38,.44,.11,1.08,.06,-.18,0,0,.3);
-  } else if (h === 'axe') {
-    P('armR','box','#5a3d28',.70,1.15,.22,.09,1.35,.09);
-    P('armR','box','#aeb8c4',.70,1.62,.36,.10,.42,.38,0,0,0,.25);
-  } else if (h === 'pistol') {
-    // Chunky dark-steel voxel glock / arcane sidearm!
-    P('armR','box','#23252c',.56,.70,.32,.11,.24,.12,.18,0,0);
-    P('armR','box','#343844',.56,.82,.48,.12,.14,.42,0,0,0);
-    P('armR','box','#14161b',.56,.83,.70,.08,.08,.06,0,0,0);
-  } else if (h === 'spellbook') {
-    P('armL','box','#542d73',-.66,.88,.34,.32,.40,.12,.2,0,.15);
-    P('armL','box',accent,-.66,.88,.41,.18,.22,.04,.2,0,.15,.75);
-  } else if (h === 'shield') {
-    P('armL','box','#4b5563',-.70,.92,.28,.12,.68,.54,0,.25,0);
-    P('armL','box',accent,-.76,.92,.28,.06,.34,.28,0,.25,0,.55);
-  } else if (h === 'potion') {
-    P('armR','box','#94a3b8',.58,.86,.30,.12,.10,.12);
-    P('orb','box','#4ade80',.58,.72,.30,.22,.24,.22,0,0,0,.9);
-  } else if (h === 'chains') {
-    P('armL','box','#64748b',-.54,.58,.18,.14,.28,.14);
-    P('armR','box','#64748b',.54,.58,.18,.14,.28,.14);
-    P('torso','box','#64748b',0,.56,.28,.88,.09,.09);
-  } else if (h === 'mug') {
-    P('armR','box','#925934',.58,.76,.30,.22,.28,.22);
-    P('armR','box','#fef3c7',.58,.92,.30,.20,.08,.20,0,0,0,.25);
-  }
-}
-
-// 26-Template Articulated Minecraft-style Voxel Builder (Races, Factions, Pets, Swarms & Held Items!)
-function makeVoxelParts(role, customColor=null, heldItem='') {
-  let l = [];
-  let P = (tag, ...v) => { let it = item(...v); if (tag) it.tag = tag; l.push(it); return it; };
-  let baseColors = {
-    rook:     ['#4c3d80','#755dba','#e6ae75','#e6b75c','#292330'],
-    brunna:   ['#754033','#cf8d57','#dca075','#e0a04b','#5f2c25'],
-    quill:    ['#2c3e46','#526b65','#89b58a','#e6b75c','#203135'],
-    moss:     ['#435f58','#7fb6a6','#efc6a5','#a4e2e0','#c4d5da'],
-    ogre:     ['#41394b','#817084','#88a36c','#e4bb72','#30313d'],
-    guard:    ['#29436b','#5b85b3','#b6cddd','#5ee7ff','#1b2a40'],
-    vesper:   ['#682842','#c15165','#cf8cab','#f49382','#30233d'],
-    null:     ['#473f6e','#756eae','#ebd9bf','#8ae7fe','#333053'],
-    goblin:   ['#4b5332','#7c8748','#6ab04c','#f5cd79','#26331c'],
-    skeleton: ['#2c2a38','#48455c','#ebe6dc','#60f5ff','#ebe6dc'],
-    demon:    ['#591624','#9e233b','#c93838','#ff9f43','#22090f'],
-    angel:    ['#e8ecf5','#ffffff','#f5d0b5','#fde047','#f5d76e'],
-    ghost:    ['#93e5f8','#d6f7ff','#e0fbff','#5eead4','#bdf2ff'],
-    golem:    ['#57534e','#78716c','#a8a29e','#38bdf8','#44403c'],
-    knight:   ['#475569','#94a3b8','#cbd5e1','#f59e0b','#dc2626'],
-    cultist:  ['#311042','#581c87','#1c1026','#e879f9','#1f0a2b'],
-    jester:   ['#9d174d','#eab308','#f5d0b5','#22d3ee','#7c3aed'],
-    ratfolk:  ['#5c4738','#8c6d56','#9c8c7e','#f472b6','#6b5d52'],
-    fairy:    ['#f472b6','#fbcfe8','#ffe4e6','#fde047','#c084fc'],
-    cat:      ['#d97706','#f59e0b','#fef3c7','#4ade80','#92400e'],
-    wolf:     ['#4b5563','#6b7280','#9ca3af','#facc15','#1f2937'],
-    dragon:   ['#991b1b','#dc2626','#ef4444','#fbbf24','#450a0a'],
-    slime:    ['#22c55e','#4ade80','#86efac','#dcfce7','#15803d'],
-    bee_swarm:['#facc15','#18181b','#fef08a','#e0f2fe','#18181b'],
-    mimic:    ['#78350f','#92400e','#b91c1c','#fbbf24','#451a03'],
-    eyeball:  ['#f8fafc','#e2e8f0','#a855f7','#38bdf8','#1e1b4b']
-  };
-  let [coat, trim, skin, accent, hair] = [...(baseColors[role] || baseColors.moss)];
-  if (customColor && /^#[0-9a-fA-F]{6}$/.test(customColor)) {
-    coat = customColor;
-    trim = shadeHex(customColor, 1.28);
-  }
-
-  // --- NON-HUMANOID CREATURES, PETS & SWARMS ---
-  if (role === 'fairy') {
-    P('torso','box',coat,0,1.25,0,.38,.44,.28,0,0,0,.55);
-    P('head','box',skin,0,1.66,0,.40,.40,.40,0,0,0,.25);
-    P('head','box',hair,0,1.86,0,.44,.14,.44);
-    P('head','box','#191524',-.10,1.67,.21,.06,.08,.04);
-    P('head','box','#191524',.10,1.67,.21,.06,.08,.04);
-    P('wingL','box',trim,-.42,1.42,-.12,.56,.34,.06,0,.25,.25,.9);
-    P('wingR','box',trim,.42,1.42,-.12,.56,.34,.06,0,-.25,-.25,.9);
-    P('orb','box',accent,0,2.14,0,.16,.16,.16,0,0,0,1.0);
-    return l;
-  }
-  if (role === 'cat' || role === 'wolf') {
-    let big = role === 'wolf' ? 1.22 : 0.88;
-    P('legL','box',coat,-.20*big,.24*big,.30*big,.16*big,.48*big,.16*big);
-    P('legR','box',coat,.20*big,.24*big,.30*big,.16*big,.48*big,.16*big);
-    P('legR','box',coat,-.20*big,.24*big,-.32*big,.16*big,.48*big,.16*big);
-    P('legL','box',coat,.20*big,.24*big,-.32*big,.16*big,.48*big,.16*big);
-    P('torso','box',coat,0,.56*big,0,.54*big,.44*big,.94*big);
-    P('head','box',trim,0,.84*big,.56*big,.48*big,.44*big,.48*big);
-    P('head','box',skin,0,.74*big,.84*big,.26*big,.20*big,.24*big);
-    P('head','box',hair,-.18*big,1.14*big,.52*big,.14*big,.22*big,.12*big);
-    P('head','box',hair,.18*big,1.14*big,.52*big,.14*big,.22*big,.12*big);
-    P('head','box',accent,-.13*big,.88*big,.81*big,.09*big,.09*big,.04,0,0,0,.8);
-    P('head','box',accent,.13*big,.88*big,.81*big,.09*big,.09*big,.04,0,0,0,.8);
-    P('wingL','box',hair,0,.78*big,-.62*big,.14*big,.14*big,.48*big,.55,0,0);
-    return l;
-  }
-  if (role === 'dragon') {
-    P('torso','box',coat,0,1.20,0,.56,.46,.82);
-    P('torso','box',accent,0,1.02,.04,.38,.12,.70,0,0,0,.3);
-    P('head','box',trim,0,1.56,.54,.44,.40,.54);
-    P('head','box',accent,-.18,1.84,.44,.10,.26,.10,-.2,0,.2);
-    P('head','box',accent,.18,1.84,.44,.10,.26,.10,-.2,0,-.2);
-    P('head','box','#fde047',-.14,1.60,.82,.09,.09,.04,0,0,0,1.0);
-    P('head','box','#fde047',.14,1.60,.82,.09,.09,.04,0,0,0,1.0);
-    P('wingL','box',coat,-.76,1.42,-.06,.96,.10,.54,0,0,.22);
-    P('wingR','box',coat,.76,1.42,-.06,.96,.10,.54,0,0,-.22);
-    P('torso','box',hair,0,1.16,-.68,.20,.20,.64,-.2,0,0);
-    return l;
-  }
-  if (role === 'slime') {
-    P('torso','box',coat,0,.52,0,.96,.88,.96,0,0,0,.45);
-    P('torso','box',trim,0,.48,0,.54,.48,.54,0,0,0,.85);
-    P('head','box','#111827',-.22,.62,.49,.14,.16,.05);
-    P('head','box','#111827',.22,.62,.49,.14,.16,.05);
-    return l;
-  }
-  if (role === 'bee_swarm') {
-    for (let i = 0; i < 6; i++) {
-      let a = (i / 6) * TAU, r = 0.48 + (i % 2) * 0.22, by = 1.05 + (i % 3) * 0.34;
-      let bx = Math.cos(a) * r, bz = Math.sin(a) * r;
-      P('bee','box','#facc15',bx,by,bz,.22,.18,.28,0,a,0,.65);
-      P('bee','box','#18181b',bx,by,bz,.23,.19,.10,0,a,0);
-      P('bee','box','#e0f2fe',bx,by+.13,bz,.34,.04,.12,0,a,0,.85);
-    }
-    return l;
-  }
-  if (role === 'mimic') {
-    P('torso','box',coat,0,.42,0,1.05,.62,.76);
-    P('head','box',trim,0,.86,-.08,1.05,.32,.76,-.28,0,0);
-    P('torso','box',accent,0,.64,.39,.24,.18,.08,0,0,0,.5);
-    for (let tx of [-.34,-.12,.12,.34]) P('torso','box','#ffffff',tx,.70,.38,.10,.14,.08);
-    P('torso','box','#ef4444',0,.62,.46,.32,.10,.34,.25,0,0,.35);
-    return l;
-  }
-  if (role === 'eyeball') {
-    P('head','box',coat,0,1.45,0,.86,.86,.86,0,0,0,.35);
-    P('head','box',skin,0,1.45,.44,.44,.44,.08,0,0,0,.85);
-    P('head','box','#0f172a',0,1.45,.48,.22,.22,.06);
-    P('orb','box',accent,0,2.22,0,.22,.22,.22,0,Math.PI/4,0,1.0);
-    return l;
-  }
-
-  // --- HUMANOID RACES & FACTIONS ---
-  let isShort = role === 'goblin' || role === 'ratfolk';
-  let isHeavy = role === 'golem' || role === 'ogre';
-  let isGhost = role === 'ghost';
-  let wMul = isHeavy ? 1.24 : isShort ? 0.86 : 1.0;
-
-  if (isGhost) {
-    P('torso','box',coat,0,.95,0,.74,1.10,.46,0,0,0,.65);
-    P('torso','box',trim,0,.36,0,.52,.32,.34,0,0,0,.55);
-  } else {
-    P('legL','box',role === 'skeleton' ? '#ebe6dc' : '#1b1826',-.19*wMul,.34,0,.26*wMul,.52,.28);
-    P('legR','box',role === 'skeleton' ? '#ebe6dc' : '#1b1826',.19*wMul,.34,0,.26*wMul,.52,.28);
-    // Layered voxel boots
-    P('legL','box',role === 'skeleton' ? '#d6d1c7' : shadeHex(coat, 0.55),-.19*wMul,.09,.04,.28*wMul,.18,.34);
-    P('legR','box',role === 'skeleton' ? '#d6d1c7' : shadeHex(coat, 0.55),.19*wMul,.09,.04,.28*wMul,.18,.34);
-    // Layered torso, belt & gold buckle
-    P('torso','box',coat,0,.96,0,.74*wMul,.78,.42*wMul);
-    P('torso','box',shadeHex(coat, 0.65),0,.64,0,.80*wMul,.13,.47*wMul);
-    P('torso','box',accent,0,.64,.24*wMul,.18,.13,.06,0,0,0,.45);
-    P('torso','box',accent,0,.96,.22*wMul,.24,.18,.06,0,0,0,.35);
-    // Shoulder pauldrons
-    P('armL','box',shadeHex(coat, 1.18),-.52*wMul,1.28,0,.30*wMul,.20,.34);
-    P('armR','box',shadeHex(coat, 1.18),.52*wMul,1.28,0,.30*wMul,.20,.34);
-  }
-  // Flowing back cape for robed / heroic / villain archetypes
-  if (['rook','vesper','knight','cultist','demon','angel','guard','null'].includes(role)) {
-    P('cape','box',shadeHex(coat, 0.78),0,.82,-.28*wMul,.68*wMul,.92,.08,.12,0,0);
-    P('cape','box',accent,0,.38,-.34*wMul,.68*wMul,.10,.09,.12,0,0,.3);
-  }
-
-  P('armL','box',role === 'skeleton' ? '#ebe6dc' : trim,-.50*wMul,1.02,0,.22*wMul,.66,.24,0,0,-.08);
-  P('armR','box',role === 'skeleton' ? '#ebe6dc' : trim,.50*wMul,1.02,0,.22*wMul,.66,.24,0,0,.08);
-  P('armL','box',skin,-.52*wMul,.68,.04,.20,.18,.20);
-  P('armR','box',skin,.52*wMul,.68,.04,.20,.18,.20);
-
-  P('head','box',skin,0,1.76,0,.76,.76,.76,0,0,0,isGhost ? .5 : 0);
-  if (!['skeleton','golem','knight','cultist'].includes(role)) {
-    P('head','box',hair,0,2.10,-.04,.82,.22,.82);
-    P('head','box',hair,0,1.78,-.36,.80,.74,.14);
-  }
-  if (role === 'skeleton' || role === 'cultist' || role === 'demon' || role === 'ghost') {
-    for (let i of [-1, 1]) P('head','box',accent,i*.18,1.78,.40,.16,.14,.05,0,0,0,1.0);
-  } else {
-    for (let i of [-1, 1]) {
-      let ew = P('head','box','#ffffff',i*.18,1.78,.39,.17,.14,.04); ew.blink = true;
-      let ep = P('head','box','#191524',i*.16,1.78,.41,.09,.12,.04); ep.blink = true;
-    }
-  }
-  P('head','box','#6c3a4c',0,1.56,.39,.18,.07,.04);
-
-  // Race / Faction Signature Details
-  if (role === 'rook') {
-    P('head','box',coat,0,2.20,0,1.16,.12,1.16);
-    P('head','box',accent,0,2.30,0,.76,.12,.76,0,0,0,.25);
-    P('head','box',coat,0,2.52,0,.62,.36,.62);
-    P('head','box',coat,.06,2.80,0,.38,.30,.38,0,0,-.15);
-    if (!heldItem) addHeldItem(P, 'staff', '#d2b3ff');
-  } else if (role === 'demon') {
-    P('head','box','#290d14',-.32,2.28,.06,.16,.48,.16,0,0,.32);
-    P('head','box','#290d14',.32,2.28,.06,.16,.48,.16,0,0,-.32);
-    P('wingL','box','#450a0a',-.72,1.25,-.26,.82,.56,.08,0,.25,.18);
-    P('wingR','box','#450a0a',.72,1.25,-.26,.82,.56,.08,0,-.25,-.18);
-  } else if (role === 'angel') {
-    P('orb','box','#fde047',0,2.36,0,.62,.08,.62,0,0,0,1.0);
-    P('wingL','box','#ffffff',-.76,1.28,-.26,.92,.62,.08,0,.2,.14,.45);
-    P('wingR','box','#ffffff',.76,1.28,-.26,.92,.62,.08,0,-.2,-.14,.45);
-  } else if (role === 'goblin') {
-    P('head','box',skin,-.54,1.80,0,.40,.16,.14,0,0,.18);
-    P('head','box',skin,.54,1.80,0,.40,.16,.14,0,0,-.18);
-  } else if (role === 'ratfolk') {
-    P('head','box',skin,0,1.66,.46,.32,.26,.34);
-    P('head','box',accent,0,1.68,.64,.12,.10,.08);
-    P('head','box',hair,-.32,2.14,0,.24,.24,.10);
-    P('head','box',hair,.32,2.14,0,.24,.24,.10);
-    P('torso','box',accent,0,.45,-.48,.10,.10,.64,.35,0,0);
-  } else if (role === 'skeleton') {
-    for (let ry of [.84, 1.04, 1.22]) P('torso','box','#ebe6dc',0,ry,.22,.56,.08,.06);
-  } else if (role === 'golem') {
-    P('torso','box',accent,0,1.02,.28,.30,.30,.08,0,0,0,1.0);
-    P('head','box',coat,0,1.82,0,.86,.82,.82);
-    P('head','box',accent,0,1.84,.43,.52,.14,.06,0,0,0,.95);
-  } else if (role === 'knight') {
-    P('head','box','#64748b',0,1.78,0,.84,.84,.84);
-    P('head','box','#0f172a',0,1.80,.43,.62,.14,.06);
-    P('head','box',hair,0,2.30,-.06,.16,.36,.52);
-    if (!heldItem) addHeldItem(P, 'sword', accent);
-  } else if (role === 'cultist') {
-    P('head','box',coat,0,1.84,-.04,.90,.92,.90);
-    P('head','box',coat,0,2.38,-.06,.54,.36,.54);
-  } else if (role === 'jester') {
-    P('head','box',coat,-.38,2.24,0,.38,.28,.28,0,0,.42);
-    P('head','box',trim,.38,2.24,0,.38,.28,.28,0,0,-.42);
-    P('orb','box','#fde047',-.58,2.38,0,.14,.14,.14,0,0,0,.85);
-    P('orb','box','#fde047',.58,2.38,0,.14,.14,.14,0,0,0,.85);
-  } else if (role === 'vesper') {
-    P('head','box','#f0b9a3',-.34,2.34,0,.16,.52,.16,0,0,.22);
-    P('head','box','#f0b9a3',.34,2.24,0,.16,.30,.16,0,0,-.22);
-    if (!heldItem) P('armR','box',accent,.66,1.16,.28,.22,.34,.08,0,0,.25,.7);
-  } else if (role === 'quill' || role === 'ogre') {
-    P('torso','box','#e8ded0',0,1.12,.22,.22,.32,.06);
-    P('torso','box','#6e2446',0,1.08,.25,.09,.28,.04);
-    P('head','box',hair,0,2.24,0,.92,.10,.92);
-    P('head','box',hair,0,2.46,0,.62,.38,.62);
-    P('head','box',accent,0,2.31,0,.66,.08,.66);
-    if (role === 'quill') {
-      P('head','box',accent,-.18,1.78,.42,.22,.18,.04,0,0,0,.2);
-      P('head','box',accent,.18,1.78,.42,.22,.18,.04,0,0,0,.2);
-      if (!heldItem) addHeldItem(P, 'spellbook', accent);
-    } else {
-      P('head','box','#f4d4a7',-.24,1.52,.41,.10,.22,.10);
-      P('head','box','#f4d4a7',.24,1.52,.41,.10,.22,.10);
-    }
-  } else if (role === 'guard' || role === 'null') {
-    P('head','box',role === 'guard' ? '#2c3d55' : '#efe3d6',0,1.76,.04,.82,.82,.82);
-    P('head','box',accent,0,1.80,.46,.72,.14,.05,0,0,0,.85);
-    if (!heldItem) addHeldItem(P, 'staff', accent);
-  } else if (role === 'moss') {
-    P('head','box',skin,-.52,1.78,0,.32,.14,.14);
-    P('head','box',skin,.52,1.78,0,.32,.14,.14);
-    P('head','box','#1d202d',-.18,1.78,.42,.26,.22,.05);
-    if (!heldItem) addHeldItem(P, 'wand', accent);
-  } else {
-    P('head','box',hair,-.44,1.58,0,.18,.56,.22);
-    P('head','box',hair,.44,1.58,0,.18,.56,.22);
-    P('torso','box','#f2cca0',0,.84,.24,.60,.62,.06);
-  }
-
-  if (heldItem) addHeldItem(P, heldItem, accent);
-  return l;
-}
-
-function pivotRotX(px, py, pz, angle) {
-  if (!angle) return null;
-  return mul(mul(transform(px, py, pz, 1, 1, 1, angle, 0, 0), transform(-px, -py, -pz, 1, 1, 1, 0, 0, 0)), identity());
-}
-
-// Rebuild ONLY the terrain & structures (called ONLY when location changes!)
-function buildVoxelTerrain(wg) {
-  world = []; particles = []; animProps = [];
-  let seed = Number(wg?.seed) || 4242;
-  let rng = mulberry32(seed);
-  let terrain = wg?.terrain || 'flat_plaza';
-  let skyHex = safeHex(wg?.sky_color, '#1d1c30');
-  let pHex = safeHex(wg?.block_primary, '#5b4b5e');
-  let sHex = safeHex(wg?.block_secondary, '#3b3042');
-  let aHex = safeHex(wg?.accent_color, '#e6bc78');
-  let glitchDecor = !!wg?.glitch_decor;
-  let structures = Array.isArray(wg?.structures) && wg.structures.length ? wg.structures : ['tavern_bar'];
-
-  currentAccentHex = aHex;
-  palette = { fog: rgb(skyHex), key: rgb('#ffe3bf'), accent: rgb(aHex) };
-
-  let pLight = shadeHex(pHex, 1.14);
-  let sDark = shadeHex(sHex, 0.78);
-
-  for (let gx = -9; gx <= 9; gx++) {
-    for (let gz = -6; gz <= 4; gz++) {
-      // Keep foreground stage pad & background NPC promenade cleanly walkable
-      let inStagePad = Math.abs(gx) <= 5 && gz >= -4 && gz <= 2;
-
-      if (terrain === 'corrupted_chunks' && !inStagePad && rng() < 0.25) {
-        if (rng() < 0.35) voxel(rng() < 0.5 ? '#d946ef' : '#141420', gx, 1.5 + Math.floor(rng() * 3), gz, 0.94, rng() < 0.5 ? .65 : 0);
-        continue;
-      }
-      if (terrain === 'floating_islands' && !inStagePad) {
-        let distCenter = Math.hypot(gx * 0.65, (gz - 0.5) * 0.85);
-        let islNoise = noise2d(gx * 0.35, gz * 0.35, seed);
-        if (distCenter > 5.0 && islNoise < 0.50) continue;
-      }
-
-      let h = 0;
-      if (!inStagePad) {
-        let n = noise2d(gx * 0.28 + 10, gz * 0.28 + 10, seed);
-        if (terrain === 'rolling_hills') { h = Math.floor(n * 3.5) - 1; if (gz < -3) h += 1; }
-        else if (terrain === 'floating_islands') h = Math.floor(n * 2.5);
-        else if (terrain === 'cavern_pillars') h = (n > 0.65 && gz < 1) ? 3 + Math.floor(n * 3) : (Math.floor(n * 2) - 1);
-        else if (terrain === 'staircase_abyss') h = Math.max(-2, Math.floor((-gz + Math.abs(gx) * 0.45) * 0.65) - 2);
-        else if (terrain === 'corrupted_chunks') h = Math.floor((n - 0.4) * 4);
-        else h = (Math.abs(gx) === 9 || gz === -6) ? 1 : 0;
-      }
-
-      let minY = terrain === 'floating_islands' ? h - 1 : -2;
-      for (let y = minY; y <= h; y++) {
-        let isTop = (y === h);
-        let col = isTop ? ((gx + gz) % 2 === 0 ? pHex : pLight) : ((gx + y) % 2 === 0 ? sHex : sDark);
-        let glow = 0;
-        if (glitchDecor && !inStagePad && rng() < 0.14) {
-          col = rng() < 0.5 ? '#d946ef' : '#12121a';
-          glow = col === '#d946ef' ? 0.65 : 0;
-        } else if (!isTop && rng() < 0.07) {
-          col = aHex; glow = 0.6;
-        }
-        voxel(col, gx, y - 0.5, gz, 0.99, glow);
-      }
-    }
-  }
-
-  let placeTree = (tx, tz) => {
-    let trunkH = 3 + Math.floor(rng() * 2);
-    for (let y = 0; y < trunkH; y++) voxel('#6b4630', tx, y + 0.5, tz, 0.92);
-    let leafCol = shadeHex(pHex, 1.15);
-    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
-      voxel(rng() < 0.18 ? aHex : leafCol, tx + dx, trunkH + 0.5, tz + dz, 0.96, rng() < 0.1 ? 0.4 : 0);
-    }
-    voxel(leafCol, tx, trunkH + 1.5, tz, 0.96);
-  };
-
-  for (let st of structures) {
-    if (st === 'voxel_trees') {
-      placeTree(-7, -4); placeTree(7, -4); placeTree(-7, 2); placeTree(7, 2);
-    } else if (st === 'portal_arch') {
-      let px = 0, pz = -5.2;
-      for (let y = 0; y < 5; y++) { voxel('#23182e', px - 2, y + 0.5, pz); voxel('#23182e', px + 2, y + 0.5, pz); }
-      for (let x = -1; x <= 1; x++) { voxel('#23182e', px + x, 0.5, pz); voxel('#23182e', px + x, 4.5, pz); }
-      for (let x = -1; x <= 1; x++) for (let y = 1; y <= 3; y++) add('box', aHex, px + x, y + 0.5, pz, 0.92, 0.92, 0.22, 0, 0, 0, 0.9);
-    } else if (st === 'obsidian_towers') {
-      for (let tx of [-7.2, 6.5]) {
-        let th = 5 + Math.floor(rng() * 3);
-        for (let y = 0; y < th; y++) {
-          voxel('#241d31', tx, y + 0.5, -5.0, 1.05); voxel('#2d243d', tx + 1, y + 0.5, -5.0, 1.05);
-          if (y === th - 2) voxel(aHex, tx + 0.5, y + 0.5, -4.4, 0.55, 0.85);
-        }
-      }
-    } else if (st === 'tavern_bar') {
-      for (let x = -7; x <= -4; x++) {
-        voxel('#5b3828', x, 0.5, -4.4, 0.98); voxel('#a66e46', x, 1.15, -4.4, 1.02);
-        if (x % 2 === 0) voxel(aHex, x, 1.85, -4.4, 0.35, 0.7);
-      }
-      voxel('#754a35', 6.2, 0.5, -4.2, 0.9); voxel('#754a35', 7.2, 0.5, -4.2, 0.9);
-    } else if (st === 'prison_bars') {
-      for (let x = -6; x <= 6; x += 2) for (let y = 0; y < 4; y++) add('box', '#6f7c91', x, y + 0.5, -5.2, 0.18, 1.0, 0.18);
-      add('box', '#4f5a6d', 0, 4.1, -5.2, 13.5, 0.25, 0.25);
-      voxel('#7be6ff', -5.5, 2.5, -4.5, 0.45, 0.9); voxel('#7be6ff', 5.5, 2.5, -4.5, 0.45, 0.9);
-    } else if (st === 'floating_books') {
-      for (let i = 0; i < 8; i++) {
-        animProps.push({
-          kind: 'book', x: -6 + i * 1.7, y: 2.6 + (i % 3) * 0.55, z: -4.4 + (i % 2) * 0.9,
-          color: i % 2 ? aHex : '#9b6dff', phase: i * 0.9
-        });
-      }
-    } else if (st === 'crystal_spires') {
-      for (let [cx, cz] of [[-6.5,-4.4],[6.5,-4.4],[-6.2,2.2],[6.2,2.0]]) {
-        for (let y = 0; y < 3; y++) voxel(aHex, cx, y + 0.5, cz, 0.78 - y * 0.18, 0.8);
-        animProps.push({ kind: 'crystal_orb', x: cx, y: 3.4, z: cz, color: aHex, phase: cx + cz });
-      }
-    } else if (st === 'giant_cheese') {
-      for (let x = -1; x <= 1; x++) for (let y = 0; y <= 2; y++) {
-        if (x === 0 && y === 1) continue;
-        voxel(y === 2 ? '#ffe066' : '#f2bd3d', x + 5.8, y + 0.5, -4.5, 0.96, 0.3);
-      }
-    } else if (st === 'glitch_monoliths') {
-      for (let mx of [-6.0, 0, 6.0]) {
-        let mh = 3 + Math.floor(rng() * 3);
-        for (let y = 0; y < mh; y++) {
-          let mag = (y + Math.floor(mx)) % 2 === 0;
-          voxel(mag ? '#d946ef' : '#0c0c14', mx, y + 0.6, -5.0, 0.88, mag ? 0.8 : 0);
-        }
-      }
-    } else if (st === 'lava_pools') {
-      for (let lx of [-6.2, 6.2]) for (let lz of [-1.5, -0.5]) {
-        add('box', '#ff4d1a', lx, -0.02, lz, 0.98, 0.18, 0.98, 0, 0, 0, 0.9);
-        add('box', '#ffae2b', lx, 0.09, lz, 0.5, 0.08, 0.5, 0, 0, 0, 0.95);
-      }
-    } else if (st === 'neon_signs') {
-      for (let nx of [-5.2, 5.2]) {
-        add('box', '#2a2638', nx, 1.4, -4.6, 0.18, 2.8, 0.18);
-        add('box', aHex, nx, 2.7, -4.5, 1.8, 0.72, 0.18, 0, 0, 0, 0.9);
-      }
-    }
-  }
-
-  // Decorative stage border tiles, glowing lanterns/torches, barrels, grass tufts & sky clouds/moon!
-  for (let bx of [-5.5, 5.5]) {
-    add('box', '#3a2c24', bx, 0.9, -1.8, 0.22, 1.8, 0.22);
-    add('box', '#52433a', bx, 1.85, -1.8, 0.36, 0.22, 0.36);
-    animProps.push({ kind: 'torch_flame', x: bx, y: 2.15, z: -1.8, color: aHex, phase: bx });
-  }
-  // Micro-voxel ground detail (pebbles, grass tufts, glowing mushrooms, crates) around perimeter
-  for (let i = 0; i < 18; i++) {
-    let px = (rng() < 0.5 ? -1 : 1) * (5.2 + rng() * 3.4);
-    let pz = -4.2 + rng() * 6.8;
-    let pick = rng();
-    if (pick < 0.38) {
-      add('box', shadeHex(pHex, 1.25), px, 0.14, pz, 0.18, 0.28, 0.18, 0, rng() * 3, 0);
-      add('box', shadeHex(pHex, 1.10), px + 0.14, 0.10, pz + 0.10, 0.14, 0.20, 0.14, 0, rng() * 3, 0);
-    } else if (pick < 0.68) {
-      add('box', '#ebe4d8', px, 0.11, pz, 0.12, 0.22, 0.12);
-      add('box', aHex, px, 0.26, pz, 0.28, 0.14, 0.28, 0, 0, 0, 0.72);
-    } else if (pick < 0.86) {
-      add('box', shadeHex(sHex, 1.15), px, 0.10, pz, 0.32, 0.20, 0.28, 0, rng() * 3, 0);
-    } else {
-      add('box', '#6e472b', px, 0.36, pz, 0.68, 0.72, 0.68, 0, rng() * 0.5, 0);
-      add('box', '#3f3b47', px, 0.36, pz, 0.72, 0.14, 0.72, 0, 0, 0);
-    }
-  }
-  // Distant drifting voxel clouds & glowing celestial orb/moon in the upper sky!
-  for (let ci = 0; ci < 5; ci++) {
-    animProps.push({
-      kind: 'cloud', x: -12 + ci * 6.2, y: 6.4 + (ci % 2) * 1.1, z: -12.5 - (ci % 3) * 2.2,
-      color: shadeHex(skyHex, 1.65), phase: ci * 1.4
-    });
-  }
-  add('box', shadeHex(aHex, 1.2), 6.2, 7.6, -16.5, 1.65, 1.65, 0.4, 0, 0, 0, 0.92);
-  add('box', '#ffffff', 6.2, 7.6, -16.2, 1.05, 1.05, 0.2, 0, 0, 0, 1.0);
-  for (let si = 0; si < 16; si++) {
-    add('box', '#fffbeb', (rng() - 0.5) * 26, 5.2 + rng() * 5.2, -16.8, 0.14, 0.14, 0.14, 0, 0, 0, 0.9);
-  }
-
-  for (let i = 0; i < 34; i++) {
-    particles.push({ x: (rng() - 0.5) * 16, y: rng() * 5.0 + .35, z: (rng() - 0.5) * 8 - 1.5, phase: i * 2.1 });
-  }
-  buildSet();
-}
-
-// Rebuild ONLY foreground (Rook + up to 4 scaled NPCs) and animated background NPCs — zero terrain flicker!
-function setStageCast(mode, fgNpcs = [], bgNpcs = []) {
-  actors = []; bgActors = [];
-  if (mode === 'title') {
-    actors.push({ name: 'Rook', x: -2.4, z: .5, scale: 0.92, rot: .28, l: makeVoxelParts('rook') });
-    actors.push({ name: 'Vesper', x: 2.4, z: .5, scale: 0.92, rot: -.28, l: makeVoxelParts('vesper') });
-    bgActors.push({ name: 'Barnaby', x: -3.2, z: -2.6, baseX: -3.2, range: 1.6, speed: 0.35, phase: 0.2, scale: 0.56, l: makeVoxelParts('quill', '#526b65') });
-    bgActors.push({ name: 'Wanderer', x: 2.8, z: -3.2, baseX: 2.8, range: 1.9, speed: 0.28, phase: 2.4, scale: 0.56, l: makeVoxelParts('moss', '#4f736b') });
-    return;
-  }
-
-  // Render human players + dynamically recruited companions/pets (up to 4 on left) + up to 4 foreground NPCs on right!
-  let list = Array.isArray(fgNpcs) ? fgNpcs.slice(0, 4) : [];
-  let anyCombat = list.some(n => n.stance === 'combat' || n.stance === 'casting');
-
-  let leftSide = [];
-  let humanNames = new Set();
-  if (typeof mp !== 'undefined' && mp.mode !== 'solo' && mp.players.length) {
-    for (let hp of mp.players.slice(0, 4)) {
-      humanNames.add(hp.name.toLowerCase());
-      let pMeta = (state.party || []).find(m => String(m.name || '').toLowerCase() === hp.name.toLowerCase());
-      leftSide.push({ name: hp.name, look: hp.look || 'rook', color: hp.color || '', held_item: pMeta?.held_item || '' });
-    }
-  }
-  for (let m of (state.party || [])) {
-    if (leftSide.length >= 4) break;
-    let mn = String(m.name || 'Rook');
-    if (humanNames.has(mn.toLowerCase())) continue;
-    humanNames.add(mn.toLowerCase());
-    leftSide.push({ name: mn, look: sanitizeRole(m.look || (leftSide.length === 0 ? 'rook' : 'moss')), color: m.color || '', held_item: m.held_item || '' });
-  }
-  if (!leftSide.length) leftSide.push({ name: 'Rook', look: 'rook', color: '', held_item: '' });
-
-  const heroSlots = {
-    1: [[list.length >= 3 ? -3.4 : list.length === 0 ? 0 : -2.5, 0.85]],
-    2: [[-3.6, 0.90], [-1.9, 0.35]],
-    3: [[-4.1, 0.90], [-2.7, 0.25], [-1.3, 0.85]],
-    4: [[-4.4, 0.90], [-3.2, 0.25], [-2.0, 0.85], [-0.9, 0.25]]
-  };
-  let hCoords = heroSlots[leftSide.length] || heroSlots[1];
-  let hScale = leftSide.length >= 3 ? 0.68 : 0.78;
-  leftSide.forEach((hp, idx) => {
-    let [hx, hz] = hCoords[idx] || [-2.5, 0.85];
-    let roleKey = hp.look || 'rook';
-    actors.push({
-      name: hp.name || 'Rook', role: roleKey, x: hx, z: hz, scale: roleKey === 'fairy' ? 0.62 : hScale,
-      rot: list.length ? 0.28 : (idx % 2 ? -0.15 : 0.15),
-      stance: anyCombat ? 'combat' : 'idle', anim: null,
-      l: makeVoxelParts(roleKey, hp.color || null, hp.held_item || '')
-    });
-  });
-
-  // Clean spacing layouts for 1, 2, 3, or 4 foreground NPCs
-  const npcShift = leftSide.length >= 3 ? 0.65 : 0;
-  const slots = {
-    1: [[1.9 + npcShift, 0.75]],
-    2: [[0.8 + npcShift, 0.85], [2.8 + npcShift, 0.45]],
-    3: [[0.2 + npcShift, 0.90], [1.9 + npcShift, 0.35], [3.5 + npcShift, 0.85]],
-    4: [[-0.2 + npcShift, 0.85], [1.2 + npcShift, 0.25], [2.6 + npcShift, 0.85], [4.0 + npcShift, 0.30]]
-  };
-  let coords = slots[list.length] || [];
-  list.forEach((npc, idx) => {
-    let [nx, nz] = coords[idx] || [1.8, 0.7];
-    let sc = Math.max(0.60, Math.min(0.84, Number(npc.scale) || 0.76));
-    let roleKey = sanitizeRole(npc.role || 'moss');
-    actors.push({
-      name: npc.name || 'Stranger', role: roleKey,
-      x: nx, z: nz, scale: roleKey === 'fairy' ? 0.62 : sc, rot: -0.25 - idx * 0.04,
-      stance: npc.stance || 'idle', anim: null,
-      l: makeVoxelParts(roleKey, npc.color || null, npc.held_item || '')
-    });
-  });
-
-  // Animated ambient background NPCs & creatures (patrolling / fluttering in the background!)
-  let bList = Array.isArray(bgNpcs) ? bgNpcs.slice(0, 4) : [];
-  bList.forEach((bn, idx) => {
-    let spread = bList.length > 1 ? (-4.2 + (idx / (bList.length - 1)) * 8.4) : 0;
-    let roleKey = sanitizeRole(bn.role || 'quill');
-    bgActors.push({
-      name: bn.name || 'Local', role: roleKey,
-      x: spread,
-      baseX: spread,
-      z: -2.2 - (idx % 2) * 1.15,
-      range: 1.1 + (idx % 3) * 0.45,
-      speed: 0.28 + (idx % 3) * 0.09,
-      phase: idx * 1.7 + 0.4,
-      scale: 0.56,
-      l: makeVoxelParts(roleKey, bn.color || null, '')
-    });
-  });
-}
-
-// --- Dope 3D Voxel Combat & Magic VFX Engine (100% Shake-Free!) ---
-function findActorByName(name, fallbackIdx = 0) {
-  if (!actors.length) return null;
-  let q = String(name || '').toLowerCase().trim();
-  if (q) {
-    let hit = actors.find(a => a.name.toLowerCase() === q) || actors.find(a => a.name.toLowerCase().includes(q) || q.includes(a.name.toLowerCase()));
-    if (hit) return hit;
-  }
-  return actors[Math.min(fallbackIdx, actors.length - 1)] || actors[0];
-}
-
-function getActorPos(name, fallbackIdx = 0) {
-  let a = findActorByName(name, fallbackIdx);
-  if (a) return { x: a.x, y: 1.25 * a.scale + 0.25, z: a.z, actor: a };
-  return { x: fallbackIdx === 0 ? -2.0 : 1.6, y: 1.2, z: 0.6, actor: null };
-}
-
-function triggerActorAnim(actor, kind, duration = 0.85, target = null) {
-  if (!actor) return;
-  actor.anim = { kind, start: performance.now(), duration: duration * 1000, tx: target ? target.x : actor.x, tz: target ? target.z : actor.z };
-}
-
-function burstSparks(x, y, z, color, count = 18, speed = 4.2, upward = 2.6, size = 0.13) {
-  let cap = state.fx === 'REDUCED' ? Math.ceil(count * 0.4) : count;
-  for (let i = 0; i < cap; i++) {
-    let ang = Math.random() * TAU, spd = (0.35 + Math.random() * 0.85) * speed;
-    vfxSparks.push({
-      x, y, z,
-      vx: Math.cos(ang) * spd,
-      vy: (Math.random() * 0.8 + 0.2) * upward,
-      vz: Math.sin(ang) * spd,
-      color: i % 3 === 0 ? shadeHex(color, 1.35) : color,
-      size: size * (0.65 + Math.random() * 0.75),
-      life: 0.55 + Math.random() * 0.65,
-      age: 0,
-      rot: Math.random() * TAU
-    });
-  }
-  if (vfxSparks.length > 260) vfxSparks = vfxSparks.slice(-260);
-}
-
-const VFX_DEFAULTS = {
-  melee_clash: '#ffcf66', fireball: '#ff6b2b', lightning: '#6be6ff', arcane_beam: '#c084fc',
-  ice_shard: '#7dd3fc', shadow_slash: '#a855f7', telekinesis: '#38bdf8', shield_block: '#60a5fa',
-  heal_aura: '#4ade80', teleport_blink: '#e879f9', summon: '#facc15', explosion: '#fb923c',
-  flourish: '#e6bc78', chaos_glitch: '#f43f5e',
-  swarm: '#facc15', bullet_barrage: '#fde047', toxic_cloud: '#84cc16',
-  meteor: '#f97316', time_rewind: '#fbbf24', portal_rift: '#a855f7'
-};
-
-function spawnVfx(fx) {
-  if (!renderOK || !fx) return;
-  let type = VFX_DEFAULTS[fx.type] ? fx.type : 'flourish';
-  let color = safeHex(fx.color, VFX_DEFAULTS[type]);
-  let src = getActorPos(fx.actor, 0);
-  let dst = (fx.target && String(fx.target).toLowerCase() === 'center')
-    ? { x: 0, y: 1.2, z: 0.5, actor: null }
-    : getActorPos(fx.target, actors.length > 1 ? 1 : 0);
-  if (src.actor && dst.actor && src.actor === dst.actor && actors.length > 1) {
-    dst = getActorPos('', actors[0] === src.actor ? 1 : 0);
-  }
-  let now = performance.now();
-  let dur = type === 'arcane_beam' || type === 'summon' || type === 'telekinesis' ? 1450 : 1150;
-  vfxEffects.push({
-    type, color, start: now, duration: dur,
-    sx: src.x, sy: src.y, sz: src.z,
-    dx: dst.x, dy: dst.y, dz: dst.z,
-    impacted: false, seed: Math.random() * 100
-  });
-
-  // Synchronized character choreography!
-  if (type === 'melee_clash' || type === 'shadow_slash') {
-    triggerActorAnim(src.actor, 'lunge', 0.85, dst);
-    if (dst.actor && dst.actor !== src.actor) setTimeout(() => triggerActorAnim(dst.actor, 'recoil', 0.65, src), 280);
-  } else if (type === 'shield_block') {
-    triggerActorAnim(src.actor, 'block', 1.15);
-    burstSparks(src.x, src.y, src.z, color, 16, 3.2, 2.0, 0.11);
-  } else if (type === 'teleport_blink') {
-    triggerActorAnim(src.actor, 'blink', 0.95);
-    burstSparks(src.x, src.y, src.z, color, 24, 3.6, 3.4, 0.12);
-  } else if (type === 'flourish' || type === 'heal_aura') {
-    triggerActorAnim(src.actor, 'spin', 0.95);
-    burstSparks(src.x, src.y, src.z, color, 20, 2.8, 3.8, 0.11);
-  } else {
-    triggerActorAnim(src.actor, 'cast', 1.05, dst);
-    if (dst.actor && dst.actor !== src.actor && type !== 'summon') {
-      setTimeout(() => triggerActorAnim(dst.actor, 'recoil', 0.7, src), 420);
-    }
-  }
-}
-
-function queueActionFx(fxList) {
-  if (!Array.isArray(fxList) || !fxList.length) return;
-  fxList.slice(0, 3).forEach((fx, idx) => {
-    setTimeout(() => spawnVfx(fx), idx * 480);
-  });
-}
-
-function triggerInstantActionVfx(playerText, actorOverride = '') {
-  let s = String(playerText || '').toLowerCase();
-  if (!renderOK || !actors.length) return;
-  let targetNpc = actors.slice(1).find(a => s.includes(a.name.toLowerCase()));
-  let targetName = targetNpc ? targetNpc.name : (actors[actors.length - 1]?.name || 'center');
-  let rookName = actorOverride || actors[0]?.name || 'Rook';
-
-  if (/\b(glock|gun|shoot|shot|pistol|bullet|rifle|blaster|pop a cap|spray)\b/.test(s)) spawnVfx({ type: 'bullet_barrage', actor: rookName, target: targetName });
-  else if (/\b(bee|bees|swarm|wasp|bug|insect|bat|locust|mosquit)\b/.test(s)) spawnVfx({ type: 'swarm', actor: rookName, target: targetName });
-  else if (/\b(poison|toxic|plague|acid|gas|fart|diarrhea|rot|curse|disease|pink eye)\b/.test(s)) spawnVfx({ type: 'toxic_cloud', actor: rookName, target: targetName });
-  else if (/\b(meteor|comet|asteroid|sky fall|nuke)\b/.test(s)) spawnVfx({ type: 'meteor', actor: rookName, target: targetName });
-  else if (/\b(rewind|reverse time|time travel|turn back time|undo time|clock)\b/.test(s)) spawnVfx({ type: 'time_rewind', actor: rookName, target: 'center' });
-  else if (/\b(rift|dimension|tear reality|black hole)\b/.test(s)) spawnVfx({ type: 'portal_rift', actor: rookName, target: 'center' });
-  else if (/\b(fire|flame|burn|inferno|fireball|pyro|incinerate)\b/.test(s)) spawnVfx({ type: 'fireball', actor: rookName, target: targetName });
-  else if (/\b(lightning|shock|thunder|bolt|zap|electr)\b/.test(s)) spawnVfx({ type: 'lightning', actor: rookName, target: targetName });
-  else if (/\b(ice|frost|freeze|blizzard|shard|snow)\b/.test(s)) spawnVfx({ type: 'ice_shard', actor: rookName, target: targetName });
-  else if (/\b(beam|laser|ray|blast|kamehameha|arcane)\b/.test(s)) spawnVfx({ type: 'arcane_beam', actor: rookName, target: targetName });
-  else if (/\b(shadow|dark|void|slash|cut|blade|sword|stab)\b/.test(s)) spawnVfx({ type: 'shadow_slash', actor: rookName, target: targetName });
-  else if (/\b(punch|kick|fight|hit|slap|brawl|duel|attack|smack|tackle|throw hands|sucker)\b/.test(s)) spawnVfx({ type: 'melee_clash', actor: rookName, target: targetName });
-  else if (/\b(shield|block|ward|barrier|defend|parry)\b/.test(s)) spawnVfx({ type: 'shield_block', actor: rookName, target: rookName });
-  else if (/\b(heal|cure|mend|restore|bless)\b/.test(s)) spawnVfx({ type: 'heal_aura', actor: rookName, target: rookName });
-  else if (/\b(teleport|blink|warp|vanish|dash)\b/.test(s)) spawnVfx({ type: 'teleport_blink', actor: rookName, target: rookName });
-  else if (/\b(summon|conjure|portal|invoke|ritual)\b/.test(s)) spawnVfx({ type: 'summon', actor: rookName, target: 'center' });
-  else if (/\b(explod|boom|detonat|nuke|kaboom)\b/.test(s)) spawnVfx({ type: 'explosion', actor: rookName, target: targetName });
-  else if (/\b(telekines|levitat|lift|yeet|fling|hurl|throw)\b/.test(s)) spawnVfx({ type: 'telekinesis', actor: rookName, target: targetName });
-  else if (/\b(glitch|4th wall|fourth wall|break|code|matrix|prompt|narrator)\b/.test(s)) spawnVfx({ type: 'chaos_glitch', actor: rookName, target: 'center' });
-  else if (/\b(cast|spell|magic|wand|staff)\b/.test(s)) spawnVfx({ type: 'flourish', actor: rookName, target: targetName });
-}
-
-function drawRing(cx, cy, cz, radius, segments, color, rotOffset, boxSize = 0.14, vertical = false) {
-  for (let i = 0; i < segments; i++) {
-    let ang = (i / segments) * TAU + rotOffset;
-    let rx = cx + Math.cos(ang) * radius;
-    let ry = vertical ? cy + Math.sin(ang) * radius : cy;
-    let rz = vertical ? cz : cz + Math.sin(ang) * radius;
-    draw(item('box', color, rx, ry, rz, boxSize, boxSize, boxSize, ang, rotOffset, 0, 0.95));
-  }
-}
-
-function renderVfx(now, dt, t, reduced) {
-  // Update & draw physics sparks
-  for (let i = vfxSparks.length - 1; i >= 0; i--) {
-    let sp = vfxSparks[i];
-    sp.age += dt;
-    if (sp.age >= sp.life) { vfxSparks.splice(i, 1); continue; }
-    sp.vy -= 7.8 * dt;
-    sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.z += sp.vz * dt;
-    if (sp.y < 0.06) { sp.y = 0.06; sp.vy = Math.abs(sp.vy) * 0.42; sp.vx *= 0.72; sp.vz *= 0.72; }
-    let fade = 1 - sp.age / sp.life;
-    let sc = sp.size * (0.35 + fade * 0.85);
-    draw(item('box', sp.color, sp.x, sp.y, sp.z, sc, sc, sc, sp.rot + sp.age * 5, sp.rot + sp.age * 7, 0, 0.95));
-  }
-
-  // Update & draw choreographed 3D VFX
-  for (let i = vfxEffects.length - 1; i >= 0; i--) {
-    let fx = vfxEffects[i];
-    let p = (now - fx.start) / fx.duration;
-    if (p >= 1) { vfxEffects.splice(i, 1); continue; }
-    let segs = reduced ? 8 : 14;
-
-    if (fx.type === 'fireball' || fx.type === 'ice_shard' || fx.type === 'telekinesis') {
-      let flyP = Math.min(1, p / 0.55);
-      let cx = fx.sx + (fx.dx - fx.sx) * flyP;
-      let cy = fx.sy + (fx.dy - fx.sy) * flyP + Math.sin(flyP * Math.PI) * (fx.type === 'telekinesis' ? 1.55 : 0.9);
-      let cz = fx.sz + (fx.dz - fx.sz) * flyP;
-      if (flyP < 1) {
-        let count = fx.type === 'ice_shard' ? 4 : fx.type === 'telekinesis' ? 5 : 1;
-        for (let k = 0; k < count; k++) {
-          let ox = count > 1 ? Math.cos(t * 9 + k * 1.5) * 0.38 : 0;
-          let oy = count > 1 ? Math.sin(t * 9 + k * 1.5) * 0.32 : 0;
-          let sc = fx.type === 'fireball' ? 0.42 : 0.24;
-          draw(item('box', fx.color, cx + ox, cy + oy, cz, sc, sc, fx.type === 'ice_shard' ? 0.52 : sc, t * 7, t * 9, k, 1.0));
-        }
-        // Glowing trail
-        for (let tr = 1; tr <= 4; tr++) {
-          let tp = Math.max(0, flyP - tr * 0.06);
-          let tx = fx.sx + (fx.dx - fx.sx) * tp;
-          let ty = fx.sy + (fx.dy - fx.sy) * tp + Math.sin(tp * Math.PI) * 0.9;
-          let tz = fx.sz + (fx.dz - fx.sz) * tp;
-          let ts = Math.max(0.06, 0.24 - tr * 0.045);
-          draw(item('box', shadeHex(fx.color, 1.3), tx, ty, tz, ts, ts, ts, t * 5, t * 4, 0, 0.9));
-        }
-      } else {
-        if (!fx.impacted) {
-          fx.impacted = true;
-          burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 26, 5.2, 3.8, 0.14);
-        }
-        let imp = (p - 0.55) / 0.45;
-        drawRing(fx.dx, 0.22, fx.dz, 0.4 + imp * 2.2, segs, fx.color, t * 5, 0.18 * (1 - imp * 0.7));
-        drawRing(fx.dx, fx.dy, fx.dz, 0.2 + imp * 1.4, segs, shadeHex(fx.color, 1.3), -t * 4, 0.15 * (1 - imp * 0.7), true);
-      }
-    } else if (fx.type === 'lightning') {
-      let steps = 9;
-      for (let s = 0; s < steps; s++) {
-        let u = s / steps;
-        let lx = fx.sx + (fx.dx - fx.sx) * u + Math.sin(s * 7.3 + Math.floor(t * 16)) * (s === 0 ? 0 : 0.34);
-        let ly = fx.sy + (fx.dy - fx.sy) * u + 0.6 * Math.sin(u * Math.PI) + Math.cos(s * 5.1 + Math.floor(t * 16)) * 0.22;
-        let lz = fx.sz + (fx.dz - fx.sz) * u;
-        let sc = (1 - p * 0.5) * 0.20;
-        draw(item('box', s % 2 ? '#ffffff' : fx.color, lx, ly, lz, sc * 1.4, sc, sc, t * 8, u * 4, 0, 1.0));
-      }
-      if (!fx.impacted && p > 0.18) {
-        fx.impacted = true;
-        burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 24, 5.5, 3.2, 0.12);
-      }
-      drawRing(fx.dx, 0.2, fx.dz, 0.5 + p * 1.8, segs, fx.color, t * 8, 0.13 * (1 - p * 0.6));
-    } else if (fx.type === 'arcane_beam') {
-      let beamP = Math.sin(Math.min(1, p) * Math.PI);
-      let steps = reduced ? 10 : 18;
-      for (let s = 0; s <= steps; s++) {
-        let u = s / steps;
-        let bx = fx.sx + (fx.dx - fx.sx) * u;
-        let by = fx.sy + (fx.dy - fx.sy) * u;
-        let bz = fx.sz + (fx.dz - fx.sz) * u;
-        let core = 0.22 * beamP;
-        draw(item('box', '#ffffff', bx, by, bz, core, core, core, t * 9, u * 6, 0, 1.0));
-        let spirX = Math.cos(u * 12 - t * 14) * 0.35 * beamP;
-        let spirY = Math.sin(u * 12 - t * 14) * 0.35 * beamP;
-        draw(item('box', fx.color, bx + spirX * 0.3, by + spirY, bz + spirX, 0.14 * beamP, 0.14 * beamP, 0.14 * beamP, t * 6, 0, 0, 0.95));
-      }
-      if (!fx.impacted && p > 0.25) {
-        fx.impacted = true;
-        burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 24, 4.8, 3.0, 0.13);
-      }
-      drawRing(fx.sx, fx.sy, fx.sz, 0.55 * beamP, 10, fx.color, t * 7, 0.11, true);
-    } else if (fx.type === 'melee_clash' || fx.type === 'shadow_slash') {
-      let mx = (fx.sx + fx.dx) * 0.5, my = (fx.sy + fx.dy) * 0.5, mz = (fx.sz + fx.dz) * 0.5;
-      let arcCount = reduced ? 7 : 12;
-      for (let k = 0; k < arcCount; k++) {
-        let a = -1.3 + (k / arcCount) * 2.6 + p * 1.4;
-        let rad = 0.9 + p * 1.3;
-        let ax = mx + Math.cos(a) * rad * 0.7;
-        let ay = my + Math.sin(a) * rad * 0.9;
-        let az = mz + Math.sin(a) * 0.45;
-        let sc = (1 - p * 0.65) * 0.24;
-        draw(item('box', k % 2 ? '#ffffff' : fx.color, ax, ay, az, sc * 1.5, sc * 0.6, sc, 0, 0, a, 1.0));
-      }
-      if (!fx.impacted && p > 0.22) {
-        fx.impacted = true;
-        burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 22, 5.0, 3.2, 0.13);
-      }
-      drawRing(fx.dx, 0.18, fx.dz, 0.3 + p * 1.9, segs, fx.color, t * 6, 0.14 * (1 - p * 0.7));
-    } else if (fx.type === 'shield_block') {
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.sx, fx.sy, fx.sz, 1.05, segs, fx.color, t * 4, 0.16 * fade, true);
-      drawRing(fx.sx, fx.sy, fx.sz, 1.05, segs, shadeHex(fx.color, 1.3), -t * 3.5, 0.14 * fade, false);
-      drawRing(fx.sx, 0.18, fx.sz, 1.15, segs, fx.color, t * 2.5, 0.12 * fade, false);
-    } else if (fx.type === 'heal_aura' || fx.type === 'flourish') {
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.sx, 0.2 + p * 1.8, fx.sz, 0.85 + Math.sin(p * Math.PI) * 0.35, segs, fx.color, t * 5, 0.14 * fade);
-      drawRing(fx.sx, 0.15, fx.sz, 1.15, segs, shadeHex(fx.color, 1.25), -t * 3, 0.11 * fade);
-    } else if (fx.type === 'teleport_blink') {
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.sx, 0.2 + p * 2.4, fx.sz, 0.75 * fade + 0.15, segs, fx.color, t * 9, 0.16 * fade);
-      draw(item('box', fx.color, fx.sx, 1.3, fx.sz, 0.35 * fade, 2.8 * fade, 0.35 * fade, 0, t * 8, 0, 0.95));
-    } else if (fx.type === 'summon') {
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.dx, 0.16, fx.dz, 1.55, segs + 4, fx.color, t * 4, 0.16 * fade);
-      drawRing(fx.dx, 0.22 + p * 2.6, fx.dz, 0.95, segs, shadeHex(fx.color, 1.3), -t * 6, 0.13 * fade);
-      draw(item('box', fx.color, fx.dx, 1.8, fx.dz, 0.45 * fade, 3.8 * fade, 0.45 * fade, 0, t * 5, 0, 0.85));
-      if (!fx.impacted && p > 0.35) { fx.impacted = true; burstSparks(fx.dx, 0.4, fx.dz, fx.color, 24, 3.5, 5.0, 0.13); }
-    } else if (fx.type === 'explosion') {
-      if (!fx.impacted) {
-        fx.impacted = true;
-        burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 34, 6.2, 4.8, 0.16);
-        burstSparks(fx.dx, fx.dy, fx.dz, '#fde047', 16, 4.4, 3.6, 0.13);
-      }
-      let fade = 1 - p;
-      drawRing(fx.dx, 0.22, fx.dz, 0.4 + p * 3.2, segs + 4, fx.color, t * 5, 0.22 * fade);
-      drawRing(fx.dx, fx.dy, fx.dz, 0.3 + p * 2.4, segs, '#fde047', -t * 6, 0.18 * fade, true);
-    } else if (fx.type === 'chaos_glitch') {
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.dx, 1.2, fx.dz, 1.2 + Math.sin(t * 6) * 0.2, segs, '#d946ef', t * 4, 0.15 * fade);
-      drawRing(fx.dx, 1.5, fx.dz, 0.95, segs, '#22d3ee', -t * 5, 0.13 * fade, true);
-      if (!fx.impacted && p > 0.2) { fx.impacted = true; burstSparks(fx.dx, 1.3, fx.dz, '#d946ef', 18, 4.0, 3.5, 0.14); }
-    } else if (fx.type === 'swarm') {
-      // Orbiting buzzing voxel swarm (bees/sprites/bats) swarming the target!
-      let fade = Math.sin(p * Math.PI);
-      let count = reduced ? 8 : 16;
-      for (let k = 0; k < count; k++) {
-        let ang = t * 9 + k * (TAU / count);
-        let rad = 0.55 + Math.sin(t * 6 + k) * 0.45;
-        let sx = fx.dx + Math.cos(ang) * rad;
-        let sy = fx.dy + Math.sin(t * 8 + k * 1.7) * 0.55;
-        let sz = fx.dz + Math.sin(ang) * rad;
-        let sc = 0.14 * (0.4 + fade * 0.7);
-        draw(item('box', k % 2 ? fx.color : '#18181b', sx, sy, sz, sc, sc * 0.85, sc * 1.2, 0, ang, 0, k % 2 ? 0.9 : 0.2));
-      }
-      if (!fx.impacted && p > 0.25) { fx.impacted = true; burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 16, 3.8, 2.8, 0.10); }
-    } else if (fx.type === 'bullet_barrage') {
-      // Rapid muzzle flashes & glowing tracer streaks!
-      for (let b = 0; b < 4; b++) {
-        let bp = (p * 2.2 - b * 0.28);
-        if (bp < 0 || bp > 1) continue;
-        let bx = fx.sx + (fx.dx - fx.sx) * bp;
-        let by = fx.sy + (fx.dy - fx.sy) * bp + (b - 1.5) * 0.08;
-        let bz = fx.sz + (fx.dz - fx.sz) * bp;
-        draw(item('box', '#ffffff', bx, by, bz, 0.42, 0.08, 0.08, 0, 0, 0, 1.0));
-        draw(item('box', fx.color, fx.sx, fx.sy, fx.sz, 0.26 * (1 - bp), 0.26 * (1 - bp), 0.26 * (1 - bp), t * 9, 0, 0, 1.0));
-      }
-      if (!fx.impacted && p > 0.28) { fx.impacted = true; burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 22, 5.8, 2.6, 0.10); }
-    } else if (fx.type === 'toxic_cloud') {
-      // Rising bubbling green/violet cursed voxel cloud!
-      let fade = Math.sin(p * Math.PI);
-      let blobs = reduced ? 7 : 13;
-      for (let k = 0; k < blobs; k++) {
-        let ang = k * 1.7 + t * 1.2;
-        let rad = 0.35 + (k % 4) * 0.38;
-        let cx = fx.dx + Math.cos(ang) * rad;
-        let cy = 0.25 + ((p * 1.8 + k * 0.13) % 1.6);
-        let cz = fx.dz + Math.sin(ang) * rad;
-        let sc = (0.24 + (k % 3) * 0.10) * fade;
-        draw(item('box', k % 3 === 0 ? '#a855f7' : fx.color, cx, cy, cz, sc, sc, sc, t * 2, t * 3, 0, 0.8));
-      }
-    } else if (fx.type === 'meteor') {
-      // Flaming voxel meteor plummeting from the sky + huge shockwave!
-      let fall = Math.min(1, p / 0.55);
-      if (fall < 1) {
-        let mx = fx.dx + (1 - fall) * 2.5, my = fx.dy + (1 - fall) * 7.0, mz = fx.dz - (1 - fall) * 1.5;
-        draw(item('box', '#451a03', mx, my, mz, 0.92, 0.92, 0.92, t * 5, t * 7, 0, 0.4));
-        draw(item('box', fx.color, mx, my, mz, 1.08, 0.65, 1.08, t * 6, -t * 5, 0, 1.0));
-        draw(item('box', '#fde047', mx + 0.3, my + 0.8, mz - 0.2, 0.52, 0.52, 0.52, t * 8, 0, 0, 0.95));
-      } else {
-        if (!fx.impacted) {
-          fx.impacted = true;
-          burstSparks(fx.dx, fx.dy, fx.dz, fx.color, 36, 6.8, 5.2, 0.17);
-          burstSparks(fx.dx, fx.dy, fx.dz, '#fde047', 18, 4.8, 4.0, 0.14);
-        }
-        let imp = (p - 0.55) / 0.45;
-        drawRing(fx.dx, 0.22, fx.dz, 0.5 + imp * 3.6, segs + 4, fx.color, t * 5, 0.24 * (1 - imp));
-        drawRing(fx.dx, fx.dy, fx.dz, 0.4 + imp * 2.5, segs, '#fde047', -t * 6, 0.18 * (1 - imp), true);
-      }
-    } else if (fx.type === 'time_rewind') {
-      // Reverse-spinning golden clockwork rings!
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.dx, 1.4, fx.dz, 1.9, segs + 6, fx.color, -t * 5.5, 0.16 * fade, true);
-      drawRing(fx.dx, 1.4, fx.dz, 1.25, segs, '#60a5fa', t * 7.5, 0.13 * fade, true);
-      drawRing(fx.dx, 0.22, fx.dz, 2.1, segs + 4, fx.color, -t * 4.0, 0.14 * fade, false);
-    } else if (fx.type === 'portal_rift') {
-      // Vertical glowing dimensional tear!
-      let fade = Math.sin(p * Math.PI);
-      drawRing(fx.dx, 1.6, fx.dz, 1.15 * fade + 0.2, segs + 4, fx.color, t * 5, 0.16 * fade, true);
-      draw(item('box', '#1e1b4b', fx.dx, 1.6, fx.dz, 0.55 * fade, 2.3 * fade, 0.12, 0, 0, 0, 0.4));
-      draw(item('box', '#e879f9', fx.dx, 1.6, fx.dz, 0.22 * fade, 2.1 * fade, 0.18, 0, 0, 0, 0.95));
-      if (!fx.impacted && p > 0.25) { fx.impacted = true; burstSparks(fx.dx, 1.6, fx.dz, fx.color, 20, 4.2, 3.2, 0.12); }
-    }
-  }
-}
-
-function drawArticulatedActor(a, t, now, reduced, isBg = false) {
-  let walkCycle = 0, bob = 0, ax = a.x, az = a.z, rotY = a.rot || 0, scaleY = a.scale, scaleX = a.scale;
-  let armLRot = 0, armRRot = 0, legLRot = 0, legRRot = 0, headRot = 0;
-
-  if (isBg) {
-    let walk = reduced ? 0 : Math.sin(t * a.speed + a.phase);
-    let vel = reduced ? 0 : Math.cos(t * a.speed + a.phase);
-    ax = a.baseX + walk * a.range;
-    walkCycle = reduced ? 0 : Math.sin(t * 5.2 + a.phase);
-    bob = reduced ? 0 : Math.abs(walkCycle) * 0.06;
-    rotY = vel >= 0 ? 1.15 : -1.15;
-    legLRot = walkCycle * 0.55;
-    legRRot = -walkCycle * 0.55;
-    armLRot = -walkCycle * 0.45;
-    armRRot = walkCycle * 0.45;
-  } else {
-    let st = a.stance || 'idle';
-    if (!reduced) {
-      if (st === 'combat') {
-        bob = Math.abs(Math.sin(t * 4.2 + a.x)) * 0.06;
-        armRRot = -0.75 + Math.sin(t * 4.2) * 0.18;
-        armLRot = -0.35 - Math.sin(t * 4.2) * 0.14;
-      } else if (st === 'casting') {
-        bob = 0.16 + Math.sin(t * 3.2 + a.x) * 0.07;
-        armLRot = -1.15; armRRot = -1.25;
-      } else if (st === 'guarded') {
-        bob = Math.sin(t * 2.4 + a.x) * 0.025;
-        armLRot = -0.85; armRRot = -0.85;
-      } else if (st === 'celebrating') {
-        bob = Math.abs(Math.sin(t * 5.0 + a.x)) * 0.16;
-        armLRot = -1.45; armRRot = -1.45;
-      } else if (st === 'startled') {
-        bob = Math.abs(Math.sin(t * 6.0)) * 0.07;
-        armLRot = -0.9; armRRot = -0.9;
-      } else {
-        bob = Math.sin(t * 2.0 + a.x) * 0.035;
-        armLRot = Math.sin(t * 1.6 + a.x) * 0.08;
-        armRRot = -Math.sin(t * 1.6 + a.x) * 0.08;
-        headRot = Math.sin(t * 0.9 + a.x * 2) * 0.09;
-      }
-    }
-
-    // Active one-shot action choreography
-    if (a.anim) {
-      let ap = (now - a.anim.start) / a.anim.duration;
-      if (ap >= 1) {
-        a.anim = null;
-      } else {
-        let wave = Math.sin(ap * Math.PI);
-        if (a.anim.kind === 'lunge') {
-          let dash = ap < 0.45 ? Math.sin((ap / 0.45) * (Math.PI / 2)) : Math.cos(((ap - 0.45) / 0.55) * (Math.PI / 2));
-          ax = a.x + (a.anim.tx - a.x) * 0.62 * dash;
-          az = a.z + (a.anim.tz - a.z) * 0.62 * dash;
-          bob += wave * 0.24;
-          armRRot = -1.55 * wave;
-          armLRot = 0.6 * wave;
-          legLRot = -0.55 * wave;
-          legRRot = 0.55 * wave;
-        } else if (a.anim.kind === 'cast') {
-          bob += wave * 0.34;
-          armLRot = -1.45 * wave;
-          armRRot = -1.65 * wave;
-        } else if (a.anim.kind === 'recoil') {
-          let dir = Math.sign(a.x - a.anim.tx) || 1;
-          ax = a.x + dir * 0.45 * wave;
-          bob += wave * 0.18;
-          armLRot = -0.95 * wave;
-          armRRot = -0.95 * wave;
-        } else if (a.anim.kind === 'block') {
-          armLRot = -1.15 * wave;
-          armRRot = -1.15 * wave;
-        } else if (a.anim.kind === 'spin') {
-          rotY += ap * TAU;
-          bob += wave * 0.28;
-          armLRot = -1.2 * wave;
-          armRRot = -1.2 * wave;
-        } else if (a.anim.kind === 'blink') {
-          scaleX = a.scale * Math.max(0.12, 1 - wave * 0.85);
-          scaleY = a.scale * (1 + wave * 0.75);
-        }
-      }
-    }
-  }
-
-  if (!reduced) {
-    if (HOVER_ROLES.has(a.role)) bob += 0.28 + Math.sin(t * 3.4 + a.x) * 0.14;
-    else if (a.role === 'slime') {
-      let bnc = Math.abs(Math.sin(t * 3.6 + a.x));
-      bob += bnc * 0.22;
-      scaleY = a.scale * (0.88 + bnc * 0.22);
-      scaleX = a.scale * (1.08 - bnc * 0.12);
-    }
-  }
-
-  let baseM = transform(ax, bob, az, scaleX, scaleY, scaleX, 0, rotY, 0);
-  let mLegL = legLRot ? mul(baseM, pivotRotX(-.19, .60, 0, legLRot)) : baseM;
-  let mLegR = legRRot ? mul(baseM, pivotRotX(.19, .60, 0, legRRot)) : baseM;
-  let mArmL = armLRot ? mul(baseM, pivotRotX(-.50, 1.30, 0, armLRot)) : baseM;
-  let mArmR = armRRot ? mul(baseM, pivotRotX(.50, 1.30, 0, armRRot)) : baseM;
-  let mHead = headRot ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, headRot, 0)) : baseM;
-  let flap = reduced ? 0 : Math.sin(t * (a.role === 'fairy' ? 16 : 7) + a.x) * 0.36;
-  let mWingL = flap ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, flap, 0)) : baseM;
-  let mWingR = flap ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, -flap, 0)) : baseM;
-  let capeSway = reduced ? 0 : (Math.sin(t * 2.6 + a.x) * 0.10);
-  let mCape = capeSway ? mul(baseM, pivotRotX(0, 1.25, -.28, capeSway)) : baseM;
-  let mBee = (!reduced && a.role === 'bee_swarm') ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, t * 4.5, 0)) : baseM;
-
-  for (let o of a.l) {
-    let pm = baseM;
-    if (o.tag === 'legL') pm = mLegL;
-    else if (o.tag === 'legR') pm = mLegR;
-    else if (o.tag === 'armL') pm = mArmL;
-    else if (o.tag === 'armR') pm = mArmR;
-    else if (o.tag === 'head') pm = mHead;
-    else if (o.tag === 'wingL') pm = mWingL;
-    else if (o.tag === 'wingR') pm = mWingR;
-    else if (o.tag === 'cape') pm = mCape;
-    else if (o.tag === 'bee') pm = mBee;
-    else if (o.tag === 'orb') {
-      let pulse = reduced ? 1 : (1 + Math.sin(t * 5.2 + a.x) * 0.14);
-      let orbM = mul(mArmR, transform(0, reduced ? 0 : Math.sin(t * 4.0) * 0.07, 0, 1, 1, 1, 0, 0, 0));
-      let mm = o.m.slice(); mm[0] *= pulse; mm[5] *= pulse; mm[10] *= pulse;
-      draw({ ...o, m: mm }, orbM);
-      continue;
-    }
-    if (!isBg && o.blink && ((t + a.x * .37 + 10) % 4.6) < .11) {
-      let mm = o.m.slice(); mm[5] *= .13; draw({ ...o, m: mm }, pm);
-    } else {
-      draw(o, pm);
-    }
-  }
-}
-
-function frame(now) {
-  if (!renderer) return;
-  let dt = Math.min(0.05, Math.max(0.001, (now - lastFrameNow) / 1000));
-  lastFrameNow = now;
-  let t = (now - t0) / 1000, w = canvas.clientWidth, h = canvas.clientHeight, asp = w / Math.max(1, h);
-  if (cam3d.aspect !== asp || renderer.domElement.width !== Math.round(w * renderer.getPixelRatio())) {
-    renderer.setSize(w, h, false); cam3d.aspect = asp; cam3d.updateProjectionMatrix();
-  }
-  let reduced = state.fx === 'REDUCED';
-  // Completely steady, shake-free camera!
-  let ez = Math.max(12.2, 16.0 / asp);
-  cam3d.position.set(orbit, 4.15, ez);
-  cam3d.lookAt(0, 1.5, -0.4);
-
-  let fog = new THREE.Color().setRGB(...palette.fog, THREE.SRGBColorSpace);
-  stage3d.background = fog; stage3d.fog = new THREE.Fog(fog, 15, 36);
-  keyLight.color.setRGB(...palette.key, THREE.SRGBColorSpace);
-  fillLight.color.setRGB(...palette.accent, THREE.SRGBColorSpace);
-  glowLights.forEach((l, i) => { l.color.setRGB(...palette.accent, THREE.SRGBColorSpace); l.intensity = 7.2 + (vfxEffects.length ? 1.8 : 0); });
-  cursor = 0;
-
-  // Animated environment props (floating books, crystal orbs, torch flames, drifting voxel clouds)
-  for (let pr of animProps) {
-    let py = pr.y + (reduced ? 0 : Math.sin(t * 2.1 + pr.phase) * 0.22);
-    if (pr.kind === 'book') {
-      draw(item('box', pr.color, pr.x, py, pr.z, 0.45, 0.55, 0.22, 0.1, t * 0.7 + pr.phase, 0.14, 0.65));
-    } else if (pr.kind === 'crystal_orb') {
-      draw(item('box', pr.color, pr.x, py, pr.z, 0.34, 0.34, 0.34, t * 0.8, t * 1.3 + pr.phase, 0, 0.92));
-    } else if (pr.kind === 'torch_flame') {
-      let fl = reduced ? 1 : (0.88 + Math.sin(t * 7.5 + pr.phase) * 0.16);
-      draw(item('box', '#f97316', pr.x, pr.y, pr.z, 0.24 * fl, 0.34 * fl, 0.24 * fl, 0, t * 2.5, 0, 0.95));
-      draw(item('box', '#fef08a', pr.x, pr.y + 0.12, pr.z, 0.14 * fl, 0.20 * fl, 0.14 * fl, 0, -t * 3.0, 0, 1.0));
-    } else if (pr.kind === 'cloud') {
-      let cx = ((pr.x + (reduced ? 0 : t * 0.28) + 18) % 36) - 18;
-      draw(item('box', pr.color, cx, pr.y, pr.z, 2.8, 0.55, 1.3, 0, 0, 0, 0.12));
-      draw(item('box', pr.color, cx + 0.7, pr.y + 0.32, pr.z, 1.5, 0.45, 1.0, 0, 0, 0, 0.15));
-    }
-  }
-
-  // Draw articulated foreground actors (smooth stances & combat choreography!)
-  for (let a of actors) drawArticulatedActor(a, t, now, reduced, false);
-
-  // Draw animated background NPCs strolling with real walking leg/arm cycles!
-  for (let b of bgActors) drawArticulatedActor(b, t, now, reduced, true);
-
-  // Render active 3D combat/spell VFX & glowing voxel sparks
-  renderVfx(now, dt, t, reduced);
-
-  // Dynamic biome weather particles (rain, snow, embers, fireflies, toxic_spores, ash)
-  let weather = state.world_gen?.weather || 'fireflies';
-  if (weather !== 'none') {
-    for (let q of particles.slice(0, reduced ? 10 : 34)) {
-      if (weather === 'rain') {
-        let yy = 5.4 - ((q.y + t * 5.8) % 5.4);
-        draw(item('box', '#93c5fd', q.x, yy, q.z, .035, .36, .035, 0, 0, 0.08, .6));
-      } else if (weather === 'snow') {
-        let yy = 5.2 - ((q.y + t * 0.65) % 5.2);
-        draw(item('box', '#f8fafc', q.x + .35 * Math.sin(t * .9 + q.phase), yy, q.z, .08, .08, .08, t * .5, t * .5, 0, .55));
-      } else if (weather === 'embers') {
-        let yy = (q.y + t * 0.95) % 5.2;
-        draw(item('box', q.phase % 2 > 1 ? '#fb923c' : '#fde047', q.x + .25 * Math.sin(t * 1.4 + q.phase), yy, q.z, .07, .07, .07, t, t * 1.2, 0, .95));
-      } else if (weather === 'toxic_spores') {
-        let yy = (q.y + t * 0.25) % 5.0;
-        draw(item('box', q.phase % 2 > 1 ? '#84cc16' : '#c084fc', q.x + .22 * Math.sin(t * .8 + q.phase), yy, q.z, .085, .085, .085, 0, t * .7, 0, .85));
-      } else if (weather === 'ash') {
-        let yy = 5.0 - ((q.y + t * 0.42) % 5.0);
-        draw(item('box', '#9ca3af', q.x + .30 * Math.sin(t * .6 + q.phase), yy, q.z, .07, .04, .07, t * .4, t * .6, 0, .2));
-      } else {
-        let yy = (q.y + t * .18) % 5.0;
-        draw(item('box', currentAccentHex, q.x + .15 * Math.sin(t * .6 + q.phase), yy, q.z, .07, .07, .07, 0, t * .4, 0, .75));
-      }
-    }
-  }
-
-  for (let i = cursor; i < pool.length; i++) pool[i].visible = false;
-  renderer.render(stage3d, cam3d);
-  requestAnimationFrame(frame);
-}
-
-// --- Pokémon BW2 Move Card Deck, 3/3 Energy & Dark Souls d20 Engine ---
-const EL_COLORS = {
-  FIRE: '#f97316', VOLT: '#facc15', ICE: '#38bdf8', DARK: '#a855f7',
-  ARCANE: '#c084fc', STRIKE: '#ef4444', GUARD: '#3b82f6', CHAOS: '#ec4899',
-  SWARM: '#eab308', LIFE: '#22c55e', TRICK: '#14b8a6'
-};
-const EL_VFX = {
-  FIRE: 'fireball', VOLT: 'lightning', ICE: 'ice_shard', DARK: 'shadow_slash',
-  ARCANE: 'arcane_beam', STRIKE: 'melee_clash', GUARD: 'shield_block', CHAOS: 'bullet_barrage',
-  SWARM: 'swarm', LIFE: 'heal_aura', TRICK: 'teleport_blink'
-};
-const STARTER_DECK = () => ([
-  { id: 'c1', name: 'Arcane Bolt', element: 'ARCANE', cost: 1, bonus: 1, vfx: 'arcane_beam', desc: 'Fire a focused violet lance of raw spellcraft.' },
-  { id: 'c2', name: 'Cinder Nova', element: 'FIRE', cost: 2, bonus: 2, vfx: 'fireball', desc: 'Hurl a roaring voxel fireball that scorches everything nearby.' },
-  { id: 'c3', name: 'Storm Fork', element: 'VOLT', cost: 2, bonus: 2, vfx: 'lightning', desc: 'Call down jagged chain lightning to stagger your foe.' },
-  { id: 'c4', name: 'Void Cleave', element: 'DARK', cost: 1, bonus: 1, vfx: 'shadow_slash', desc: 'Carve a dark crescent arc through guard and shadow.' },
-  { id: 'c5', name: 'Aegis Ward', element: 'GUARD', cost: 1, bonus: 2, vfx: 'shield_block', desc: 'Raise a shimmering hex barrier to parry incoming hits.' },
-  { id: 'c6', name: 'Frost Lance', element: 'ICE', cost: 1, bonus: 1, vfx: 'ice_shard', desc: 'Unleash razor-sharp crystal shards that chill the target.' },
-  { id: 'c7', name: 'Conjure Glock', element: 'CHAOS', cost: 2, bonus: 2, vfx: 'bullet_barrage', desc: 'Summon an illicit iron sidearm and unload arcane rounds.' },
-  { id: 'c8', name: 'Bee Swarm Hex', element: 'SWARM', cost: 1, bonus: 1, vfx: 'swarm', desc: 'Unleash an angry cloud of buzzing cursed bees.' },
-  { id: 'c9', name: 'Brawler Haymaker', element: 'STRIKE', cost: 0, bonus: 0, vfx: 'melee_clash', desc: 'Throw heavy hands at zero Energy cost—pure grit.' },
-  { id: 'c10', name: 'Blink Step', element: 'TRICK', cost: 0, bonus: 1, vfx: 'teleport_blink', desc: 'Phase-warp out of danger or behind an enemy blind spot.' },
-  { id: 'c11', name: 'Cataclysm Meteor', element: 'FIRE', cost: 3, bonus: 4, vfx: 'meteor', desc: 'Spend full Energy to drop a flaming voxel meteor from orbit.' },
-  { id: 'c12', name: 'Siphon & Mend', element: 'LIFE', cost: 1, bonus: 1, vfx: 'heal_aura', desc: 'Draw ambient magic to patch wounds and steady your stance.' }
-]);
-
-function shuffleArr(arr) {
-  let a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function makeFreshDeckState() {
-  let deck = shuffleArr(STARTER_DECK());
-  return {
-    energy: 3,
-    maxEnergy: 3,
-    hand: deck.slice(0, 4),
-    drawPile: deck.slice(4),
-    discardPile: [],
-    movesCollapsed: false,
-    lastRoll: null
-  };
-}
-
-let deckState = makeFreshDeckState();
-
-function drawReplacementCard(slotIdx) {
-  if (!deckState.drawPile.length && deckState.discardPile.length) {
-    deckState.drawPile = shuffleArr(deckState.discardPile);
-    deckState.discardPile = [];
-  }
-  let next = deckState.drawPile.shift();
-  if (next) deckState.hand[slotIdx] = next;
-  else deckState.hand.splice(slotIdx, 1);
-  while (deckState.hand.length < 4 && (deckState.drawPile.length || deckState.discardPile.length)) {
-    if (!deckState.drawPile.length) {
-      deckState.drawPile = shuffleArr(deckState.discardPile);
-      deckState.discardPile = [];
-    }
-    let c = deckState.drawPile.shift();
-    if (c) deckState.hand.push(c);
-  }
-}
-
-function rechargeEnergyAndHand() {
-  if (streamingNow) return;
-  deckState.energy = deckState.maxEnergy;
-  deckState.discardPile.push(...deckState.hand);
-  deckState.hand = [];
-  for (let i = 0; i < 4; i++) {
-    if (!deckState.drawPile.length && deckState.discardPile.length) {
-      deckState.drawPile = shuffleArr(deckState.discardPile);
-      deckState.discardPile = [];
-    }
-    let c = deckState.drawPile.shift();
-    if (c) deckState.hand.push(c);
-  }
-  let me = (mp.mode !== 'solo' ? mp.players.find(p => p.id === mp.selfId)?.name : state.party?.[0]?.name) || 'Rook';
-  if (renderOK) spawnVfx({ type: 'heal_aura', actor: me, target: me, color: '#38bdf8' });
-  state.deckState = deckState;
-  autoSave();
-  renderUI();
-  notice('⚡ Recharged 3/3 Energy & drew 4 fresh Move Cards!');
-}
-
-function rollDarkSoulsFallback(modifier = 0, cardName = '') {
-  let mod = Math.max(-3, Math.min(4, Number(modifier) || 0));
-  let raw = Math.floor(Math.random() * 20) + 1;
-  let total = raw + mod;
-  let tier, label, color, energy_refund = 0, directive;
-  if (raw === 1 || total <= 2) {
-    tier = 'catastrophic'; label = '☠️ CATASTROPHIC BLUNDER'; color = '#ef4444';
-    directive = 'BRUTAL DARK SOULS PUNISHMENT! Action goes catastrophically wrong, enemy counters hard, still fail forward.';
-  } else if (total <= 8) {
-    tier = 'failure'; label = '🩸 FAILURE'; color = '#f97316';
-    directive = 'CLEAN FAILURE! Enemy reads your move or spell fizzles; you lose ground or take a hit.';
-  } else if (total <= 13) {
-    tier = 'struggle'; label = '⚠️ GRIM STRUGGLE'; color = '#eab308';
-    directive = 'COSTLY PARTIAL SUCCESS! Barely scrape through at a painful price.';
-  } else if (raw === 20 || total >= 19) {
-    tier = 'critical'; label = '👑 CRITICAL TRIUMPH'; color = '#facc15'; energy_refund = 1;
-    directive = 'GLORIOUS DARK SOULS CRITICAL TRIUMPH! Devastating earned win; optionally award a new_card!';
-  } else {
-    tier = 'success'; label = '⚔️ HARD-EARNED SUCCESS'; color = '#4ade80';
-    directive = 'CRISP, EARNED VICTORY! Your move lands cleanly with real impact.';
-  }
-  return { raw, modifier: mod, total, tier, label, color, card_name: cardName, energy_refund, directive, source: 'browser' };
-}
-
-function formatRollLine(r) {
-  if (!r) return '';
-  let modStr = r.modifier ? ` ${r.modifier > 0 ? '+' : ''}${r.modifier}` : '';
-  let src = r.source === 'python' ? '🐍' : '🎲';
-  return `${src} d20(${r.raw})${modStr} = ${r.total} · ${r.label}`;
-}
-
-function showDiceRoll(roll, grantRefund = false) {
-  if (!roll) return;
-  deckState.lastRoll = roll;
-  let line = formatRollLine(roll);
-  let pill = $('diceStagePill');
-  pill.classList.remove('hidden');
-  pill.style.setProperty('--roll-col', roll.color || '#e6bc78');
-  pill.textContent = line;
-  let mini = $('lastRollMini');
-  mini.textContent = line;
-  mini.style.color = roll.color || '#e6bc78';
-
-  if (grantRefund && roll.energy_refund > 0) {
-    deckState.energy = Math.min(deckState.maxEnergy, deckState.energy + roll.energy_refund);
-    notice(`👑 CRITICAL TRIUMPH! +${roll.energy_refund} Energy refunded!`);
-  }
-  // Attach roll pill directly onto live beat in #story if present
-  let liveWrap = $('liveBeatWrap');
-  if (liveWrap) {
-    let rb = liveWrap.querySelector('.beat-roll');
-    if (!rb) {
-      rb = document.createElement('div');
-      rb.className = 'beat-roll';
-      let proseEl = $('liveBeatProse');
-      liveWrap.insertBefore(rb, proseEl);
-    }
-    rb.style.setProperty('--roll-col', roll.color || '#e6bc78');
-    rb.textContent = line;
-  }
-}
-
-function playMoveCard(slotIdx) {
-  if (streamingNow || !isMyTurn()) return;
-  let card = deckState.hand[slotIdx];
-  if (!card) return;
-  if (deckState.energy < card.cost) {
-    notice(`Need ${card.cost}⚡ Energy for ${card.name} (you have ${deckState.energy}/${deckState.maxEnergy}). Click ⚡ Recharge 3/3 or play a 0⚡ move!`);
-    return;
-  }
-  deckState.energy = Math.max(0, deckState.energy - card.cost);
-  deckState.discardPile.push(card);
-  drawReplacementCard(slotIdx);
-  state.deckState = deckState;
-
-  let customNote = $('dmInput').value.trim();
-  let actionText = customNote
-    ? `I unleash [${card.name}] (${card.element}): ${customNote}`
-    : `I unleash [${card.name}] (${card.element}) — ${card.desc}`;
-  $('dmInput').value = '';
-  $('dmInput').style.height = '26px';
-  sendPlayerInput(actionText, '', {
-    roll_modifier: card.bonus || 0,
-    card_name: card.name,
-    vfx: card.vfx || EL_VFX[card.element] || 'flourish',
-    alreadyPaidEnergy: true
-  });
-}
-
-function openDeckDialog() {
-  let total = deckState.hand.length + deckState.drawPile.length + deckState.discardPile.length;
-  $('deckSummary').textContent = `Total Cards: ${total} · In Hand: ${deckState.hand.length} · Draw Pile: ${deckState.drawPile.length} · Discard: ${deckState.discardPile.length}`;
-  let list = $('deckCardList'); list.innerHTML = '';
-  const all = [
-    ...deckState.hand.map(c => ({ ...c, zone: 'IN HAND' })),
-    ...deckState.drawPile.map(c => ({ ...c, zone: 'DRAW' })),
-    ...deckState.discardPile.map(c => ({ ...c, zone: 'DISCARD' }))
-  ];
-  for (let c of all) {
-    let div = document.createElement('div');
-    div.className = 'deck-card-row';
-    div.style.setProperty('--el-col', EL_COLORS[c.element] || '#a855f7');
-    div.innerHTML = `<b><span></span><span></span></b><small></small>`;
-    div.querySelector('b span:first-child').textContent = `${c.name} (${c.element})`;
-    div.querySelector('b span:last-child').textContent = `${c.cost}⚡ · +${c.bonus} · ${c.zone}`;
-    div.querySelector('small').textContent = c.desc || '';
-    list.appendChild(div);
-  }
-  $('deckDialog').showModal();
-}
-
-function forgeCustomCard() {
-  let name = ($('newCardName').value || '').trim().slice(0, 28);
-  if (!name) { notice('Give your custom Move Card a name first.'); return; }
-  let el = $('newCardEl').value || 'ARCANE';
-  let cost = Number($('newCardCost').value || 1);
-  let bonusMap = { 0: 0, 1: 1, 2: 2, 3: 4 };
-  let desc = ($('newCardDesc').value || '').trim().slice(0, 90) || `Custom ${el} technique.`;
-  let card = {
-    id: 'custom-' + Date.now(),
-    name, element: el, cost, bonus: bonusMap[cost] ?? 1,
-    vfx: EL_VFX[el] || 'flourish', desc
-  };
-  deckState.drawPile.unshift(card);
-  $('newCardName').value = '';
-  $('newCardDesc').value = '';
-  state.deckState = deckState;
-  autoSave();
-  renderUI();
-  openDeckDialog();
-  notice(`🃏 Forged new Move Card: ${name} (${cost}⚡, +${card.bonus})!`);
-}
-
-function renderBW2Deck() {
-  let inWorld = state.active;
-  $('bw2Dock').classList.toggle('hidden', !inWorld);
-  if (!inWorld) { $('diceStagePill').classList.add('hidden'); return; }
-
-  // Energy pips
-  $('energyText').textContent = `${deckState.energy}/${deckState.maxEnergy}`;
-  let pips = $('energyPips'); pips.innerHTML = '';
-  for (let i = 0; i < deckState.maxEnergy; i++) {
-    let sp = document.createElement('span');
-    sp.className = 'energy-pip' + (i < deckState.energy ? ' on' : '');
-    pips.appendChild(sp);
-  }
-  let totalCards = deckState.hand.length + deckState.drawPile.length + deckState.discardPile.length;
-  $('deckCount').textContent = String(totalCards);
-
-  let grid = $('bw2Grid');
-  grid.classList.toggle('hidden', !!deckState.movesCollapsed);
-  $('toggleMovesBtn').textContent = deckState.movesCollapsed ? 'Show Moves ▴' : 'Hide Moves ▾';
-
-  let canAct = !streamingNow && isMyTurn();
-  $('rechargeBtn').disabled = streamingNow;
-  grid.innerHTML = '';
-  deckState.hand.slice(0, 4).forEach((card, idx) => {
-    let affordable = deckState.energy >= card.cost;
-    let btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bw2-move' + (!affordable ? ' cant-afford' : '');
-    btn.style.setProperty('--el-col', EL_COLORS[card.element] || '#a855f7');
-    btn.title = `${card.desc} (Cost: ${card.cost}⚡ · Dice Bonus: +${card.bonus})`;
-    btn.disabled = !canAct;
-    btn.innerHTML = `<div class="bw2-move-top"><span class="bw2-move-name"></span><span class="bw2-cost"></span></div><div class="bw2-move-meta"><span class="bw2-type"></span><span class="bw2-bonus"></span></div>`;
-    btn.querySelector('.bw2-move-name').textContent = card.name;
-    btn.querySelector('.bw2-cost').textContent = `${card.cost}⚡`;
-    btn.querySelector('.bw2-type').textContent = card.element;
-    btn.querySelector('.bw2-bonus').textContent = card.bonus ? `+${card.bonus} d20` : 'd20';
-    btn.onclick = () => playMoveCard(idx);
-    grid.appendChild(btn);
-  });
-}
-
-// --- Living World Campaign State & Streaming Engine ---
-const SAVE_KEY = 'wizardspire-voxel-save-v3';
-const DM_KEY_STORAGE = 'magic-town-gemini-key';
-const DM_MODEL_STORAGE = 'magic-town-gemini-model';
-
-const defaultWorldGen = () => ({
-  seed: 4219,
-  terrain: 'flat_plaza',
-  sky_color: '#221c2e',
-  block_primary: '#664a3e',
-  block_secondary: '#422e2b',
-  accent_color: '#e6bc78',
-  structures: ['tavern_bar', 'portal_arch'],
-  weather: 'fireflies',
-  glitch_decor: false
-});
-
-const freshState = () => ({
-  version: 3,
-  active: false,
-  turn: 0,
-  interactionId: null,
-  hook: '',
-  fx: 'FULL',
-  party: [{ emoji: '🧙', name: 'Rook', role: 'Wizard', look: 'rook', color: '#4c3d80', held_item: 'staff' }],
-  location: 'The Bent Wand Tavern',
-  time: 'Late Dusk',
-  world_gen: defaultWorldGen(),
-  npcs: [],
-  background_npcs: [],
-  ledger: { possessions: [], gold: '', wanted: 'Clean', factions: [], threads: [], injuries: '' },
-  lastProse: '',
-  feed: [], // [{ turn, actor, action, prose }]
-  history: [] // [{ turn, location, action, recap }]
-});
-
-let state = freshState();
-let serverHealth = { ok: false, sdk_installed: false, has_key: false, streaming: false };
-let streamingNow = false;
-
-// --- P2P Multiplayer State (PeerJS WebRTC — 100% GitHub Pages compatible!) ---
-let mp = {
-  mode: 'solo', // 'solo' | 'host' | 'guest'
-  roomCode: '',
-  peer: null,
-  hostConn: null,
-  conns: new Map(), // peerId -> DataConnection (host only)
-  players: [], // [{ id, name, emoji, title, look, color }]
-  selfId: '',
-  turnIndex: 0,
-  turnMode: 'round_robin' // 'round_robin' | 'free_for_all'
-};
-let lastStreamBroadcast = 0;
-
-function activeTurnPlayer() {
-  if (mp.mode === 'solo' || !mp.players.length) return null;
-  return mp.players[mp.turnIndex % mp.players.length];
-}
-function isMyTurn() {
-  if (mp.mode === 'solo') return true;
-  if (mp.turnMode === 'free_for_all') return true;
-  let cur = activeTurnPlayer();
-  return !cur || cur.id === mp.selfId;
-}
-function localPlayerProfile() {
-  return {
-    name: ($('mpCharName')?.value || 'Rook').trim().slice(0, 24) || 'Rook',
-    emoji: ($('mpCharEmoji')?.value || '🧙').trim().slice(0, 4) || '🧙',
-    title: ($('mpCharTitle')?.value || 'Wizard').trim().slice(0, 24) || 'Wizard',
-    look: $('mpCharLook')?.value || 'rook',
-    color: $('mpCharColor')?.value || '#4c3d80'
-  };
-}
-function mpPeerIdFromCode(code) {
-  let clean = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  return 'wizardspire-room-' + clean;
-}
-function makeRoomCode() {
-  return 'WIZ-' + Math.floor(1000 + Math.random() * 9000);
-}
-function setMpStatus(msg, cls = '') {
-  let el = $('mpStatus');
-  if (!el) return;
-  el.className = 'dm-status' + (cls ? ' ' + cls : '');
-  el.textContent = msg;
-}
-function broadcastToGuests(msg) {
-  if (mp.mode !== 'host') return;
-  for (let conn of mp.conns.values()) {
-    if (conn && conn.open) {
-      try { conn.send(msg); } catch {}
-    }
-  }
-}
-function mergePlayersIntoParty() {
-  if (mp.mode === 'solo' || !mp.players.length) return;
-  let humanNames = new Set(mp.players.map(p => p.name.toLowerCase()));
-  let npcCompanions = (state.party || []).filter(m => !humanNames.has(String(m.name || '').toLowerCase()));
-  state.party = [
-    ...mp.players.map(p => ({ emoji: p.emoji, name: p.name, role: p.title })),
-    ...npcCompanions
-  ].slice(0, 6);
-}
-function syncRoomToAll(actionFx = null) {
-  if (mp.mode !== 'host') return;
-  mergePlayersIntoParty();
-  if (renderOK && state.active) setStageCast('world', state.npcs, state.background_npcs);
-  broadcastToGuests({
-    type: 'sync',
-    state,
-    players: mp.players,
-    turnIndex: mp.turnIndex,
-    turnMode: mp.turnMode,
-    action_fx: actionFx
-  });
-  renderUI();
-}
-function leaveRoom(silent = false) {
-  try {
-    if (mp.mode === 'host') broadcastToGuests({ type: 'room_closed' });
-    if (mp.hostConn) mp.hostConn.close();
-    for (let c of mp.conns.values()) c.close();
-    if (mp.peer) mp.peer.destroy();
-  } catch {}
-  mp = { mode: 'solo', roomCode: '', peer: null, hostConn: null, conns: new Map(), players: [], selfId: '', turnIndex: 0, turnMode: 'round_robin' };
-  if (renderOK && state.active) setStageCast('world', state.npcs, state.background_npcs);
-  renderUI();
-  if (!silent) notice('Left multiplayer room (back to solo mode).');
-}
-function hostRoom() {
-  if (typeof Peer === 'undefined') {
-    setMpStatus('PeerJS failed to load (check internet connection).', 'warn');
-    return;
-  }
-  if (!dmReady()) {
-    $('mpDialog').close();
-    openDmDialog();
-    notice('Host needs a Gemini API key (either via play.bat .env or in World Setup).');
-    return;
-  }
-  leaveRoom(true);
-  let code = makeRoomCode();
-  let prof = localPlayerProfile();
-  setMpStatus(`Opening room ${code}…`);
-  let peer = new Peer(mpPeerIdFromCode(code));
-  mp.peer = peer;
-
-  peer.on('open', id => {
-    mp.mode = 'host';
-    mp.roomCode = code;
-    mp.selfId = id;
-    mp.players = [{ id, ...prof }];
-    mp.turnIndex = 0;
-    mp.turnMode = 'round_robin';
-    setMpStatus(`Room ${code} is LIVE! Share the code or Copy Invite link with friends.`, 'ok');
-    $('mpDialog').close();
-    mergePlayersIntoParty();
-    renderUI();
-    notice(`Hosting room ${code} — share the invite link with friends!`);
-    if (!state.active) {
-      startNewWorld(`Multiplayer party starting with ${prof.name} (${prof.emoji} ${prof.title}).`);
-    } else {
-      syncRoomToAll();
-    }
-  });
-
-  peer.on('connection', conn => {
-    conn.on('open', () => {
-      if (mp.players.length >= 4) {
-        conn.send({ type: 'error', error: 'Room is full (max 4 players).' });
-        setTimeout(() => conn.close(), 300);
-        return;
-      }
-      mp.conns.set(conn.peer, conn);
-    });
-    conn.on('data', msg => {
-      if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'hello') {
-        let p = msg.profile || {};
-        let joined = {
-          id: conn.peer,
-          name: String(p.name || 'Traveler').slice(0, 24),
-          emoji: String(p.emoji || '🗡️').slice(0, 4),
-          title: String(p.title || 'Adventurer').slice(0, 24),
-          look: sanitizeRole(p.look === 'rook' ? 'rook' : p.look) || 'moss',
-          color: safeHex(p.color, '#755dba')
-        };
-        if (p.look === 'rook') joined.look = 'rook';
-        mp.players = mp.players.filter(x => x.id !== conn.peer);
-        mp.players.push(joined);
-        notice(`${joined.emoji} ${joined.name} joined the party!`);
-        syncRoomToAll([{ type: 'summon', actor: joined.name, target: joined.name, color: joined.color }]);
-      } else if (msg.type === 'action') {
-        let sender = mp.players.find(x => x.id === conn.peer);
-        if (!sender) return;
-        if (streamingNow) { conn.send({ type: 'notice', text: 'Wait for Gemini to finish streaming…' }); return; }
-        let cur = activeTurnPlayer();
-        if (mp.turnMode === 'round_robin' && cur && cur.id !== sender.id) {
-          conn.send({ type: 'notice', text: `It is currently ${cur.name}'s turn.` });
-          return;
-        }
-        sendPlayerInput(String(msg.text || ''), sender.name, {
-          roll_modifier: Number(msg.roll_modifier || 0),
-          card_name: String(msg.card_name || ''),
-          vfx: String(msg.vfx || ''),
-          alreadyPaidEnergy: true
-        });
-      }
-    });
-    conn.on('close', () => {
-      let left = mp.players.find(x => x.id === conn.peer);
-      mp.conns.delete(conn.peer);
-      mp.players = mp.players.filter(x => x.id !== conn.peer);
-      if (mp.turnIndex >= mp.players.length) mp.turnIndex = 0;
-      if (left) notice(`${left.name} left the room.`);
-      syncRoomToAll();
-    });
-  });
-
-  peer.on('error', err => {
-    setMpStatus('Multiplayer error: ' + (err?.message || err?.type || 'connection failed'), 'warn');
-  });
-}
-function joinRoom() {
-  if (typeof Peer === 'undefined') {
-    setMpStatus('PeerJS failed to load (check internet connection).', 'warn');
-    return;
-  }
-  let code = ($('mpRoomCode').value || '').trim().toUpperCase();
-  if (!code) { setMpStatus('Enter a Room Code like WIZ-4821 first.', 'warn'); return; }
-  leaveRoom(true);
-  let prof = localPlayerProfile();
-  setMpStatus(`Connecting to room ${code}…`);
-  let peer = new Peer();
-  mp.peer = peer;
-
-  peer.on('open', id => {
-    mp.selfId = id;
-    let conn = peer.connect(mpPeerIdFromCode(code), { reliable: true });
-    mp.hostConn = conn;
-    conn.on('open', () => {
-      mp.mode = 'guest';
-      mp.roomCode = code;
-      conn.send({ type: 'hello', profile: prof });
-      setMpStatus(`Connected to ${code}!`, 'ok');
-      $('mpDialog').close();
-      notice(`Joined room ${code} as ${prof.emoji} ${prof.name}!`);
-      renderUI();
-    });
-    conn.on('data', msg => {
-      if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'sync') {
-        let prevTurn = state.turn;
-        let prevKey = activeWorldKey;
-        if (msg.state) {
-          let fxPref = state.fx;
-          state = { ...freshState(), ...msg.state, fx: fxPref };
-        }
-        mp.players = Array.isArray(msg.players) ? msg.players : mp.players;
-        mp.turnIndex = Number(msg.turnIndex || 0);
-        mp.turnMode = msg.turnMode || 'round_robin';
-        streamingNow = false;
-        let newKey = state.location + ':' + (state.world_gen?.seed || 4219);
-        if (renderOK && state.active) {
-          if (newKey !== prevKey) {
-            buildVoxelTerrain(state.world_gen);
-            activeWorldKey = newKey;
-          }
-          setStageCast('world', state.npcs, state.background_npcs);
-          if (Array.isArray(msg.action_fx) && msg.action_fx.length) queueActionFx(msg.action_fx);
-        }
-        renderStoryFeed(null, state.turn !== prevTurn);
-        renderUI();
-      } else if (msg.type === 'turn_start') {
-        streamingNow = true;
-        notice(`${msg.actorName || 'Player'} acts — rolling Python d20…`, true);
-        if (msg.vfx && renderOK) spawnVfx({ type: msg.vfx, actor: msg.actorName, target: state.npcs?.[0]?.name || 'center' });
-        else triggerInstantActionVfx(msg.text || '', msg.actorName);
-        renderStoryFeed({ actor: msg.actorName || 'Player', action: msg.text || '', prose: '' }, true);
-        renderUI();
-      } else if (msg.type === 'roll' && msg.roll) {
-        let isMine = mp.players.find(p => p.id === mp.selfId)?.name === msg.actorName;
-        showDiceRoll(msg.roll, isMine);
-      } else if (msg.type === 'stream_delta') {
-        if (msg.partyHud) $('partyHud').textContent = msg.partyHud;
-        updateLiveBeatProse(msg.text || '');
-      } else if (msg.type === 'notice') {
-        notice(msg.text || '');
-      } else if (msg.type === 'error') {
-        setMpStatus(msg.error || 'Could not join room.', 'warn');
-        notice(msg.error || 'Could not join room.');
-      } else if (msg.type === 'room_closed') {
-        leaveRoom(true);
-        notice('Host closed the multiplayer room.');
-      }
-    });
-    conn.on('close', () => {
-      if (mp.mode === 'guest') {
-        leaveRoom(true);
-        notice('Disconnected from host room.');
-      }
-    });
-  });
-
-  peer.on('error', err => {
-    setMpStatus('Could not connect to room: ' + (err?.message || err?.type || 'check room code'), 'warn');
-  });
-}
-
-function notice(t, thinking = false) {
-  let el = $('notice');
-  el.textContent = t;
-  el.classList.toggle('thinking', !!thinking);
-}
-
-function getSelectedModel() { return localStorage.getItem(DM_MODEL_STORAGE) || 'gemini-4-hydrogen'; }
-function getBrowserApiKey() { return (sessionStorage.getItem(DM_KEY_STORAGE) || '').trim(); }
-function dmReady() { return (serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key) || !!getBrowserApiKey(); }
-
-async function checkServerHealth() {
-  if (location.protocol === 'file:') {
-    serverHealth = { ok: false, sdk_installed: false, has_key: false, streaming: false };
-    updateDmDialogStatus();
-    return;
-  }
-  try {
-    let res = await fetch('/api/health', { cache: 'no-store' });
-    if (res.ok) serverHealth = await res.json();
-  } catch {
-    serverHealth = { ok: false, sdk_installed: false, has_key: false, streaming: false };
-  }
-  updateDmDialogStatus();
-}
-
-function updateDmDialogStatus() {
-  let el = $('dmStatus'), keyWrap = $('apiKeyWrap');
-  if (serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key) {
-    el.className = 'dm-status ok';
-    el.textContent = 'Connected via local Python server (google-genai SDK · .env key active · live SSE streaming enabled).';
-    keyWrap.style.opacity = '0.65';
-  } else if (getBrowserApiKey()) {
-    el.className = 'dm-status ok';
-    el.textContent = 'Browser-direct streaming active (Gemini v1 Interactions API with your session key).';
-    keyWrap.style.opacity = '1';
-  } else {
-    el.className = 'dm-status warn';
-    el.textContent = 'Launch via play.bat (uses your .env key automatically) or enter a session API key below.';
-    keyWrap.style.opacity = '1';
-  }
-}
-
-function autoSave() {
-  if (!state.active) return;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
-}
-
-function hasSavedCampaign() {
-  return !!(localStorage.getItem(SAVE_KEY) || localStorage.getItem('magic-town-3d-dm-save-v2'));
-}
-
-function formatPartyHud(party) {
-  let members = Array.isArray(party) && party.length ? party : [{ emoji: '🧙', name: 'Rook', role: 'Wizard' }];
-  return '🔮 PARTY | ' + members.map(m => `${m.emoji || '🧙'} ${m.name || 'Traveler'}${m.role ? ' · ' + m.role : ''}`).join(' | ');
-}
-
-function renderUI() {
-  let inWorld = state.active;
-  $('titleCard').classList.toggle('hidden', inWorld);
-  $('titleActions').classList.toggle('hidden', inWorld);
-  $('resumeBtn').classList.toggle('hidden', !hasSavedCampaign());
-  $('sceneLabel').classList.toggle('hidden', !inWorld);
-  $('actor').classList.toggle('hidden', !inWorld);
-  $('partyHud').classList.toggle('hidden', !inWorld);
-  $('dmForm').classList.toggle('hidden', !inWorld);
-  $('bgStrip').classList.toggle('hidden', !(inWorld && state.background_npcs.length > 0));
-  $('chronicleBtn').classList.toggle('hidden', !(inWorld && state.history.length > 0));
-
-  $('modeBadge').textContent = inWorld ? `TURN ${state.turn} · STREAMING` : 'LIVING VOXEL WORLD';
-  $('chapter').textContent = `${state.time || 'DUSK'} · SEED #${state.world_gen?.seed || 4219}`;
-  $('location').textContent = state.location || 'Magic Town';
-
-  let fgNames = (state.npcs || []).map(n => n.name.toUpperCase());
-  let leadName = (state.party?.[0]?.name || 'ROOK').toUpperCase();
-  $('actor').textContent = fgNames.length ? `${leadName} · WITH ${fgNames.join(', ')}` : `${leadName} · SOLO`;
-
-  $('partyHud').textContent = formatPartyHud(state.party);
-  $('ledgerLoc').textContent = inWorld ? `${state.location}${state.time ? ' (' + state.time + ')' : ''}` : '—';
-
-  let pUl = $('ledgerParty'); pUl.innerHTML = '';
-  for (let m of (state.party || [])) {
-    let li = document.createElement('li');
-    li.textContent = `${m.emoji || '🧙'} ${m.name}${m.role ? ' — ' + m.role : ''}`;
-    pUl.appendChild(li);
-  }
-
-  $('ledgerGold').textContent = state.ledger?.gold ? `Gold: ${state.ledger.gold}` : '';
-  let iUl = $('ledgerItems'); iUl.innerHTML = '';
-  let items = state.ledger?.possessions?.length ? state.ledger.possessions : ['—'];
-  for (let it of items) { let li = document.createElement('li'); li.textContent = it; iUl.appendChild(li); }
-
-  let wantedTxt = (state.ledger?.wanted || 'Clean').trim();
-  let wantedEl = $('ledgerWanted');
-  wantedEl.textContent = wantedTxt;
-  let isHot = wantedTxt && wantedTxt.toLowerCase() !== 'clean' && wantedTxt !== '—';
-  wantedEl.style.color = isHot ? '#ff7b89' : '#a9ecd6';
-
-  let fUl = $('ledgerFactions'); fUl.innerHTML = '';
-  let facs = Array.isArray(state.ledger?.factions) && state.ledger.factions.length ? state.ledger.factions : null;
-  if (facs) {
-    for (let f of facs) {
-      let li = document.createElement('li');
-      li.textContent = typeof f === 'string' ? f : `${f.name || 'Faction'} — ${f.standing || 'Neutral'}`;
-      fUl.appendChild(li);
-    }
-  } else {
-    let li = document.createElement('li'); li.textContent = '—'; fUl.appendChild(li);
-  }
-
-  $('ledgerInjuries').textContent = state.ledger?.injuries ? `Condition: ${state.ledger.injuries}` : '';
-  let tUl = $('ledgerThreads'); tUl.innerHTML = '';
-  let threads = state.ledger?.threads?.length ? state.ledger.threads : ['—'];
-  for (let th of threads) { let li = document.createElement('li'); li.textContent = th; tUl.appendChild(li); }
-
-  // Background NPC interactive pills
-  let bgBox = $('bgPills'); bgBox.innerHTML = '';
-  for (let bn of (state.background_npcs || [])) {
-    let btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bg-pill';
-    btn.innerHTML = `👀 <b></b> <span></span>`;
-    btn.querySelector('b').textContent = bn.name;
-    btn.querySelector('span').textContent = bn.activity ? `· ${bn.activity}` : '';
-    btn.onclick = () => {
-      let inp = $('dmInput');
-      inp.value = `I call over to ${bn.name} and `;
-      inp.focus();
-    };
-    bgBox.appendChild(btn);
-  }
-
-  $('fx').textContent = 'FX: ' + (state.fx === 'FULL' ? 'Full' : 'Reduced');
-
-  // Multiplayer turn bar & input lock
-  let inMp = mp.mode !== 'solo';
-  $('mpBar').classList.toggle('hidden', !inMp);
-  if (inMp) {
-    $('mpCodeBadge').textContent = `ROOM ${mp.roomCode}`;
-    $('mpModeBtn').classList.toggle('hidden', mp.mode !== 'host');
-    $('mpSkipBtn').classList.toggle('hidden', mp.mode !== 'host' || mp.turnMode !== 'round_robin');
-    $('mpModeBtn').textContent = mp.turnMode === 'round_robin' ? 'Mode: Take Turns' : 'Mode: Free-for-All';
-    let listEl = $('mpPlayersList'); listEl.innerHTML = '';
-    let cur = activeTurnPlayer();
-    mp.players.forEach(p => {
-      let sp = document.createElement('span');
-      let active = mp.turnMode === 'round_robin' && cur && cur.id === p.id;
-      sp.className = 'mp-chip' + (active ? ' active' : '');
-      sp.textContent = `${active ? '🎯 ' : ''}${p.emoji} ${p.name}${p.id === mp.selfId ? ' (You)' : ''}`;
-      listEl.appendChild(sp);
-    });
-  }
-
-  let canAct = !streamingNow && isMyTurn();
-  let curP = activeTurnPlayer();
-  $('dmInput').disabled = !canAct;
-  $('dmActBtn').disabled = !canAct;
-  if (streamingNow) {
-    $('dmActBtn').textContent = 'Streaming…';
-  } else if (inMp && !canAct && curP) {
-    $('dmInput').placeholder = `⏳ Waiting for ${curP.name}'s turn…`;
-    $('dmActBtn').textContent = 'Waiting';
-  } else if (inMp && curP) {
-    $('dmInput').placeholder = mp.turnMode === 'round_robin'
-      ? `🎯 Your turn, ${curP.name}! Click a Move Card OR type anything…`
-      : `Click a Move Card OR type anything… (Free-for-All)`;
-    $('dmActBtn').textContent = 'Send ↵';
-  } else {
-    $('dmInput').placeholder = 'Click a Move Card above OR type anything to fight / talk… (Enter to send)';
-    $('dmActBtn').textContent = 'Send ↵';
-  }
-  renderBW2Deck();
-}
-
-function renderStoryFeed(liveBeat = null, scrollBottom = true) {
-  let el = $('story');
-  el.innerHTML = '';
-  let beats = Array.isArray(state.feed) && state.feed.length
-    ? state.feed
-    : (state.lastProse ? [{ turn: state.turn, actor: '', action: '', prose: state.lastProse }] : []);
-
-  for (let b of beats) {
-    let wrap = document.createElement('div');
-    wrap.className = 'beat';
-    if (b.action) {
-      let act = document.createElement('div');
-      act.className = 'beat-action';
-      act.textContent = b.actor ? `${b.actor}: ${b.action}` : b.action;
-      wrap.appendChild(act);
-    }
-    if (b.roll) {
-      let rb = document.createElement('div');
-      rb.className = 'beat-roll';
-      rb.style.setProperty('--roll-col', b.roll.color || '#e6bc78');
-      rb.textContent = formatRollLine(b.roll);
-      wrap.appendChild(rb);
-    }
-    let pr = document.createElement('div');
-    pr.className = 'beat-prose';
-    pr.textContent = b.prose || '';
-    wrap.appendChild(pr);
-    el.appendChild(wrap);
-  }
-
-  if (liveBeat) {
-    let wrap = document.createElement('div');
-    wrap.className = 'beat';
-    wrap.id = 'liveBeatWrap';
-    if (liveBeat.action) {
-      let act = document.createElement('div');
-      act.className = 'beat-action';
-      act.textContent = liveBeat.actor ? `${liveBeat.actor}: ${liveBeat.action}` : liveBeat.action;
-      wrap.appendChild(act);
-    }
-    let pr = document.createElement('div');
-    pr.className = 'beat-prose';
-    pr.id = 'liveBeatProse';
-    pr.textContent = liveBeat.prose || '…';
-    wrap.appendChild(pr);
-    el.appendChild(wrap);
-  }
-  if (scrollBottom) el.scrollTop = el.scrollHeight;
-}
-
-function updateLiveBeatProse(text) {
-  let el = $('story');
-  let nearBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 85;
-  let pr = $('liveBeatProse');
-  if (!pr) {
-    renderStoryFeed({ actor: '', action: '', prose: text }, true);
-    return;
-  }
-  pr.textContent = text;
-  if (nearBottom) el.scrollTop = el.scrollHeight;
-}
-
-function showTitle() {
-  state.active = false;
-  activeWorldKey = '';
-  if (renderOK) {
-    buildVoxelTerrain(defaultWorldGen());
-    setStageCast('title');
-  }
-  $('story').textContent = 'Enter a living, procedural Minecraft-style voxel world run by Gemini.\n\nNo multiple-choice buttons. No HP bars or forced game overs. Type anything in ordinary language, interact with ambient NPCs wandering in the background, or break the 4th wall—your campaign auto-saves every turn.';
-  renderUI();
-}
-
-// --- Clean Streaming Parser (hides <<<STATE>>> trailer while streaming prose live!) ---
-function visibleProseFromBuffer(buf) {
-  let marker = '<<<STATE>>>';
-  let idx = buf.indexOf(marker);
-  if (idx !== -1) return buf.slice(0, idx).trimEnd();
-  // Guard against partial marker at the very tail of the stream (e.g. "<<<STA")
-  for (let len = marker.length - 1; len >= 1; len--) {
-    if (buf.endsWith(marker.slice(0, len))) {
-      return buf.slice(0, buf.length - len);
-    }
-  }
-  return buf;
-}
-
-function parseStateTrailer(buf) {
-  let m = buf.match(/<<<STATE>>>([\s\S]*?)<<<END>>>/);
-  if (!m) return null;
-  let raw = m[1].trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
-  try { return JSON.parse(raw); } catch { return null; }
-}
-
-function stripLeadingPartyLine(prose) {
-  // Keep the prose super clean if Gemini put the Party HUD line at top (we render it nicely in #partyHud AND keep prose flowing cleanly)
-  let lines = prose.split('\n');
-  if (lines.length && lines[0].includes('PARTY |')) {
-    return lines.slice(1).join('\n').trimStart();
-  }
-  return prose.trim();
-}
-
-function sanitizeRole(r) {
-  return VALID_ROLES.includes(r) ? r : 'moss';
-}
-
-function applyStreamedState(st, actionLabel, cleanProse, turnRoll = null) {
-  let prevLoc = state.location;
-  if (st && typeof st === 'object') {
-    if (Array.isArray(st.party) && st.party.length) {
-      state.party = st.party.slice(0, 6).map((m, idx) => ({
-        emoji: String(m.emoji || '🧙'),
-        name: String(m.name || 'Rook'),
-        role: String(m.role || ''),
-        look: sanitizeRole(m.look || (idx === 0 ? 'rook' : 'moss')),
-        color: safeHex(m.color, ''),
-        held_item: String(m.held_item || '')
-      }));
-    }
-    let newLoc = String(st.location || state.location || 'Magic Town').trim();
-    let locChanged = (state.turn <= 1) || !!st.location_changed || (newLoc.toLowerCase() !== (prevLoc || '').toLowerCase());
-    state.location = newLoc;
-    if (st.time) state.time = String(st.time);
-
-    if (Array.isArray(st.npcs)) {
-      let validStances = ['idle','combat','casting','guarded','celebrating','startled'];
-      state.npcs = st.npcs.slice(0, 4).map(n => ({
-        name: String(n.name || 'Stranger'),
-        role: sanitizeRole(n.role),
-        color: safeHex(n.color, ''),
-        scale: Math.max(0.60, Math.min(0.92, Number(n.scale) || 0.76)),
-        stance: validStances.includes(n.stance) ? n.stance : 'idle',
-        held_item: String(n.held_item || '')
-      }));
-    }
-    if (Array.isArray(st.background_npcs)) {
-      state.background_npcs = st.background_npcs.slice(0, 4).map(b => ({
-        name: String(b.name || 'Local'),
-        activity: String(b.activity || 'lingering nearby'),
-        role: sanitizeRole(b.role),
-        color: safeHex(b.color, '')
-      }));
-    }
-    if (st.ledger && typeof st.ledger === 'object') {
-      state.ledger = {
-        possessions: Array.isArray(st.ledger.possessions) ? st.ledger.possessions.map(String) : state.ledger.possessions,
-        gold: st.ledger.gold !== undefined ? String(st.ledger.gold) : state.ledger.gold,
-        wanted: st.ledger.wanted !== undefined ? String(st.ledger.wanted) : (state.ledger.wanted || 'Clean'),
-        factions: Array.isArray(st.ledger.factions) ? st.ledger.factions.slice(0, 6) : (state.ledger.factions || []),
-        threads: Array.isArray(st.ledger.threads) ? st.ledger.threads.map(String) : state.ledger.threads,
-        injuries: st.ledger.injuries !== undefined ? String(st.ledger.injuries) : state.ledger.injuries
-      };
-    }
-    let validWeather = ['none','rain','snow','embers','fireflies','toxic_spores','ash'];
-    if (st.world_gen?.weather && validWeather.includes(st.world_gen.weather)) {
-      state.world_gen.weather = st.world_gen.weather;
-    }
-    if (locChanged && st.world_gen && typeof st.world_gen === 'object') {
-      let wg = st.world_gen;
-      let validTerrains = ['flat_plaza','rolling_hills','floating_islands','cavern_pillars','staircase_abyss','corrupted_chunks'];
-      let validStructs = ['voxel_trees','tavern_bar','obsidian_towers','prison_bars','floating_books','crystal_spires','portal_arch','giant_cheese','glitch_monoliths','lava_pools','neon_signs'];
-      let structs = Array.isArray(wg.structures) ? wg.structures.filter(x => validStructs.includes(x)).slice(0, 4) : [];
-      state.world_gen = {
-        seed: Math.max(1, Math.min(999999, Math.floor(Number(wg.seed) || Math.floor(Math.random() * 90000 + 1000)))),
-        terrain: validTerrains.includes(wg.terrain) ? wg.terrain : 'flat_plaza',
-        sky_color: safeHex(wg.sky_color, '#1e1d35'),
-        block_primary: safeHex(wg.block_primary, '#5b4b5e'),
-        block_secondary: safeHex(wg.block_secondary, '#3b3042'),
-        accent_color: safeHex(wg.accent_color, '#e6bc78'),
-        structures: structs.length ? structs : ['tavern_bar'],
-        weather: validWeather.includes(wg.weather) ? wg.weather : 'fireflies',
-        glitch_decor: !!wg.glitch_decor
-      };
-      if (renderOK) buildVoxelTerrain(state.world_gen);
-      activeWorldKey = state.location + ':' + state.world_gen.seed;
-    } else if (renderOK && !activeWorldKey) {
-      buildVoxelTerrain(state.world_gen);
-      activeWorldKey = state.location + ':' + state.world_gen.seed;
-    }
-
-    if (renderOK) {
-      setStageCast('world', state.npcs, state.background_npcs);
-    }
-    state.history.push({
-      turn: state.turn,
-      location: state.location,
-      action: actionLabel.slice(0, 140),
-      recap: String(st.recap_line || state.location)
-    });
-    if (state.history.length > 40) state.history = state.history.slice(-40);
-  }
-
-  // Always update feed & lastProse BEFORE broadcasting to multiplayer guests!
-  let fxOut = (st && Array.isArray(st.action_fx) && st.action_fx.length)
-    ? st.action_fx
-    : [{ type: 'flourish', actor: state.party?.[0]?.name || 'Rook', target: state.npcs?.[0]?.name || 'center', color: state.world_gen?.accent_color || '#e6bc78' }];
-  if (renderOK) queueActionFx(fxOut);
-
-  // Reward new Move Card if Gemini granted one on a Critical Triumph or breakthrough!
-  if (st && st.new_card && typeof st.new_card === 'object' && st.new_card.name) {
-    let nc = st.new_card;
-    let elKey = EL_COLORS[String(nc.element || '').toUpperCase()] ? String(nc.element).toUpperCase() : 'ARCANE';
-    let costNum = Math.max(0, Math.min(3, Math.floor(Number(nc.cost ?? 1))));
-    let bonusNum = Math.max(0, Math.min(4, Math.floor(Number(nc.bonus ?? (costNum === 3 ? 4 : costNum)))));
-    let added = {
-      id: 'reward-' + Date.now(),
-      name: String(nc.name).slice(0, 28),
-      element: elKey,
-      cost: costNum,
-      bonus: bonusNum,
-      vfx: VFX_DEFAULTS[nc.vfx] ? nc.vfx : (EL_VFX[elKey] || 'flourish'),
-      desc: String(nc.desc || `Earned ${elKey} technique.`).slice(0, 90)
-    };
-    if (![...deckState.hand, ...deckState.drawPile, ...deckState.discardPile].some(c => c.name.toLowerCase() === added.name.toLowerCase())) {
-      deckState.drawPile.unshift(added);
-      notice(`🃏 Unlocked new Move Card: ${added.name} (${added.cost}⚡, +${added.bonus})!`);
-    }
-  }
-  state.deckState = deckState;
-
-  state.lastProse = cleanProse;
-  if (!Array.isArray(state.feed)) state.feed = [];
-  state.feed.push({
-    turn: state.turn,
-    actor: '',
-    action: state.turn === 1 ? '' : actionLabel,
-    roll: turnRoll || null,
-    prose: cleanProse
-  });
-  if (state.feed.length > 24) state.feed = state.feed.slice(-24);
-
-  renderStoryFeed(null, true);
-  autoSave();
-
-  if (mp.mode === 'host') {
-    if (mp.players.length > 1 && state.turn > 1) {
-      mp.turnIndex = (mp.turnIndex + 1) % mp.players.length;
-    }
-    syncRoomToAll(fxOut);
-  } else {
-    renderUI();
-  }
-}
-
-// --- Streaming Transport (Local SSE server.py OR Direct Browser Interactions SSE) ---
-async function streamFromServer(payload, onDelta, onRoll) {
-  let res = await fetch('/api/dm/stream', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  if (!res.ok) {
-    let err = await res.json().catch(() => ({}));
-    throw new Error(err.error || ('Server error ' + res.status));
-  }
-  let reader = res.body.getReader();
-  let dec = new TextDecoder();
-  let buf = '', finalId = null;
-  while (true) {
-    let { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let lines = buf.split('\n');
-    buf = lines.pop() || '';
-    for (let line of lines) {
-      if (!line.startsWith('data: ')) continue;
-      let ev = JSON.parse(line.slice(6));
-      if (ev.type === 'roll' && ev.roll && onRoll) onRoll(ev.roll);
-      else if (ev.type === 'delta' && ev.text) onDelta(ev.text);
-      else if (ev.type === 'done') finalId = ev.interaction_id || finalId;
-      else if (ev.type === 'error') throw new Error(ev.error || 'Stream error');
-    }
-  }
-  return finalId;
-}
-
-async function streamDirectBrowser(payload, onDelta, onRoll) {
-  let apiKey = getBrowserApiKey();
-  if (!apiKey) throw new Error('No API key configured. Run play.bat or open World Setup.');
-  let thinkingLevel = payload.model === 'gemini-3.5-flash-lite' ? 'minimal' : 'low';
-
-  let inputStr = payload.input, fallbackStr = payload.fallback_input;
-  if (!payload.skip_roll) {
-    let roll = rollDarkSoulsFallback(payload.roll_modifier || 0, payload.card_name || '');
-    if (onRoll) onRoll(roll);
-    let modStr = roll.modifier ? ` + ${roll.modifier} (${roll.card_name || 'card'})` : '';
-    let hdr = `[DICE ROLL — BINDING OUTCOME]\nRoll: d20(${roll.raw})${modStr} = ${roll.total} -> ${roll.label}\nDirective: ${roll.directive}\n\n`;
-    inputStr = hdr + inputStr;
-    fallbackStr = hdr + fallbackStr;
-  }
-
-  async function doFetch(inputText, prevId) {
-    let body = {
-      model: payload.model,
-      input: inputText,
-      system_instruction: DM_SYSTEM_INSTRUCTION,
-      generation_config: { temperature: 1.0, thinking_level: thinkingLevel, max_output_tokens: 2200 },
-      stream: true
-    };
-    if (prevId) body.previous_interaction_id = prevId;
-    let res = await fetch('https://generativelanguage.googleapis.com/v1/interactions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify(body)
-    });
-    if (!res.ok) {
-      let err = await res.json().catch(() => ({}));
-      throw new Error(err?.error?.message || ('HTTP ' + res.status));
-    }
-    let reader = res.body.getReader();
-    let dec = new TextDecoder();
-    let buf = '', finalId = null;
-    while (true) {
-      let { done, value } = await reader.read();
-      if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let lines = buf.split('\n');
-      buf = lines.pop() || '';
-      for (let line of lines) {
-        if (!line.startsWith('data: ')) continue;
-        let ev = JSON.parse(line.slice(6));
-        if (ev.event_type === 'interaction.created' || ev.event_type === 'interaction.completed') {
-          if (ev.interaction?.id) finalId = ev.interaction.id;
-        } else if (ev.event_type === 'step.delta' && ev.delta?.type === 'text' && ev.delta.text) {
-          onDelta(ev.delta.text);
-        }
-      }
-    }
-    return finalId;
-  }
-
-  try { return await doFetch(inputStr, payload.previous_interaction_id); }
-  catch (err) {
-    if (payload.previous_interaction_id) return await doFetch(fallbackStr, null);
-    throw err;
-  }
-}
-
-function ledgerContext() {
-  let bg = (state.background_npcs || []).map(b => `${b.name} (${b.activity})`).join('; ') || 'none';
-  let fg = (state.npcs || []).map(n => n.name).join(', ') || 'none';
-  let recaps = state.history.slice(-10).map(h => `T${h.turn} [${h.location}]: ${h.action} -> ${h.recap}`).join('\n') || 'Start of campaign.';
-  return `Current location: ${state.location} (${state.time}). Foreground NPCs: ${fg}. Background NPCs currently visible: ${bg}. Party: ${formatPartyHud(state.party)}.\nRecent chronicle:\n${recaps}`;
-}
-
-async function runStreamingTurn(actionLabel, promptText, fallbackText, opts = {}) {
-  if (streamingNow) return;
-  if (!dmReady()) {
-    openDmDialog();
-    notice('Connect via play.bat (.env) or enter a Gemini API key in World Setup.');
-    return;
-  }
-  streamingNow = true;
-  state.active = true;
-  $('dmInput').value = '';
-  renderUI();
-  notice(opts.skip_roll ? 'Building living voxel world…' : 'Rolling Python Dark Souls d20…', true);
-
-  renderStoryFeed({ actor: '', action: state.turn === 0 ? '' : actionLabel, prose: '' }, true);
-  let rawBuffer = '', turnRoll = null;
-
-  let payload = {
-    model: getSelectedModel(),
-    input: promptText,
-    fallback_input: fallbackText,
-    previous_interaction_id: state.interactionId,
-    skip_roll: !!opts.skip_roll,
-    roll_modifier: Number(opts.roll_modifier || 0),
-    card_name: String(opts.card_name || '')
-  };
-
-  let onRoll = roll => {
-    turnRoll = roll;
-    let actingSelf = !opts.actorName || mp.mode === 'solo' || (mp.players.find(p => p.id === mp.selfId)?.name === opts.actorName);
-    showDiceRoll(roll, actingSelf);
-    if (mp.mode === 'host') {
-      broadcastToGuests({ type: 'roll', roll, actorName: opts.actorName || '' });
-    }
-    notice(`${formatRollLine(roll)} — streaming…`, true);
-  };
-
-  let onDelta = chunk => {
-    rawBuffer += chunk;
-    let vis = visibleProseFromBuffer(rawBuffer);
-    let lines = vis.split('\n');
-    let hudText = '', bodyText = vis;
-    if (lines[0] && lines[0].includes('PARTY |')) {
-      hudText = lines[0].replace(/\*\*/g, '').trim();
-      bodyText = lines.slice(1).join('\n').trimStart();
-      $('partyHud').textContent = hudText;
-    }
-    updateLiveBeatProse(bodyText);
-    if (mp.mode === 'host') {
-      let nowTs = performance.now();
-      if (nowTs - lastStreamBroadcast > 70) {
-        lastStreamBroadcast = nowTs;
-        broadcastToGuests({ type: 'stream_delta', text: bodyText, partyHud: hudText });
-      }
-    }
-  };
-
-  try {
-    let newId = (serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key)
-      ? await streamFromServer(payload, onDelta, onRoll)
-      : await streamDirectBrowser(payload, onDelta, onRoll);
-
-    state.interactionId = newId || state.interactionId;
-    state.turn += 1;
-
-    let cleanProse = stripLeadingPartyLine(visibleProseFromBuffer(rawBuffer));
-    let parsedState = parseStateTrailer(rawBuffer);
-    streamingNow = false;
-    applyStreamedState(parsedState, actionLabel, cleanProse, turnRoll);
-    if (!turnRoll || turnRoll.energy_refund === 0) {
-      notice(`Auto-saved · Turn ${state.turn}${turnRoll ? ' · ' + formatRollLine(turnRoll) : ''}`);
-    }
-  } catch (err) {
-    streamingNow = false;
-    renderUI();
-    notice('Gemini DM error: ' + err.message);
-  }
-}
-
-async function startNewWorld(customHook = '') {
-  let fx = state.fx;
-  state = freshState();
-  deckState = makeFreshDeckState();
-  state.deckState = deckState;
-  state.fx = fx;
-  state.hook = customHook.trim();
-  activeWorldKey = '';
-
-  let hookLine = state.hook
-    ? `Player supplied opening details: "${state.hook}". Start immediately in a concrete scene using these details.`
-    : `Start immediately in a concrete scene inside Magic Town's Bent Wand tavern (with Rook waking up with a brass signet, a disputed 80,000-gold tab, Brunna polishing a glass, and 3 lively background NPCs doing odd things around the room).`;
-
-  let prompt = `START CAMPAIGN (Turn 1).\n${hookLine}\nSet location_changed=true in <<<STATE>>> so the initial procedural voxel world builds. Write 170-240 words of rich sensory prose and end on an organic beat with NO choices or closing questions.`;
-  await runStreamingTurn('Entered the world', prompt, prompt, { skip_roll: true });
-}
-
-async function sendPlayerInput(text, actingPlayerName = '', opts = {}) {
-  let clean = String(text || '').trim();
-  if (!clean || streamingNow) return;
-
-  // Spend 1 Energy on free-form combat/action if player has Energy (0 cost when already at 0 so you never soft-lock!)
-  if (!opts.alreadyPaidEnergy && !actingPlayerName && deckState.energy > 0) {
-    deckState.energy = Math.max(0, deckState.energy - 1);
-    state.deckState = deckState;
-  }
-
-  // Guest sends action + card roll bonus over WebRTC to the Host!
-  if (mp.mode === 'guest') {
-    if (!isMyTurn()) { notice(`Wait for ${activeTurnPlayer()?.name || 'the active player'}'s turn.`); return; }
-    if (!mp.hostConn || !mp.hostConn.open) { notice('Not connected to Host.'); return; }
-    $('dmInput').value = '';
-    mp.hostConn.send({
-      type: 'action',
-      text: clean,
-      roll_modifier: Number(opts.roll_modifier || 0),
-      card_name: String(opts.card_name || ''),
-      vfx: String(opts.vfx || '')
-    });
-    renderUI();
-    notice('Sent to Host for Python d20 roll…', true);
-    return;
-  }
-
-  let actorName = actingPlayerName || (mp.mode === 'host' ? (mp.players.find(p => p.id === mp.selfId)?.name || 'Rook') : (state.party?.[0]?.name || 'Rook'));
-  if (mp.mode === 'host' && !actingPlayerName && !isMyTurn()) {
-    notice(`It's ${activeTurnPlayer()?.name}'s turn! (Use Skip Turn or Free-for-All if needed.)`);
-    return;
-  }
-
-  if (opts.vfx && renderOK) spawnVfx({ type: opts.vfx, actor: actorName, target: state.npcs?.[0]?.name || 'center' });
-  else triggerInstantActionVfx(clean, actorName);
-  if (mp.mode === 'host') {
-    broadcastToGuests({ type: 'turn_start', actorName, text: clean, vfx: opts.vfx || '' });
-  }
-
-  let partyNote = mp.mode === 'host' && mp.players.length > 1
-    ? `MULTIPLAYER PARTY: ${mp.players.map(p => `${p.emoji} ${p.name} (${p.title})`).join(', ')}. THIS TURN'S ACTING PLAYER: ${actorName}. Resolve ${actorName}'s action without controlling the other players' characters.`
-    : '';
-
-  let prompt = `PLAYER INPUT (Turn ${state.turn + 1}) [${actorName}]: ${clean}\n\n[${partyNote} Current visible background NPCs: ${(state.background_npcs || []).map(b => `${b.name} (${b.activity})`).join('; ') || 'none'}. If the player fights or engages a background NPC, pull them into foreground npcs and include dramatic action_fx! Stay in "${state.location}" with location_changed=false UNLESS the player actually moves to a new location.]`;
-  let fallback = `RESUME CAMPAIGN (Turn ${state.turn + 1}).\n${ledgerContext()}\n${partyNote}\n\nPLAYER INPUT [${actorName}]: ${clean}\nContinue seamlessly in rich prose (150-260 words), obey the dice roll honestly, open combat allowed against anyone, and include <<<STATE>>>...<<<END>>> with action_fx.`;
-  await runStreamingTurn(`${actorName}: ${clean}`, prompt, fallback, {
-    roll_modifier: Number(opts.roll_modifier || 0),
-    card_name: String(opts.card_name || ''),
-    actorName
-  });
-}
-
-// --- Portable Save Export & Legacy-Friendly Load/Import ---
-function exportSave() {
-  if (!state.active) { notice('Enter the world first before exporting a save.'); return; }
-  autoSave();
-  let blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `wizardspire-turn-${state.turn}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  notice(`Exported portable save (Turn ${state.turn}) & updated browser autosave.`);
-}
-
-function loadCampaignObject(rawObj) {
-  let next = freshState();
-  next.fx = state.fx;
-  // Support both v3 saves and legacy v2 saves cleanly (discarding obsolete numeric stats)
-  next.active = true;
-  next.turn = Number(rawObj.turn || rawObj.dmTurn || 1);
-  next.interactionId = rawObj.interactionId || rawObj.dmInteractionId || null;
-  next.hook = String(rawObj.hook || rawObj.dmHook || '');
-  if (Array.isArray(rawObj.party) && rawObj.party.length) next.party = rawObj.party;
-  next.location = String(rawObj.location || rawObj.dmScene?.title || 'Magic Town');
-  next.time = String(rawObj.time || 'Dusk');
-  if (rawObj.world_gen) next.world_gen = rawObj.world_gen;
-  else if (rawObj.dmScene?.world_gen) next.world_gen = rawObj.dmScene.world_gen;
-  if (Array.isArray(rawObj.npcs)) next.npcs = rawObj.npcs.slice(0, 4);
-  if (Array.isArray(rawObj.background_npcs)) next.background_npcs = rawObj.background_npcs.slice(0, 4);
-  if (rawObj.ledger) next.ledger = rawObj.ledger;
-  next.lastProse = String(rawObj.lastProse || rawObj.dmScene?.narration || 'Campaign resumed.');
-  next.feed = Array.isArray(rawObj.feed) && rawObj.feed.length
-    ? rawObj.feed.slice(-24)
-    : [{ turn: next.turn, actor: '', action: '', prose: next.lastProse }];
-  next.history = Array.isArray(rawObj.history) ? rawObj.history : (Array.isArray(rawObj.dmHistory) ? rawObj.dmHistory : []);
-  if (rawObj.deckState && Array.isArray(rawObj.deckState.hand)) {
-    deckState = { ...makeFreshDeckState(), ...rawObj.deckState };
-  } else {
-    deckState = makeFreshDeckState();
-  }
-  next.deckState = deckState;
-
-  state = next;
-  activeWorldKey = state.location + ':' + (state.world_gen?.seed || 4219);
-  if (renderOK) {
-    buildVoxelTerrain(state.world_gen);
-    setStageCast('world', state.npcs, state.background_npcs);
-  }
-  renderStoryFeed(null, true);
-  autoSave();
-  if (mp.mode === 'host') syncRoomToAll();
-  else renderUI();
-  notice(`Resumed campaign at Turn ${state.turn} (${state.location}).`);
-}
-
-function resumeFromBrowser() {
-  let raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('magic-town-3d-dm-save-v2');
-  if (!raw) { notice('No browser autosave found yet. You can import a JSON save file.'); return; }
-  try { loadCampaignObject(JSON.parse(raw)); }
-  catch (e) { notice('Could not load autosave: ' + e.message); }
-}
-
-function openDmDialog() {
-  $('dmModel').value = getSelectedModel();
-  $('dmApiKey').value = getBrowserApiKey();
-  $('dmHook').value = state.hook || '';
-  updateDmDialogStatus();
-  $('dmDialog').showModal();
-}
-
-function saveDmPrefs() {
-  localStorage.setItem(DM_MODEL_STORAGE, $('dmModel').value);
-  let k = $('dmApiKey').value.trim();
-  if (k) sessionStorage.setItem(DM_KEY_STORAGE, k);
-  else sessionStorage.removeItem(DM_KEY_STORAGE);
-  updateDmDialogStatus();
-}
-
-function openChronicle() {
-  let list = $('chronicleList'); list.innerHTML = '';
-  for (let h of state.history) {
-    let div = document.createElement('div'); div.className = 'chronicle-item';
-    let b = document.createElement('b'); b.textContent = `TURN ${h.turn} · ${h.location || 'Magic Town'}`;
-    let p = document.createElement('div'); p.textContent = `${h.action} — ${h.recap}`;
-    div.append(b, p); list.appendChild(div);
-  }
-  $('chronicleDialog').showModal();
-}
-
-// --- Event Wiring ---
-$('startFreshBtn').onclick = () => startNewWorld($('dmHook').value || '');
-$('resumeBtn').onclick = resumeFromBrowser;
-$('newRun').onclick = () => startNewWorld('');
-$('save').onclick = exportSave;
-$('load').onclick = () => {
-  if (hasSavedCampaign() && !state.active) { resumeFromBrowser(); return; }
-  $('importFile').click();
-};
-$('importFile').addEventListener('change', async e => {
-  let file = e.target.files?.[0];
-  e.target.value = '';
-  if (!file) return;
-  try { loadCampaignObject(JSON.parse(await file.text())); }
-  catch (err) { notice('Invalid save JSON: ' + err.message); }
-});
-$('fx').onclick = () => { state.fx = state.fx === 'FULL' ? 'REDUCED' : 'FULL'; autoSave(); renderUI(); };
-$('full').onclick = () => {
-  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-  else document.documentElement.requestFullscreen?.().catch(() => notice('Fullscreen unavailable.'));
-};
-$('help').onclick = () => $('helpDialog').showModal();
-$('closeHelp').onclick = () => $('helpDialog').close();
-$('dmSettings').onclick = openDmDialog;
-$('closeDm').onclick = () => { saveDmPrefs(); $('dmDialog').close(); };
-$('saveDmStart').onclick = () => {
-  saveDmPrefs();
-  let hook = $('dmHook').value.trim();
-  $('dmDialog').close();
-  startNewWorld(hook);
-};
-$('chronicleBtn').onclick = openChronicle;
-$('closeChronicle').onclick = () => $('chronicleDialog').close();
-
-// Mobile menu, 3D collapse toggle & Ledger drawer
-$('mobMenuBtn').onclick = e => {
-  e.stopPropagation();
-  $('toolbar').classList.toggle('menu-open');
-};
-document.addEventListener('click', e => {
-  let tb = $('toolbar');
-  if (tb.classList.contains('menu-open') && !tb.contains(e.target)) tb.classList.remove('menu-open');
-});
-$('mobStageBtn').onclick = () => {
-  let st = $('stage');
-  let collapsed = st.classList.toggle('collapsed');
-  $('mobStageBtn').textContent = collapsed ? '🎬' : '🎥';
-};
-$('mobLedgerBtn').onclick = () => {
-  $('mobLedgerBody').innerHTML = document.querySelector('aside.ledger').innerHTML;
-  $('ledgerDialog').showModal();
-};
-$('closeLedger').onclick = () => $('ledgerDialog').close();
-
-// Pokémon BW2 Deck, Recharge, Forge & Collapse buttons
-$('rechargeBtn').onclick = rechargeEnergyAndHand;
-$('deckBtn').onclick = openDeckDialog;
-$('closeDeck').onclick = () => $('deckDialog').close();
-$('forgeCardBtn').onclick = forgeCustomCard;
-$('toggleMovesBtn').onclick = () => {
-  deckState.movesCollapsed = !deckState.movesCollapsed;
-  renderBW2Deck();
-};
-
-// Multiplayer dialog & room controls
-$('mpBtn').onclick = () => $('mpDialog').showModal();
-$('joinTitleBtn').onclick = () => $('mpDialog').showModal();
-$('closeMp').onclick = () => $('mpDialog').close();
-$('mpHostBtn').onclick = hostRoom;
-$('mpResumeHostBtn').onclick = () => {
-  if (!state.active && hasSavedCampaign()) resumeFromBrowser();
-  if (!state.active) {
-    setMpStatus('No autosave found—use Load / Import to pick a JSON save first, or click Host New Room.', 'warn');
-    return;
-  }
-  hostRoom();
-};
-$('mpJoinBtn').onclick = joinRoom;
-$('mpLeaveBtn').onclick = () => leaveRoom(false);
-$('mpSkipBtn').onclick = () => {
-  if (mp.mode !== 'host' || mp.players.length < 2) return;
-  mp.turnIndex = (mp.turnIndex + 1) % mp.players.length;
-  notice(`Skipped turn -> now ${activeTurnPlayer()?.name}'s turn.`);
-  syncRoomToAll();
-};
-$('mpModeBtn').onclick = () => {
-  if (mp.mode !== 'host') return;
-  mp.turnMode = mp.turnMode === 'round_robin' ? 'free_for_all' : 'round_robin';
-  notice(mp.turnMode === 'round_robin' ? 'Switched to Take Turns mode.' : 'Switched to Free-for-All mode.');
-  syncRoomToAll();
-};
-$('mpCopyBtn').onclick = () => {
-  let isLocal = location.protocol === 'file:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-  let base = isLocal ? 'https://handrolio.github.io/' : (location.origin + location.pathname);
-  let link = `${base}?room=${encodeURIComponent(mp.roomCode)}`;
-  navigator.clipboard?.writeText(link).then(
-    () => notice(`Copied invite link: ${link}`),
-    () => notice(`Invite link: ${link}`)
-  );
-};
-
-// Auto-open Join dialog if opened via ?room=WIZ-XXXX invite link!
-(function checkInviteUrl() {
-  let q = new URLSearchParams(location.search).get('room');
-  if (q) {
-    $('mpRoomCode').value = q.trim().toUpperCase();
-    setMpStatus(`Invite link detected for room ${q.trim().toUpperCase()}! Pick your character and click Join Room.`, 'ok');
-    setTimeout(() => $('mpDialog').showModal(), 250);
-  }
-})();
-
-function autoResizeInput() {
-  let el = $('dmInput');
-  el.style.height = 'auto';
-  el.style.height = Math.min(100, Math.max(26, el.scrollHeight)) + 'px';
-}
-
-$('dmForm').addEventListener('submit', e => {
-  e.preventDefault();
-  let val = $('dmInput').value;
-  $('dmInput').style.height = '26px';
-  sendPlayerInput(val);
-});
-$('dmInput').addEventListener('input', autoResizeInput);
-$('dmInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    let val = $('dmInput').value;
-    $('dmInput').style.height = '26px';
-    sendPlayerInput(val);
-  }
-});
-
-document.addEventListener('keydown', e => {
-  if ($('helpDialog').open || $('dmDialog').open || $('chronicleDialog').open || $('mpDialog').open || $('ledgerDialog').open || $('deckDialog').open) return;
-  let tag = e.target.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  let k = e.key.toLowerCase();
-  if (k === 'escape') { autoSave(); showTitle(); }
-  else if (k === 'f2') { state.fx = state.fx === 'FULL' ? 'REDUCED' : 'FULL'; autoSave(); renderUI(); }
-  else if (k === 'f11') { e.preventDefault(); $('full').click(); }
-});
-
-try {
-  init();
-  renderOK = true;
-} catch (e) {
-  console.error(e);
-  let x = document.createElement('div');
-  x.className = 'fallback';
-  x.textContent = 'WebGL could not start. The living world is still playable below.';
-  $('stage').prepend(x);
-}
-
-checkServerHealth();
-showTitle();
-if (renderOK) requestAnimationFrame(frame);
-</script>
+<script src="./js/registry.js"></script>
+<script src="./js/vfx.js"></script>
+<script src="./js/renderer.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/activities.js"></script>
+<script src="./js/game.js"></script>
 </body>
 </html>
