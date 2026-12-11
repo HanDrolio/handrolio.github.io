@@ -611,6 +611,68 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     document.body.classList.toggle('crt', !!state.crt);
   }
 
+  // --- Color-Coded Character Names in Chat (Green=Allies, Red=Enemies, Blue=Police, Gold=Neutral) ---
+  function inferAlignment(npc) {
+    if (!npc) return 'neutral';
+    let explicit = String(npc.alignment || '').toLowerCase();
+    if (['ally', 'enemy', 'police', 'neutral'].includes(explicit)) return explicit;
+    let role = String(npc.role || npc.look || '').toLowerCase();
+    let name = String(npc.name || '').toLowerCase();
+    let rel = String(npc.relationship || '').toLowerCase();
+    if (role === 'guard' || /cop|police|constable|marshal|guard|warden|sheriff/.test(name + ' ' + role + ' ' + (npc.occupation || '').toLowerCase())) return 'police';
+    if (['demon', 'boss', 'skeleton', 'necromancer', 'goblin'].includes(role) || /hostile|enemy|rival|furious|attack/.test(rel)) return 'enemy';
+    if (/ally|friend|companion|loyal|trusted/.test(rel)) return 'ally';
+    return 'neutral';
+  }
+
+  function buildNameColorMap() {
+    let entries = [];
+    let seen = new Set();
+    const addName = (name, align) => {
+      let clean = String(name || '').trim();
+      if (clean.length < 2) return;
+      let key = clean.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      entries.push({ name: clean, align });
+    };
+    // 1. Party members & allies -> GREEN
+    for (let m of (state.party || [])) addName(m.name, 'ally');
+    // 2. Foreground & archived NPCs -> inferred or explicit alignment
+    for (let n of (state.npcs || [])) addName(n.name, inferAlignment(n));
+    for (let bn of (state.background_npcs || [])) addName(bn.name, inferAlignment(bn));
+    for (let an of Object.values(state.npcArchive || {})) addName(an.name, inferAlignment(an));
+    // 3. Common faction keywords for law enforcement -> BLUE
+    for (let kw of ['Wizard Cops', 'Wizard Cop', 'Arcane Constables', 'Arcane Constable', 'Arcane Marshals', 'Arcane Police']) {
+      addName(kw, 'police');
+    }
+    // Sort longest first so multi-word names match before substrings
+    entries.sort((a, b) => b.name.length - a.name.length);
+    return entries;
+  }
+
+  function setColorCodedText(el, text) {
+    let str = String(text || '');
+    el.textContent = '';
+    if (!str) return;
+    let entries = buildNameColorMap();
+    if (!entries.length) { el.textContent = str; return; }
+    let esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let lookup = new Map(entries.map(e => [e.name.toLowerCase(), e.align]));
+    let re = new RegExp('\\b(' + entries.map(e => esc(e.name)).join('|') + ')\\b', 'gi');
+    let lastIdx = 0, m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > lastIdx) el.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+      let sp = document.createElement('span');
+      let al = lookup.get(m[0].toLowerCase()) || 'neutral';
+      sp.className = 'name-' + al;
+      sp.textContent = m[0];
+      el.appendChild(sp);
+      lastIdx = re.lastIndex;
+    }
+    if (lastIdx < str.length) el.appendChild(document.createTextNode(str.slice(lastIdx)));
+  }
+
   function renderStoryFeed(liveBeat = null, scrollBottom = true) {
     let el = $('story'); el.innerHTML = '';
     let beats = Array.isArray(state.feed) && state.feed.length
@@ -618,15 +680,15 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       : (state.lastProse ? [{ turn: state.turn, actor: '', action: '', prose: state.lastProse }] : []);
     for (let b of beats) {
       let w = document.createElement('div'); w.className = 'beat';
-      if (b.action) { let a = document.createElement('div'); a.className = 'beat-action'; a.textContent = b.actor ? `${b.actor}: ${b.action}` : b.action; w.appendChild(a); }
+      if (b.action) { let a = document.createElement('div'); a.className = 'beat-action'; setColorCodedText(a, b.actor ? `${b.actor}: ${b.action}` : b.action); w.appendChild(a); }
       if (b.roll) { let r = document.createElement('div'); r.className = 'beat-roll'; r.style.setProperty('--roll-col', b.roll.color || '#e6bc78'); r.textContent = formatRollLine(b.roll); w.appendChild(r); }
-      let p = document.createElement('div'); p.className = 'beat-prose'; p.textContent = b.prose || ''; w.appendChild(p);
+      let p = document.createElement('div'); p.className = 'beat-prose'; setColorCodedText(p, b.prose || ''); w.appendChild(p);
       el.appendChild(w);
     }
     if (liveBeat) {
       let w = document.createElement('div'); w.className = 'beat'; w.id = 'liveBeatWrap';
-      if (liveBeat.action) { let a = document.createElement('div'); a.className = 'beat-action'; a.textContent = liveBeat.actor ? `${liveBeat.actor}: ${liveBeat.action}` : liveBeat.action; w.appendChild(a); }
-      let p = document.createElement('div'); p.className = 'beat-prose'; p.id = 'liveBeatProse'; p.textContent = liveBeat.prose || '…'; w.appendChild(p);
+      if (liveBeat.action) { let a = document.createElement('div'); a.className = 'beat-action'; setColorCodedText(a, liveBeat.actor ? `${liveBeat.actor}: ${liveBeat.action}` : liveBeat.action); w.appendChild(a); }
+      let p = document.createElement('div'); p.className = 'beat-prose'; p.id = 'liveBeatProse'; setColorCodedText(p, liveBeat.prose || '…'); w.appendChild(p);
       el.appendChild(w);
     }
     if (scrollBottom) el.scrollTop = el.scrollHeight;
@@ -637,7 +699,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     let near = (el.scrollHeight - el.scrollTop - el.clientHeight) < 85;
     let pr = $('liveBeatProse');
     if (!pr) { renderStoryFeed({ actor: '', action: '', prose: text }, true); return; }
-    pr.textContent = text;
+    setColorCodedText(pr, text);
     if (near) el.scrollTop = el.scrollHeight;
   }
 
@@ -656,7 +718,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
   }
   function stripPartyLine(prose) {
     let lines = prose.split('\n');
-    return (lines.length && lines[0].includes('PARTY |')) ? lines.slice(1).join('\n').trimStart() : prose.trim();
+    return (lines.length && /(?:PARTY|PATH)\s*\|/i.test(lines[0])) ? lines.slice(1).join('\n').trimStart() : prose.trim();
   }
 
   function applySceneUpdate(st, actionLabel, cleanProse, turnRoll = null) {
@@ -1192,14 +1254,18 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
 
   function showTitle() {
     state.active = false;
+    state.npcs = [
+      { id: 'title_bartender', name: 'Brunna', role: 'bartender', alignment: 'neutral', anim: 'talk', speech: 'Welcome back to the Bent Wand!' },
+      { id: 'title_cop', name: 'Constable Vance', role: 'guard', alignment: 'police', anim: 'idle', speech: '' }
+    ];
+    state.background_npcs = [
+      { id: 't_fairy', name: 'Pip', role: 'fairy', alignment: 'ally' },
+      { id: 't_cat', name: 'Marmalade', role: 'cat', alignment: 'neutral' },
+      { id: 't_goblin', name: 'Skrix', role: 'goblin', alignment: 'enemy' }
+    ];
     window.WS_RENDERER?.buildDiorama({ environment: 'tavern', weather: 'fireflies', seed: 4219 });
-    window.WS_RENDERER?.syncEntities(
-      [state.party[0]],
-      [{ id: 'title_bartender', name: 'Brunna', role: 'bartender', color: '#8b4533', anim: 'talk', emotion: 'smug', held_item: 'mug', speech: 'Welcome back!' }],
-      [{ id: 't_fairy', name: 'Pip', role: 'fairy', color: '#f472b6' }, { id: 't_cat', name: 'Marmalade', role: 'cat', color: '#d97706' }],
-      [{ id: 't_tbl', kind: 'table', state: 'intact' }, { id: 't_caul', kind: 'cauldron', state: 'glowing' }]
-    );
-    $('story').textContent = 'Welcome to WIZARDSPIRE: THE ARCANE EXPERIMENT — Beta 0.1.\n\nExplore a stylized cel-shaded 3D chibi fantasy diorama, customize your character, play tavern games & sandbox activities, command 13 schools of magic with your Pokémon BW2 Move Card Deck & Python Dark Souls d20 rolls, or host a live multiplayer room with friends!';
+    window.WS_RENDERER?.syncEntities([state.party[0]], state.npcs, state.background_npcs);
+    setColorCodedText($('story'), 'Welcome to WIZARDSPIRE — HD Pixel Art Living World!\n\nRook stands in the Bent Wand Tavern while Brunna wipes down the bar and Constable Vance from the Wizard Cops keeps watch. Meanwhile Pip, Marmalade, and Skrix wander in the background—call out to anyone to pull them right to the front!');
     renderUI();
   }
 

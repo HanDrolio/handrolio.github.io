@@ -39,7 +39,11 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;bo
 .stage{position:relative;background:#141224;border:1.5px solid #6b5a7d;border-radius:13px;overflow:hidden;height:clamp(240px,38vh,420px);flex-shrink:0;box-shadow:0 12px 32px #0009,inset 0 1px 0 #ffffff1a;transition:height .2s ease}
 .stage.cinematic{position:fixed!important;inset:10px!important;height:auto!important;z-index:80;border-color:var(--brass)}
 .stage.collapsed{height:0!important;min-height:0!important;border:0;margin:0;opacity:0;pointer-events:none}
-canvas{display:block;width:100%;height:100%}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.name-ally{color:#4ade80;font-weight:700}
+.name-enemy{color:#f87171;font-weight:700}
+.name-police{color:#38bdf8;font-weight:700}
+.name-neutral{color:#f5cb69;font-weight:700}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 48%,#07061278 100%)}
 .scene-label{position:absolute;left:16px;top:12px;max-width:58%;text-shadow:0 2px 10px #000;pointer-events:none}
 .scene-label h2{font:700 clamp(16px,2vw,24px) Georgia,serif;margin:2px 0;letter-spacing:.03em;color:#fff2d6}
