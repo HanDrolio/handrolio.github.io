@@ -1,62 +1,183 @@
-/* WIZARDSPIRE BETA 0.1 — Central Asset Registry & Customization Catalog */
+/* WIZARDSPIRE BETA 0.3 — Central Pixel Asset Registry (50 Characters · 50 Animals/Monsters · 50 Locations) */
 window.WS_REGISTRY = (() => {
+  // --- 50 DISTINCT LOCATION BACKGROUNDS ---
+  // Built over our 4 ultra-detailed 16:9 HD pixel-art base scenes with rich atmospheric grading, sky layers, and custom ambient overlays!
   const ENVIRONMENTS = {
-    tavern:           { name: 'Cozy Tavern',            audio: 'tavern',  sky: '#241a32', ground: '#6d4b3a', rim: '#422c26', accent: '#f5b860', fog: 0.022, props: ['table','chair','barrel','cauldron','torch','bookshelf','food'] },
-    village:          { name: 'Medieval Village',       audio: 'village', sky: '#364d78', ground: '#60854e', rim: '#5e5045', accent: '#f4c66a', fog: 0.015, props: ['tree','flowers','crate','barrel','bench','torch','door'] },
-    wizard_tower:     { name: 'Wizard Tower',           audio: 'arcane',  sky: '#1a1538', ground: '#4a4268', rim: '#2f2947', accent: '#b784ff', fog: 0.020, props: ['bookshelf','spellbook','potion_rack','cauldron','portal','candle','crystal'] },
-    enchanted_forest: { name: 'Enchanted Forest',       audio: 'forest',  sky: '#1d3240', ground: '#3e7351', rim: '#2c4d3a', accent: '#7cf5c4', fog: 0.022, props: ['tree','tree','mushroom','flowers','rock','portal','candle'] },
-    academy:          { name: 'Magical Academy',        audio: 'arcane',  sky: '#27244d', ground: '#5e567a', rim: '#3b3452', accent: '#f5d073', fog: 0.016, props: ['bookshelf','table','spellbook','potion_rack','candle','window'] },
-    castle:           { name: 'Royal Castle',           audio: 'village', sky: '#242945', ground: '#666b7d', rim: '#3f4454', accent: '#f5c762', fog: 0.017, props: ['weapon_rack','torch','table','chair','chest','window','door'] },
-    prison:           { name: 'Underground Prison',     audio: 'dungeon', sky: '#141722', ground: '#444954', rim: '#282c36', accent: '#6be6ff', fog: 0.028, props: ['torch','crate','barrel','bench','door','rock'] },
-    dungeon:          { name: 'Ancient Dungeon',        audio: 'dungeon', sky: '#141221', ground: '#484252', rim: '#2b2633', accent: '#fb923c', fog: 0.028, props: ['torch','chest','gold_pile','rock','mushroom','door','cauldron'] },
-    graveyard:        { name: 'Moonlit Graveyard',      audio: 'dungeon', sky: '#141a2e', ground: '#3d4c49', rim: '#283033', accent: '#80f0d8', fog: 0.030, props: ['rock','tree','candle','mushroom','portal'] },
-    mountains:        { name: 'Highland Mountains',     audio: 'wind',    sky: '#2c3d5e', ground: '#6b7078', rim: '#484d57', accent: '#e0f2fe', fog: 0.016, props: ['rock','rock','tree','torch','chest'] },
-    beach:            { name: 'Sunlit Beach',           audio: 'ocean',   sky: '#4c8bc4', ground: '#e6ca8e', rim: '#2d7fb8', accent: '#5eead4', fog: 0.012, water: true, props: ['tree','barrel','crate','chest','flowers','rock'] },
-    island:           { name: 'Mystic Island',          audio: 'ocean',   sky: '#32638a', ground: '#59965b', rim: '#246da1', accent: '#7cf5d4', fog: 0.014, water: true, props: ['tree','flowers','portal','chest','rock','torch'] },
-    pirate_ship:      { name: 'Pirate Ship',            audio: 'ocean',   sky: '#233c5c', ground: '#785034', rim: '#4a2f1e', accent: '#facc15', fog: 0.015, water: true, deck: true, props: ['barrel','crate','chest','gold_pile','torch','weapon_rack'] },
-    airship:          { name: 'Sky Airship',            audio: 'wind',    sky: '#385b8f', ground: '#855c3c', rim: '#4d3726', accent: '#7dd3fc', fog: 0.014, clouds: true, deck: true, props: ['barrel','crate','table','potion_rack','torch'] },
-    desert:           { name: 'Desert Settlement',      audio: 'desert',  sky: '#7a4f38', ground: '#d9ad6c', rim: '#9e7242', accent: '#fbbf24', fog: 0.018, props: ['crate','barrel','rock','torch','table','potion_rack'] },
-    snow:             { name: 'Snowy Landscape',        audio: 'snow',    sky: '#263854', ground: '#dce9f5', rim: '#8fa9c4', accent: '#7dd3fc', fog: 0.020, props: ['tree','rock','torch','barrel','crate'] },
-    magic_shop:       { name: 'Magical Shop',           audio: 'tavern',  sky: '#231936', ground: '#664a52', rim: '#3d2c36', accent: '#e879f9', fog: 0.020, props: ['potion_rack','bookshelf','table','spellbook','gold_pile','candle','cauldron'] },
-    library:          { name: 'Arcane Library',         audio: 'arcane',  sky: '#1d1930', ground: '#59423a', rim: '#382926', accent: '#f5cb69', fog: 0.018, props: ['bookshelf','bookshelf','table','chair','spellbook','candle'] },
-    arena:            { name: 'Grand Arena',            audio: 'village', sky: '#402930', ground: '#b59369', rim: '#6b5546', accent: '#fb923c', fog: 0.015, props: ['weapon_rack','torch','torch','barrel','rock'] },
-    farm:             { name: 'Countryside Farm',       audio: 'forest',  sky: '#4b7aa8', ground: '#6d994c', rim: '#694e38', accent: '#fde047', fog: 0.013, props: ['tree','flowers','crate','barrel','bench','food'] },
-    otherworld:       { name: 'Otherworldly Dimension', audio: 'cosmic',  sky: '#170d2e', ground: '#422466', rim: '#24133d', accent: '#e879f9', fog: 0.022, clouds: true, props: ['portal','mushroom','spellbook','candle','rock'] }
+    // Urban & Taverns (12)
+    tavern:              { name: 'The Bent Wand Tavern',        bg: 'tavern', audio: 'tavern',  tint: null,                          weather: 'fireflies',   overlay: 'hearth' },
+    syndicate_speakeasy: { name: 'Syndicate Velvet Speakeasy',  bg: 'tavern', audio: 'tavern',  tint: 'rgba(130,20,45,0.28)',        weather: 'embers',      overlay: 'mafia_drapes' },
+    dice_den:            { name: 'Cursed Dice Parlor',          bg: 'tavern', audio: 'tavern',  tint: 'rgba(115,30,120,0.24)',       weather: 'fireflies',   overlay: 'neon_runes' },
+    magic_shop:          { name: 'Curiosity & Potion Emporium', bg: 'tavern', audio: 'tavern',  tint: 'rgba(105,45,180,0.20)',       weather: 'fireflies',   overlay: 'arcane_glow' },
+    black_market:        { name: 'Understreet Black Market',    bg: 'prison', audio: 'dungeon', tint: 'rgba(95,35,115,0.26)',        weather: 'ash',         overlay: 'neon_runes' },
+    village:             { name: 'Lanternlight Town Square',    bg: 'forest', audio: 'village', tint: 'rgba(235,175,90,0.14)',       weather: 'fireflies',   overlay: 'lanterns' },
+    alleyway:            { name: 'Rain-Slicked Back Alley',     bg: 'prison', audio: 'wind',    tint: 'rgba(20,38,72,0.34)',         weather: 'rain',        overlay: 'rain_glow' },
+    guild_hall:          { name: 'Adventurers\' Guild Hall',    bg: 'tavern', audio: 'tavern',  tint: 'rgba(210,150,65,0.12)',       weather: 'fireflies',   overlay: 'hearth' },
+    bazaar:              { name: 'Grand Arcane Bazaar',         bg: 'forest', audio: 'village', tint: 'rgba(230,155,70,0.20)',       weather: 'petals',      overlay: 'lanterns' },
+    clocktower_plaza:    { name: 'Clocktower Plaza',            bg: 'tower',  audio: 'village', tint: 'rgba(200,155,80,0.18)',       weather: 'fireflies',   overlay: 'clock_gears' },
+    bathhouse:           { name: 'Steaming Mana Bathhouse',     bg: 'tavern', audio: 'tavern',  tint: 'rgba(56,189,248,0.22)',       weather: 'fog',         overlay: 'steam' },
+    opera_house:         { name: 'Phantom Opera House',         bg: 'tower',  audio: 'arcane',  tint: 'rgba(155,25,65,0.24)',        weather: 'petals',      overlay: 'mafia_drapes' },
+    // Arcane, Towers & Academia (10)
+    wizard_tower:        { name: 'Wizardspire High Observatory',bg: 'tower',  audio: 'arcane',  tint: null,                          weather: 'fireflies',   overlay: 'arcane_glow' },
+    academy:             { name: 'Arcane Academy Courtyard',    bg: 'tower',  audio: 'arcane',  tint: 'rgba(120,90,210,0.14)',       weather: 'fireflies',   overlay: 'lanterns' },
+    library:             { name: 'Infinite Forbidden Library',  bg: 'tower',  audio: 'arcane',  tint: 'rgba(180,120,45,0.20)',       weather: 'fireflies',   overlay: 'hearth' },
+    alchemy_lab:         { name: 'Alchemist\'s Vat Laboratory', bg: 'tavern', audio: 'arcane',  tint: 'rgba(40,185,95,0.22)',        weather: 'toxic_spores',overlay: 'toxic_mist' },
+    astral_nexus:        { name: 'Astral Portal Nexus',         bg: 'tower',  audio: 'cosmic',  tint: 'rgba(75,55,215,0.26)',        weather: 'fireflies',   overlay: 'cosmic_rings' },
+    otherworld:          { name: 'Shattered Void Dimension',    bg: 'tower',  audio: 'cosmic',  tint: 'rgba(190,40,220,0.32)',       weather: 'toxic_spores',overlay: 'cosmic_rings' },
+    mirror_hall:         { name: 'Hall of Endless Mirrors',     bg: 'tower',  audio: 'cosmic',  tint: 'rgba(140,220,255,0.22)',      weather: 'fireflies',   overlay: 'crystal_glint' },
+    fae_court:           { name: 'Twilight Fae Court',          bg: 'forest', audio: 'forest',  tint: 'rgba(215,90,195,0.22)',       weather: 'petals',      overlay: 'arcane_glow' },
+    clockwork_foundry:   { name: 'Clockwork Golem Foundry',     bg: 'prison', audio: 'dungeon', tint: 'rgba(210,110,30,0.24)',       weather: 'embers',      overlay: 'clock_gears' },
+    soul_vault:          { name: 'Mafia Soul-Contract Vault',   bg: 'prison', audio: 'dungeon', tint: 'rgba(150,20,55,0.30)',        weather: 'embers',      overlay: 'mafia_drapes' },
+    // Law, Castles & Dungeons (10)
+    prison:              { name: 'Arcane Underground Prison',   bg: 'prison', audio: 'dungeon', tint: null,                          weather: 'ash',         overlay: 'police_siren' },
+    cop_precinct:        { name: 'Wizard Cop Precinct',         bg: 'prison', audio: 'village', tint: 'rgba(30,115,215,0.24)',       weather: 'clear',       overlay: 'police_siren' },
+    castle:              { name: 'Royal Obsidian Castle',       bg: 'tower',  audio: 'village', tint: 'rgba(130,100,70,0.16)',       weather: 'fireflies',   overlay: 'lanterns' },
+    throne_room:         { name: 'Shattered Throne Room',       bg: 'tower',  audio: 'dungeon', tint: 'rgba(145,35,55,0.22)',        weather: 'ash',         overlay: 'mafia_drapes' },
+    dungeon:             { name: 'Ancient Sunken Dungeon',      bg: 'prison', audio: 'dungeon', tint: 'rgba(90,45,30,0.22)',         weather: 'ash',         overlay: 'hearth' },
+    sewers:              { name: 'Bioluminescent City Sewers',  bg: 'prison', audio: 'dungeon', tint: 'rgba(35,145,110,0.28)',       weather: 'toxic_spores',overlay: 'toxic_mist' },
+    catacombs:           { name: 'Whispering Bone Catacombs',   bg: 'prison', audio: 'dungeon', tint: 'rgba(40,55,95,0.32)',         weather: 'fog',         overlay: 'fog_bank' },
+    graveyard:           { name: 'Moonlit Fog Graveyard',       bg: 'forest', audio: 'dungeon', tint: 'rgba(30,45,95,0.36)',         weather: 'fog',         overlay: 'fog_bank' },
+    arena:               { name: 'Blood & Spark Arena',         bg: 'prison', audio: 'village', tint: 'rgba(195,85,35,0.22)',        weather: 'embers',      overlay: 'lava_glow' },
+    treasure_vault:      { name: 'Gilded Dragon Vault',         bg: 'tavern', audio: 'dungeon', tint: 'rgba(235,180,45,0.26)',       weather: 'fireflies',   overlay: 'gold_shimmer' },
+    // Nature, Wilds & Ruins (10)
+    enchanted_forest:    { name: 'Enchanted Mossy Ruins',       bg: 'forest', audio: 'forest',  tint: null,                          weather: 'fireflies',   overlay: 'arcane_glow' },
+    mushroom_grotto:     { name: 'Glowing Mushroom Grotto',     bg: 'forest', audio: 'forest',  tint: 'rgba(45,195,215,0.24)',       weather: 'toxic_spores',overlay: 'arcane_glow' },
+    swamp:               { name: 'Witchlight Bog',              bg: 'forest', audio: 'forest',  tint: 'rgba(70,125,45,0.28)',        weather: 'toxic_spores',overlay: 'toxic_mist' },
+    waterfall_shrine:    { name: 'Cascade Shrine Bridge',       bg: 'forest', audio: 'ocean',   tint: 'rgba(50,170,210,0.18)',       weather: 'fireflies',   overlay: 'steam' },
+    farm:                { name: 'Pumpkin & Herb Farmstead',    bg: 'forest', audio: 'forest',  tint: 'rgba(235,165,65,0.20)',       weather: 'petals',      overlay: 'lanterns' },
+    mountains:           { name: 'Stormcrag Mountain Pass',     bg: 'forest', audio: 'wind',    tint: 'rgba(85,115,175,0.24)',       weather: 'storm',       overlay: 'rain_glow' },
+    volcano:             { name: 'Embermaw Caldera',            bg: 'prison', audio: 'wind',    tint: 'rgba(220,65,20,0.34)',        weather: 'embers',      overlay: 'lava_glow' },
+    crystal_caverns:     { name: 'Prism Crystal Caverns',       bg: 'tower',  audio: 'arcane',  tint: 'rgba(80,215,245,0.24)',       weather: 'fireflies',   overlay: 'crystal_glint' },
+    snow:                { name: 'Frostveil Tundra',            bg: 'forest', audio: 'snow',    tint: 'rgba(185,225,255,0.30)',      weather: 'snow',        overlay: 'frost_rim' },
+    frozen_citadel:      { name: 'Glacier Ice Citadel',         bg: 'tower',  audio: 'snow',    tint: 'rgba(145,215,255,0.30)',      weather: 'snow',        overlay: 'frost_rim' },
+    // Seas, Skies & Deserts (8)
+    beach:               { name: 'Moonlit Smuggler\'s Beach',   bg: 'forest', audio: 'ocean',   tint: 'rgba(225,185,110,0.22)',      weather: 'fireflies',   overlay: 'ocean_shimmer' },
+    island:              { name: 'Mystic Ruin Island',          bg: 'forest', audio: 'ocean',   tint: 'rgba(45,185,185,0.20)',       weather: 'fireflies',   overlay: 'ocean_shimmer' },
+    harbor:              { name: 'Foggy Lantern Harbor',        bg: 'tavern', audio: 'ocean',   tint: 'rgba(45,105,155,0.26)',       weather: 'fog',         overlay: 'ocean_shimmer' },
+    pirate_ship:         { name: 'Cursed Pirate Galleon',       bg: 'tavern', audio: 'ocean',   tint: 'rgba(35,125,170,0.24)',       weather: 'rain',        overlay: 'ocean_shimmer' },
+    sunken_reef:         { name: 'Sunken Coral Ruins',          bg: 'forest', audio: 'ocean',   tint: 'rgba(20,145,195,0.34)',       weather: 'fireflies',   overlay: 'steam' },
+    airship:             { name: 'Cloudbreaker Sky Airship',    bg: 'tower',  audio: 'wind',    tint: 'rgba(115,185,245,0.22)',      weather: 'clear',       overlay: 'steam' },
+    desert:              { name: 'Sandstone Oasis Settlement',  bg: 'forest', audio: 'desert',  tint: 'rgba(230,150,60,0.30)',       weather: 'ash',         overlay: 'gold_shimmer' },
+    pyramid:             { name: 'Sun-Cursed Obsidian Pyramid', bg: 'prison', audio: 'desert',  tint: 'rgba(225,155,40,0.28)',       weather: 'ash',         overlay: 'gold_shimmer' }
   };
 
+  // --- 50 DISTINCT HUMANOID CHARACTERS + 50 DISTINCT ANIMALS & MONSTERS ---
+  // Every entry references a normalized pixel base sprite (already height-calibrated!) + clean palette shift & aura!
+  // Base sprites:
+  //   6-frame animated: 'wizard', 'cop', 'demon', 'goblin'
+  //   HD standalone:    'bartender', 'merchant', 'knight', 'skeleton', 'fairy', 'cat', 'dragon', 'mushroom'
+  //   4x4 pixel atlas:  'atlas:0'..'atlas:15' (wolf, owl, slime, bees, spider, toad, serpent, mimic, beholder, ghost, golem, imp, phoenix, kraken, bats, void_horror)
   const ARCHETYPES = {
-    wizard:      { label: 'Wizard',      skin: '#f2c8a8', outfit: '#54408c', trim: '#e6b85c', hair: '#30283d', hat: 'wizard_hat',   accessory: 'cape',   weapon: 'staff',     body: 'humanoid' },
-    witch:       { label: 'Witch',       skin: '#f0c4b8', outfit: '#6e2852', trim: '#f28ca6', hair: '#23192e', hat: 'witch_hat',    accessory: 'cape',   weapon: 'wand',      body: 'humanoid' },
-    knight:      { label: 'Knight',      skin: '#ebbf9e', outfit: '#52627a', trim: '#f5b841', hair: '#3a2d28', hat: 'knight_helm',  accessory: 'cape',   weapon: 'sword',     body: 'humanoid' },
-    rogue:       { label: 'Rogue',       skin: '#ebc2a4', outfit: '#34524d', trim: '#7dd3c0', hair: '#22262e', hat: 'hood',         accessory: 'scarf',  weapon: 'dagger',    body: 'humanoid' },
-    bard:        { label: 'Bard',        skin: '#f2caa8', outfit: '#8c354c', trim: '#f7cf68', hair: '#693c28', hat: 'feather_cap',  accessory: 'cape',   weapon: 'lute',      body: 'humanoid' },
-    merchant:    { label: 'Merchant',    skin: '#e6ba95', outfit: '#33595c', trim: '#e8b954', hair: '#4a3d33', hat: 'beret',        accessory: 'pack',   weapon: 'spellbook', body: 'humanoid' },
-    bartender:   { label: 'Bartender',   skin: '#e3ac86', outfit: '#7d4132', trim: '#f2c894', hair: '#592820', hat: 'none',         accessory: 'apron',  weapon: 'mug',       body: 'humanoid' },
-    guard:       { label: 'Wizard Cop',  skin: '#d9c5b2', outfit: '#284570', trim: '#5ce6ff', hair: '#1d2738', hat: 'visor_helm',   accessory: 'cape',   weapon: 'staff',     body: 'humanoid' },
-    necromancer: { label: 'Necromancer', skin: '#d8d5e3', outfit: '#2b1440', trim: '#4ade80', hair: '#1a1426', hat: 'hood',         accessory: 'cape',   weapon: 'staff',     body: 'humanoid' },
-    goblin:      { label: 'Goblin',      skin: '#78b856', outfit: '#5e4c36', trim: '#f5c762', hair: '#2a3b20', hat: 'none',         accessory: 'ears_g', weapon: 'dagger',    body: 'small' },
-    orc:         { label: 'Orc / Ogre',  skin: '#72945e', outfit: '#4a3d4f', trim: '#d9a452', hair: '#26242b', hat: 'none',         accessory: 'tusks',  weapon: 'axe',       body: 'heavy' },
-    elf:         { label: 'Elf',         skin: '#f7d8c1', outfit: '#3c6e59', trim: '#f5d77f', hair: '#e8d79b', hat: 'circlet',      accessory: 'ears_e', weapon: 'wand',      body: 'humanoid' },
-    dwarf:       { label: 'Dwarf',       skin: '#e8b48e', outfit: '#7a452e', trim: '#e6b85c', hair: '#9e4724', hat: 'dwarf_helm',   accessory: 'beard',  weapon: 'axe',       body: 'small' },
-    skeleton:    { label: 'Skeleton',    skin: '#f2ede4', outfit: '#302c40', trim: '#60f5ff', hair: '#f2ede4', hat: 'crown',        accessory: 'none',   weapon: 'sword',     body: 'skeleton' },
-    ghost:       { label: 'Ghost',       skin: '#d4f6ff', outfit: '#89dff5', trim: '#ffffff', hair: '#c4f1ff', hat: 'none',         accessory: 'halo',   weapon: 'lantern',   body: 'ghost' },
-    dragon:      { label: 'Dragon',      skin: '#c43131', outfit: '#991b1b', trim: '#fbbf24', hair: '#450a0a', hat: 'none',         accessory: 'wings',  weapon: 'none',      body: 'dragon' },
-    elemental:   { label: 'Elemental',   skin: '#38bdf8', outfit: '#0284c7', trim: '#e0f2fe', hair: '#7dd3fc', hat: 'none',         accessory: 'orbit',  weapon: 'none',      body: 'elemental' },
-    cat:         { label: 'Cat Familiar',skin: '#f59e0b', outfit: '#d97706', trim: '#fef3c7', hair: '#92400e', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'quadruped' },
-    wolf:        { label: 'Dire Wolf',   skin: '#9ca3af', outfit: '#4b5563', trim: '#facc15', hair: '#1f2937', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'quadruped' },
-    owl:         { label: 'Arcane Owl',  skin: '#c29b70', outfit: '#8f6540', trim: '#fde68a', hair: '#5c3c24', hat: 'none',         accessory: 'wings',  weapon: 'none',      body: 'owl' },
-    fairy:       { label: 'Fairy Sprite',skin: '#ffe4e6', outfit: '#f472b6', trim: '#fde047', hair: '#c084fc', hat: 'none',         accessory: 'wings_f',weapon: 'wand',      body: 'fairy' },
-    slime:       { label: 'Slime',       skin: '#4ade80', outfit: '#22c55e', trim: '#dcfce7', hair: '#15803d', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'slime' },
-    boss:        { label: 'Boss Monster',skin: '#59182c', outfit: '#2e0c1a', trim: '#f97316', hair: '#18050d', hat: 'horns',        accessory: 'wings',  weapon: 'axe',       body: 'boss' },
-    mimic:       { label: 'Mimic Chest', skin: '#92400e', outfit: '#78350f', trim: '#fbbf24', hair: '#b91c1c', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'mimic' },
-    demon:       { label: 'Demon',       skin: '#d14343', outfit: '#4f1626', trim: '#fb923c', hair: '#210910', hat: 'horns',        accessory: 'wings',  weapon: 'sword',     body: 'humanoid' },
-    angel:       { label: 'Seraph',      skin: '#f7d6bc', outfit: '#f1f5f9', trim: '#fde047', hair: '#f5d76e', hat: 'halo',         accessory: 'wings_a',weapon: 'staff',     body: 'humanoid' },
-    golem:       { label: 'Golem',       skin: '#94a3b8', outfit: '#475569', trim: '#38bdf8', hair: '#334155', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'heavy' },
-    cultist:     { label: 'Cultist',     skin: '#2e1a3d', outfit: '#4c1d95', trim: '#e879f9', hair: '#1e1030', hat: 'hood',         accessory: 'cape',   weapon: 'spellbook', body: 'humanoid' },
-    jester:      { label: 'Jester',      skin: '#f5d0b5', outfit: '#9d174d', trim: '#facc15', hair: '#7c3aed', hat: 'jester_cap',   accessory: 'scarf',  weapon: 'dagger',    body: 'humanoid' },
-    ratfolk:     { label: 'Ratfolk',     skin: '#9e8f82', outfit: '#5c4637', trim: '#f472b6', hair: '#695c52', hat: 'none',         accessory: 'none',   weapon: 'dagger',    body: 'small' },
-    bee_swarm:   { label: 'Bee Swarm',   skin: '#facc15', outfit: '#18181b', trim: '#e0f2fe', hair: '#18181b', hat: 'none',         accessory: 'none',   weapon: 'none',      body: 'swarm' },
-    eyeball:     { label: 'Arcane Eye',  skin: '#f8fafc', outfit: '#a855f7', trim: '#38bdf8', hair: '#1e1b4b', hat: 'none',         accessory: 'orbit',  weapon: 'none',      body: 'eyeball' }
+    // === 50 CHARACTERS ===
+    wizard:           { label: 'Arcane Wizard',      cat: 'character', base: 'wizard',    hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'ally',    aura: '#a855f7' },
+    pyromancer:       { label: 'Pyromancer',         cat: 'character', base: 'wizard',    hue: 120,  sat: 145, br: 105, sizeMul: 1.00, align: 'ally',    aura: '#f97316' },
+    cryomancer:       { label: 'Cryomancer',         cat: 'character', base: 'wizard',    hue: -45,  sat: 135, br: 112, sizeMul: 1.00, align: 'ally',    aura: '#38bdf8' },
+    storm_mage:       { label: 'Storm Caller',       cat: 'character', base: 'wizard',    hue: -85,  sat: 130, br: 108, sizeMul: 1.00, align: 'ally',    aura: '#facc15' },
+    chronomancer:     { label: 'Chronomancer',       cat: 'character', base: 'wizard',    hue: 165,  sat: 125, br: 112, sizeMul: 1.00, align: 'ally',    aura: '#fbbf24' },
+    necromancer:      { label: 'Necromancer',        cat: 'character', base: 'skeleton',  hue: 0,    sat: 110, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '#4ade80' },
+    illusionist:      { label: 'Illusionist',        cat: 'character', base: 'wizard',    hue: 60,   sat: 140, br: 108, sizeMul: 0.98, align: 'neutral', aura: '#e879f9' },
+    blood_mage:       { label: 'Blood Mage',         cat: 'character', base: 'wizard',    hue: 105,  sat: 160, br: 92,  sizeMul: 1.00, align: 'enemy',   aura: '#ef4444' },
+    alchemist:        { label: 'Alchemist',          cat: 'character', base: 'merchant',  hue: 45,   sat: 125, br: 104, sizeMul: 0.98, align: 'neutral', aura: '#84cc16' },
+    archmage:         { label: 'Grand Archmage',     cat: 'character', base: 'wizard',    hue: 25,   sat: 130, br: 115, sizeMul: 1.06, align: 'ally',    aura: '#fde047' },
+    witch:            { label: 'Hex Witch',          cat: 'character', base: 'wizard',    hue: 80,   sat: 140, br: 98,  sizeMul: 0.96, align: 'neutral', aura: '#d946ef' },
+    druid:            { label: 'Moss Druid',         cat: 'character', base: 'merchant',  hue: -20,  sat: 135, br: 102, sizeMul: 1.00, align: 'ally',    aura: '#22c55e' },
+    warlock:          { label: 'Pact Warlock',       cat: 'character', base: 'wizard',    hue: 40,   sat: 150, br: 88,  sizeMul: 1.02, align: 'enemy',   aura: '#a855f7' },
+    astrologer:       { label: 'Star Astrologer',    cat: 'character', base: 'wizard',    hue: -25,  sat: 135, br: 112, sizeMul: 0.98, align: 'neutral', aura: '#818cf8' },
+    summoner:         { label: 'Rift Summoner',      cat: 'character', base: 'wizard',    hue: -115, sat: 135, br: 105, sizeMul: 1.00, align: 'ally',    aura: '#2dd4bf' },
+
+    wizard_cop:       { label: 'Wizard Cop',         cat: 'character', base: 'cop',       hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'police',  aura: '#38bdf8' },
+    arcane_detective: { label: 'Arcane Detective',   cat: 'character', base: 'merchant',  hue: -135, sat: 115, br: 95,  sizeMul: 1.00, align: 'police',  aura: '#60a5fa' },
+    riot_warden:      { label: 'Prison Riot Warden', cat: 'character', base: 'cop',       hue: -25,  sat: 120, br: 92,  sizeMul: 1.06, align: 'police',  aura: '#38bdf8' },
+    cop_chief:        { label: 'Precinct Chief',     cat: 'character', base: 'cop',       hue: 18,   sat: 125, br: 108, sizeMul: 1.04, align: 'police',  aura: '#facc15' },
+    inquisitor:       { label: 'Spell Inquisitor',   cat: 'character', base: 'cop',       hue: 140,  sat: 115, br: 96,  sizeMul: 1.02, align: 'police',  aura: '#f43f5e' },
+
+    knight:           { label: 'Iron Knight',        cat: 'character', base: 'knight',    hue: 90,   sat: 65,  br: 108, sizeMul: 1.02, align: 'ally',    aura: '' },
+    paladin:          { label: 'Sun Paladin',        cat: 'character', base: 'knight',    hue: -45,  sat: 130, br: 114, sizeMul: 1.04, align: 'ally',    aura: '#fde047' },
+    moss_knight:      { label: 'Moss Ruin Knight',   cat: 'character', base: 'knight',    hue: 0,    sat: 100, br: 100, sizeMul: 1.02, align: 'ally',    aura: '#4ade80' },
+    dark_knight:      { label: 'Oathbreaker Knight', cat: 'character', base: 'demon',     hue: -115, sat: 85,  br: 88,  sizeMul: 1.00, align: 'enemy',   aura: '#a855f7' },
+    samurai:          { label: 'Arcane Ronin',       cat: 'character', base: 'knight',    hue: -120, sat: 125, br: 98,  sizeMul: 1.00, align: 'neutral', aura: '#f87171' },
+    gladiator:        { label: 'Arena Gladiator',    cat: 'character', base: 'bartender', hue: -25,  sat: 125, br: 96,  sizeMul: 1.04, align: 'neutral', aura: '' },
+    barbarian:        { label: 'Berserker',          cat: 'character', base: 'bartender', hue: 20,   sat: 135, br: 94,  sizeMul: 1.08, align: 'ally',    aura: '#fb923c' },
+    ranger:           { label: 'Forest Ranger',      cat: 'character', base: 'knight',    hue: 22,   sat: 125, br: 102, sizeMul: 0.98, align: 'ally',    aura: '' },
+    rogue:            { label: 'Shadow Rogue',       cat: 'character', base: 'goblin',    hue: 165,  sat: 75,  br: 92,  sizeMul: 1.18, align: 'ally',    aura: '' },
+    assassin:         { label: 'Syndicate Assassin', cat: 'character', base: 'goblin',    hue: -90,  sat: 115, br: 84,  sizeMul: 1.20, align: 'enemy',   aura: '#f43f5e' },
+
+    goblin_outlaw:    { label: 'Goblin Gunslinger',  cat: 'character', base: 'goblin',    hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '' },
+    goblin_boss:      { label: 'Goblin Crime Boss',  cat: 'character', base: 'goblin',    hue: -25,  sat: 130, br: 104, sizeMul: 1.14, align: 'enemy',   aura: '#facc15' },
+    pirate_captain:   { label: 'Pirate Captain',     cat: 'character', base: 'bartender', hue: -145, sat: 120, br: 98,  sizeMul: 1.02, align: 'neutral', aura: '' },
+    smuggler:         { label: 'Alley Smuggler',     cat: 'character', base: 'goblin',    hue: 45,   sat: 85,  br: 96,  sizeMul: 1.12, align: 'neutral', aura: '' },
+    mafia_don:        { label: 'Mafia Syndicate Don',cat: 'character', base: 'demon',     hue: -35,  sat: 90,  br: 95,  sizeMul: 1.02, align: 'enemy',   aura: '#f43f5e' },
+    mafia_enforcer:   { label: 'Mafia Enforcer',     cat: 'character', base: 'cop',       hue: 145,  sat: 120, br: 86,  sizeMul: 1.04, align: 'enemy',   aura: '#ef4444' },
+    soul_collector:   { label: 'Soul Collector',     cat: 'character', base: 'skeleton',  hue: 130,  sat: 140, br: 95,  sizeMul: 1.04, align: 'enemy',   aura: '#e879f9' },
+    loan_shark:       { label: 'Arcane Loan Shark',  cat: 'character', base: 'merchant',  hue: 155,  sat: 125, br: 90,  sizeMul: 1.00, align: 'enemy',   aura: '#fbbf24' },
+    card_sharp:       { label: 'Cursed Card Sharp',  cat: 'character', base: 'wizard',    hue: 145,  sat: 130, br: 100, sizeMul: 0.98, align: 'neutral', aura: '#f43f5e' },
+
+    bartender:        { label: 'Tavern Bartender',   cat: 'character', base: 'bartender', hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '' },
+    merchant:         { label: 'Scholar Merchant',   cat: 'character', base: 'merchant',  hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '' },
+    scholar:          { label: 'Tower Scholar',      cat: 'character', base: 'merchant',  hue: -110, sat: 110, br: 106, sizeMul: 0.98, align: 'ally',    aura: '' },
+    bard:             { label: 'Tavern Bard',        cat: 'character', base: 'merchant',  hue: 120,  sat: 135, br: 108, sizeMul: 0.98, align: 'ally',    aura: '#f472b6' },
+    jester:           { label: 'Chaos Jester',       cat: 'character', base: 'goblin',    hue: 130,  sat: 150, br: 110, sizeMul: 1.12, align: 'neutral', aura: '#e879f9' },
+    blacksmith:       { label: 'Dwarf Blacksmith',   cat: 'character', base: 'bartender', hue: 15,   sat: 90,  br: 92,  sizeMul: 0.86, align: 'neutral', aura: '' },
+    chef:             { label: 'Tavern Chef',        cat: 'character', base: 'bartender', hue: 170,  sat: 55,  br: 112, sizeMul: 1.00, align: 'neutral', aura: '' },
+    priest:           { label: 'Lantern Cleric',     cat: 'character', base: 'merchant',  hue: -60,  sat: 70,  br: 116, sizeMul: 1.00, align: 'ally',    aura: '#fde047' },
+    cultist:          { label: 'Void Cultist',       cat: 'character', base: 'skeleton',  hue: 65,   sat: 130, br: 86,  sizeMul: 0.98, align: 'enemy',   aura: '#a855f7' },
+    noble:            { label: 'Gilded Noble',       cat: 'character', base: 'merchant',  hue: 95,   sat: 130, br: 106, sizeMul: 1.00, align: 'neutral', aura: '' },
+    prisoner:         { label: 'Cellblock Prisoner', cat: 'character', base: 'goblin',    hue: 95,   sat: 40,  br: 96,  sizeMul: 1.14, align: 'neutral', aura: '' },
+
+    // === 50 ANIMALS, FAMILIARS & MONSTERS ===
+    lantern_fairy:    { label: 'Lantern Fairy',      cat: 'creature',  base: 'fairy',     hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'ally',    aura: '#fbbf24', hover: true },
+    frost_sprite:     { label: 'Frost Sprite',       cat: 'creature',  base: 'fairy',     hue: 165,  sat: 135, br: 112, sizeMul: 0.95, align: 'ally',    aura: '#38bdf8', hover: true },
+    ember_pixie:      { label: 'Ember Pixie',        cat: 'creature',  base: 'fairy',     hue: -25,  sat: 150, br: 108, sizeMul: 0.95, align: 'neutral', aura: '#f97316', hover: true },
+    forest_wisp:      { label: 'Forest Wisp',        cat: 'creature',  base: 'fairy',     hue: 85,   sat: 145, br: 110, sizeMul: 0.95, align: 'ally',    aura: '#4ade80', hover: true },
+    ginger_cat:       { label: 'Ginger Tavern Cat',  cat: 'creature',  base: 'cat',       hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'ally',    aura: '' },
+    black_cat:        { label: 'Hex Black Cat',      cat: 'creature',  base: 'cat',       hue: 200,  sat: 35,  br: 48,  sizeMul: 1.00, align: 'ally',    aura: '#a855f7' },
+    dire_wolf:        { label: 'Dire Wolf',          cat: 'creature',  base: 'atlas:0',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '' },
+    shadow_hound:     { label: 'Shadow Hound',       cat: 'creature',  base: 'atlas:0',   hue: 70,   sat: 140, br: 62,  sizeMul: 1.05, align: 'enemy',   aura: '#a855f7' },
+    hellhound:        { label: 'Hellhound',          cat: 'creature',  base: 'atlas:0',   hue: 150,  sat: 180, br: 92,  sizeMul: 1.08, align: 'enemy',   aura: '#f97316' },
+    fox_familiar:     { label: 'Ember Fox',          cat: 'creature',  base: 'cat',       hue: -18,  sat: 145, br: 106, sizeMul: 1.04, align: 'ally',    aura: '' },
+
+    arcane_owl:       { label: 'Arcane Owl',         cat: 'creature',  base: 'atlas:1',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'ally',    aura: '', hover: true },
+    raven:            { label: 'Omen Raven',         cat: 'creature',  base: 'atlas:1',   hue: 180,  sat: 30,  br: 42,  sizeMul: 0.94, align: 'neutral', aura: '', hover: true },
+    phoenix:          { label: 'Solar Phoenix',      cat: 'creature',  base: 'atlas:12',  hue: 0,    sat: 110, br: 108, sizeMul: 1.05, align: 'ally',    aura: '#f97316', hover: true },
+    baby_dragon:      { label: 'Crimson Dragonet',   cat: 'creature',  base: 'dragon',    hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'ally',    aura: '#fb923c', hover: true },
+    emerald_dragon:   { label: 'Emerald Drake',      cat: 'creature',  base: 'dragon',    hue: 110,  sat: 120, br: 104, sizeMul: 1.15, align: 'neutral', aura: '#4ade80', hover: true },
+    frost_wyrm:       { label: 'Frost Wyrm',         cat: 'creature',  base: 'dragon',    hue: 195,  sat: 125, br: 112, sizeMul: 1.25, align: 'enemy',   aura: '#38bdf8', hover: true },
+    void_dragon:      { label: 'Astral Void Dragon', cat: 'creature',  base: 'dragon',    hue: -75,  sat: 140, br: 88,  sizeMul: 1.32, align: 'enemy',   aura: '#e879f9', hover: true },
+    mushroom_beast:   { label: 'Mushroom Beast',     cat: 'creature',  base: 'mushroom',  hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '#22d3ee' },
+    toxic_slime:      { label: 'Toxic Slime',        cat: 'creature',  base: 'atlas:2',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '#4ade80' },
+    slime_king:       { label: 'Royal Slime King',   cat: 'creature',  base: 'atlas:2',   hue: 135,  sat: 135, br: 112, sizeMul: 1.45, align: 'enemy',   aura: '#38bdf8' },
+
+    bee_swarm:        { label: 'Cursed Bee Swarm',   cat: 'creature',  base: 'atlas:3',   hue: 0,    sat: 110, br: 105, sizeMul: 1.00, align: 'enemy',   aura: '#facc15', hover: true },
+    blood_bats:       { label: 'Vampire Bat Swarm',  cat: 'creature',  base: 'atlas:14',  hue: 0,    sat: 115, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '#a855f7', hover: true },
+    giant_spider:     { label: 'Crypt Spider',       cat: 'creature',  base: 'atlas:4',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '' },
+    arcane_toad:      { label: 'Arcane Toad',        cat: 'creature',  base: 'atlas:5',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '' },
+    crystal_serpent:  { label: 'Crystal Serpent',    cat: 'creature',  base: 'atlas:6',   hue: 0,    sat: 110, br: 105, sizeMul: 1.00, align: 'enemy',   aura: '#38bdf8' },
+    moss_rhino:       { label: 'Mossy Spore Rhino',  cat: 'creature',  base: 'mushroom',  hue: -35,  sat: 90,  br: 92,  sizeMul: 1.24, align: 'neutral', aura: '' },
+    wild_boar:        { label: 'Tusked Boar',        cat: 'creature',  base: 'mushroom',  hue: -85,  sat: 95,  br: 85,  sizeMul: 0.96, align: 'neutral', aura: '' },
+    cave_bear:        { label: 'Runed Cave Bear',    cat: 'creature',  base: 'mushroom',  hue: -95,  sat: 75,  br: 72,  sizeMul: 1.32, align: 'enemy',   aura: '' },
+    spirit_stag:      { label: 'Spirit Stag',        cat: 'creature',  base: 'atlas:0',   hue: -45,  sat: 130, br: 130, sizeMul: 1.28, align: 'ally',    aura: '#5eead4' },
+    mimic:            { label: 'Mimic Chest',        cat: 'creature',  base: 'atlas:7',   hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '#f59e0b' },
+
+    eyeball_beholder: { label: 'Gaze Beholder',      cat: 'creature',  base: 'atlas:8',   hue: 0,    sat: 110, br: 105, sizeMul: 1.05, align: 'enemy',   aura: '#a855f7', hover: true },
+    crimson_demon:    { label: 'Crimson Demon',      cat: 'creature',  base: 'demon',     hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'enemy',   aura: '#f97316' },
+    abyssal_lord:     { label: 'Abyssal Boss Lord',  cat: 'creature',  base: 'demon',     hue: -65,  sat: 130, br: 92,  sizeMul: 1.12, align: 'enemy',   aura: '#e879f9' },
+    imp:              { label: 'Chaos Imp',          cat: 'creature',  base: 'atlas:11',  hue: 0,    sat: 110, br: 105, sizeMul: 1.00, align: 'enemy',   aura: '#ef4444', hover: true },
+    succubus:         { label: 'Velvet Fiend',       cat: 'creature',  base: 'demon',     hue: -45,  sat: 135, br: 106, sizeMul: 0.90, align: 'enemy',   aura: '#ec4899' },
+    seraph_angel:     { label: 'Radiant Seraph',     cat: 'creature',  base: 'wizard',    hue: 160,  sat: 75,  br: 135, sizeMul: 1.06, align: 'ally',    aura: '#fde047', hover: true },
+    skeleton_warrior: { label: 'Skeleton Knight',    cat: 'creature',  base: 'skeleton',  hue: 180,  sat: 75,  br: 105, sizeMul: 1.00, align: 'enemy',   aura: '' },
+    skeleton_mage:    { label: 'Bone Spellcaster',   cat: 'creature',  base: 'skeleton',  hue: 0,    sat: 115, br: 105, sizeMul: 1.00, align: 'enemy',   aura: '#38bdf8' },
+    lich_king:        { label: 'Sovereign Lich',     cat: 'creature',  base: 'skeleton',  hue: 90,   sat: 140, br: 102, sizeMul: 1.12, align: 'enemy',   aura: '#c084fc' },
+    ghost_phantom:    { label: 'Lantern Phantom',    cat: 'creature',  base: 'atlas:9',   hue: 0,    sat: 100, br: 108, sizeMul: 1.00, align: 'neutral', aura: '#67e8f9', hover: true },
+
+    banshee:          { label: 'Wailing Banshee',    cat: 'creature',  base: 'atlas:9',   hue: 95,   sat: 145, br: 100, sizeMul: 1.06, align: 'enemy',   aura: '#e879f9', hover: true },
+    stone_golem:      { label: 'Rune Stone Golem',   cat: 'creature',  base: 'atlas:10',  hue: 0,    sat: 100, br: 100, sizeMul: 1.00, align: 'neutral', aura: '#38bdf8' },
+    iron_automaton:   { label: 'Clockwork Automaton',cat: 'creature',  base: 'atlas:10',  hue: -145, sat: 115, br: 104, sizeMul: 1.04, align: 'police',  aura: '#fbbf24' },
+    gargoyle:         { label: 'Spire Gargoyle',     cat: 'creature',  base: 'demon',     hue: 180,  sat: 22,  br: 88,  sizeMul: 0.94, align: 'enemy',   aura: '' },
+    orc_bruiser:      { label: 'Orc Enforcer',       cat: 'creature',  base: 'bartender', hue: 65,   sat: 115, br: 92,  sizeMul: 1.12, align: 'enemy',   aura: '' },
+    troll:            { label: 'Bridge Troll',       cat: 'creature',  base: 'atlas:10',  hue: -85,  sat: 120, br: 88,  sizeMul: 1.12, align: 'enemy',   aura: '' },
+    minotaur:         { label: 'Labyrinth Minotaur', cat: 'creature',  base: 'demon',     hue: 25,   sat: 85,  br: 90,  sizeMul: 1.10, align: 'enemy',   aura: '' },
+    treant:           { label: 'Ancient Treant',     cat: 'creature',  base: 'atlas:10',  hue: -95,  sat: 125, br: 82,  sizeMul: 1.16, align: 'neutral', aura: '#4ade80' },
+    kraken_spawn:     { label: 'Kraken Spawn',       cat: 'creature',  base: 'atlas:13',  hue: 0,    sat: 110, br: 100, sizeMul: 1.04, align: 'enemy',   aura: '#a855f7' },
+    void_horror:      { label: 'Eldritch Void Eye',  cat: 'creature',  base: 'atlas:15',  hue: 0,    sat: 115, br: 102, sizeMul: 1.08, align: 'enemy',   aura: '#e879f9', hover: true }
   };
 
   const MAGIC_SCHOOLS = {
@@ -75,37 +196,53 @@ window.WS_REGISTRY = (() => {
     chaos:     { color: '#f43f5e', secondary: '#22d3ee', label: 'CHAOS',     defaultVfx: 'bullet_barrage' }
   };
 
-  const CUSTOMIZATION = {
-    skinTones: ['#fde2cc', '#f2c8a8', '#e0a980', '#b57c55', '#7c4f34', '#78b856', '#d8d5e3', '#d14343'],
-    hairstyles: ['short', 'long', 'spiky', 'bob', 'ponytail', 'curly', 'mohawk', 'bald'],
-    hats: ['none', 'wizard_hat', 'witch_hat', 'knight_helm', 'visor_helm', 'hood', 'feather_cap', 'beret', 'circlet', 'crown', 'horns', 'halo', 'jester_cap', 'dwarf_helm'],
-    accessories: ['none', 'cape', 'scarf', 'wings', 'wings_a', 'wings_f', 'pack', 'apron', 'beard'],
-    weapons: ['none', 'staff', 'wand', 'sword', 'axe', 'dagger', 'pistol', 'spellbook', 'shield', 'potion', 'mug', 'lute', 'fishing_rod', 'pickaxe', 'lantern', 'chains']
+  const AURAS = [
+    { id: '',        label: 'None' },
+    { id: '#a855f7', label: 'Arcane Violet' },
+    { id: '#f97316', label: 'Ember Fire' },
+    { id: '#38bdf8', label: 'Police / Frost Cyan' },
+    { id: '#4ade80', label: 'Emerald Nature' },
+    { id: '#fde047', label: 'Holy Gold' },
+    { id: '#f43f5e', label: 'Syndicate Crimson' },
+    { id: '#e879f9', label: 'Cosmic Void' }
+  ];
+
+  const LEGACY_MAP = {
+    rook: 'wizard', brunna: 'bartender', quill: 'merchant', moss: 'rogue', ogre: 'orc_bruiser',
+    guard: 'wizard_cop', vesper: 'witch', null: 'ghost_phantom', goblin: 'goblin_outlaw',
+    skeleton: 'skeleton_warrior', demon: 'crimson_demon', angel: 'seraph_angel', ghost: 'ghost_phantom',
+    golem: 'stone_golem', fairy: 'lantern_fairy', cat: 'ginger_cat', wolf: 'dire_wolf',
+    dragon: 'baby_dragon', slime: 'toxic_slime', eyeball: 'eyeball_beholder', boss: 'abyssal_lord',
+    elf: 'ranger', dwarf: 'blacksmith', orc: 'orc_bruiser', owl: 'arcane_owl', elemental: 'forest_wisp'
   };
 
-  const LEGACY_MAP = { rook: 'wizard', brunna: 'bartender', quill: 'merchant', moss: 'rogue', ogre: 'orc', vesper: 'witch', null: 'ghost' };
-
   function resolveArchetype(role) {
-    let k = String(role || 'wizard').toLowerCase().trim().replace(/\s+/g, '_');
+    let k = String(role || 'wizard').toLowerCase().trim().replace(/[\s-]+/g, '_');
     if (LEGACY_MAP[k]) k = LEGACY_MAP[k];
-    return ARCHETYPES[k] ? k : 'wizard';
+    if (ARCHETYPES[k]) return k;
+    for (let key of Object.keys(ARCHETYPES)) {
+      if (k.includes(key) || key.includes(k)) return key;
+    }
+    return 'wizard';
   }
 
   function resolveEnv(env, locationName = '') {
-    let k = String(env || '').toLowerCase().trim().replace(/\s+/g, '_');
+    let k = String(env || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
     if (ENVIRONMENTS[k]) return k;
     let blob = (k + ' ' + String(locationName || '')).toLowerCase();
     for (let key of Object.keys(ENVIRONMENTS)) {
-      if (blob.includes(key.replace('_', ' ')) || blob.includes(key)) return key;
+      if (blob.includes(key) || blob.includes(key.replace(/_/g, ' '))) return key;
     }
-    if (blob.includes('inn') || blob.includes('pub') || blob.includes('bar')) return 'tavern';
-    if (blob.includes('woods') || blob.includes('grove') || blob.includes('forest')) return 'enchanted_forest';
-    if (blob.includes('jail') || blob.includes('cell')) return 'prison';
-    if (blob.includes('spire') || blob.includes('tower')) return 'wizard_tower';
-    if (blob.includes('ship') || blob.includes('sea')) return 'pirate_ship';
-    if (blob.includes('void') || blob.includes('portal')) return 'otherworld';
+    if (/inn|pub|bar|tavern/.test(blob)) return 'tavern';
+    if (/mafia|syndicate|speakeasy/.test(blob)) return 'syndicate_speakeasy';
+    if (/dice|casino|parlor/.test(blob)) return 'dice_den';
+    if (/jail|cell|prison/.test(blob)) return 'prison';
+    if (/forest|woods|ruin|grove/.test(blob)) return 'enchanted_forest';
+    if (/tower|spire|observ/.test(blob)) return 'wizard_tower';
+    if (/ship|galleon|pirate/.test(blob)) return 'pirate_ship';
+    if (/alley|street/.test(blob)) return 'alleyway';
     return 'tavern';
   }
 
-  return { ENVIRONMENTS, ARCHETYPES, MAGIC_SCHOOLS, CUSTOMIZATION, resolveArchetype, resolveEnv };
+  return { ENVIRONMENTS, ARCHETYPES, MAGIC_SCHOOLS, AURAS, resolveArchetype, resolveEnv };
 })();

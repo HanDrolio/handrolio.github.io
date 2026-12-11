@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WIZARDSPIRE: The Arcane Experiment — Beta 0.1 (The Living World Update)</title>
+<title>WIZARDSPIRE: The Arcane Experiment — Beta 0.3 (HD Pixel Living World)</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <header>
     <div class="brand-wrap">
       <div>
-        <div class="brand">✦ WIZARDSPIRE <span class="badge" id="modeBadge">BETA 0.2 · HD PIXEL WORLD</span></div>
+        <div class="brand">✦ WIZARDSPIRE <span class="badge" id="modeBadge">BETA 0.3 · HD PIXEL WORLD</span></div>
         <div class="small brand-sub">THE ARCANE EXPERIMENT · 2D HD PIXEL ART &amp; GEMINI DM</div>
       </div>
     </div>
@@ -25,15 +25,15 @@
       <button id="newRun" class="desk-btn">New World</button>
       <button id="save" class="desk-btn">Export</button>
       <button id="load" class="desk-btn">Load</button>
-      <button id="cinematicBtn" class="desk-btn" title="Fullscreen Cinematic 3D Mode">⛶</button>
+      <button id="cinematicBtn" class="desk-btn" title="Fullscreen Cinematic Mode">⛶</button>
       <button id="mobCodexBtn" class="mobile-only" title="Codex &amp; Ledger">📖</button>
-      <button id="mobStageBtn" class="mobile-only" title="Toggle 3D Stage">🎥</button>
+      <button id="mobStageBtn" class="mobile-only" title="Toggle Stage">🎥</button>
       <button id="mobMenuBtn" class="mobile-only" title="Menu">☰</button>
     </div>
   </header>
 
   <div class="stage" id="stage">
-    <canvas id="world" aria-label="Stylized 3D chibi fantasy diorama"></canvas>
+    <canvas id="world" aria-label="2D HD pixel art fantasy living world"></canvas>
     <div class="vignette"></div>
     <div class="scene-label hidden" id="sceneLabel">
       <div class="small mode" id="chapter">DUSK · TAVERN</div>
@@ -55,7 +55,7 @@
     <div class="title-card" id="titleCard">
       <div class="eyebrow">HD PIXEL ART LIVING WORLD EDITION</div>
       <h1>Wizardspire<em>THE ARCANE EXPERIMENT</em></h1>
-      <p>Hand-crafted HD pixel art scenes &amp; animated sprites powered by Gemini, Python Dark Souls dice, Pokémon BW2 spell cards, and live multiplayer.</p>
+      <p>50 Living Realms · 50 Characters · 50 Animals &amp; Monsters · Smart Python Dice, Pokémon BW2 spell cards, and live multiplayer.</p>
     </div>
   </div>
 
@@ -163,59 +163,58 @@
 
 <input type="file" id="importFile" accept=".json,application/json" class="hidden">
 
-<!-- Character Studio Dialog -->
+<!-- 2D Pixel Sprite Character Studio Dialog -->
 <dialog id="studioDialog">
-  <h2>🎨 Chibi Character Studio</h2>
-  <div class="dm-status ok">Customize your 3D chibi avatar — changes update live onstage and sync in multiplayer!</div>
-  <div class="grid-2">
-    <div>
-      <label for="stName">Name</label>
-      <input id="stName" value="Rook" maxlength="24">
-    </div>
-    <div>
-      <label for="stEmoji">Emoji &amp; Title</label>
-      <div style="display:flex;gap:6px">
-        <input id="stEmoji" value="🧙" maxlength="4" style="width:54px;text-align:center">
-        <input id="stTitle" value="Wizard" maxlength="24">
+  <h2>🎨 Pixel Sprite Character Studio</h2>
+  <div class="dm-status ok">Pick from 50 Characters &amp; 50 Animals/Monsters, customize colors, aura &amp; stature — updates live onstage and in multiplayer!</div>
+  <div class="studio-top">
+    <div class="studio-preview-box">
+      <canvas id="studioPreviewCanvas" width="190" height="170"></canvas>
+      <div class="studio-anim-row" id="studioAnimBtns">
+        <button type="button" data-anim="idle" class="active">Idle</button>
+        <button type="button" data-anim="walk">Walk</button>
+        <button type="button" data-anim="attack">Attack</button>
       </div>
     </div>
-  </div>
-  <div class="grid-3">
     <div>
-      <label for="stArchetype">Race / Archetype</label>
-      <select id="stArchetype"></select>
-    </div>
-    <div>
-      <label for="stHair">Hairstyle</label>
-      <select id="stHair"></select>
-    </div>
-    <div>
-      <label for="stHat">Hat / Headgear</label>
-      <select id="stHat"></select>
-    </div>
-  </div>
-  <div class="grid-3">
-    <div>
-      <label for="stAccessory">Accessory / Wings</label>
-      <select id="stAccessory"></select>
-    </div>
-    <div>
-      <label for="stWeapon">Held Weapon / Prop</label>
-      <select id="stWeapon"></select>
-    </div>
-    <div>
-      <label for="stOutfitColor">Outfit &amp; Hair Color</label>
-      <div style="display:flex;gap:6px">
-        <input id="stOutfitColor" type="color" value="#54408c" style="height:36px;padding:2px">
-        <input id="stHairColor" type="color" value="#30283d" style="height:36px;padding:2px">
+      <div class="grid-2">
+        <div><label for="stName">Name</label><input id="stName" value="Rook" maxlength="24"></div>
+        <div>
+          <label for="stEmoji">Emoji &amp; Class</label>
+          <div style="display:flex;gap:5px">
+            <input id="stEmoji" value="🧙" maxlength="4" style="width:48px;text-align:center">
+            <input id="stTitle" value="Wizard" maxlength="24">
+          </div>
+        </div>
       </div>
+      <div class="grid-2">
+        <div><label for="stAura">Pixel Aura Glow</label><select id="stAura"></select></div>
+        <div>
+          <label for="stStature">Stature Scale</label>
+          <select id="stStature">
+            <option value="0.86">Compact (0.86×)</option>
+            <option value="1" selected>Standard (1.0×)</option>
+            <option value="1.12">Tall (1.12×)</option>
+            <option value="1.24">Towering (1.24×)</option>
+          </select>
+        </div>
+      </div>
+      <div class="slider-row"><span>Hue Shift</span><input type="range" id="stHue" min="-180" max="180" value="0"><span id="stHueTxt">0°</span></div>
+      <div class="slider-row"><span>Saturation</span><input type="range" id="stSat" min="30" max="180" value="100"><span id="stSatTxt">100%</span></div>
+      <div class="slider-row"><span>Brightness</span><input type="range" id="stBr" min="55" max="145" value="100"><span id="stBrTxt">100%</span></div>
     </div>
   </div>
-  <label>Skin Tone</label>
-  <div class="swatch-row" id="stSkinSwatches"></div>
+  <div class="tabs" id="studioFilterTabs" style="margin-bottom:6px;padding-bottom:6px">
+    <button type="button" data-cat="all" class="active">All (100)</button>
+    <button type="button" data-cat="character">Characters (50)</button>
+    <button type="button" data-cat="creature">Animals &amp; Monsters (50)</button>
+    <input id="stSearch" placeholder="Filter sprites…" style="width:155px;padding:4px 8px;margin-left:auto;font-size:12px">
+  </div>
+  <div class="sprite-grid" id="studioSpriteGrid"></div>
   <div class="row">
+    <button type="button" id="stResetBtn">Reset Colors</button>
     <button type="button" id="closeStudio">Cancel</button>
-    <button type="button" id="applyStudioBtn" class="primary">✦ Apply to 3D Chibi</button>
+    <button type="button" id="applyStudioBtn" class="primary">✦ Apply Pixel Sprite</button>
   </div>
 </dialog>
 
@@ -232,11 +231,12 @@
 
 <!-- Interactive World Map Dialog -->
 <dialog id="mapDialog">
-  <h2>🗺️ Discovered World Map</h2>
-  <div class="dm-status">Click any discovered realm pin to travel there, or type a brand-new destination below.</div>
+  <h2>🗺️ Discovered World Map (50 Realms)</h2>
+  <div class="dm-status">Click any discovered realm pin to travel there, pick from all 50 locations, or type any destination!</div>
   <div class="map-canvas" id="worldMapCanvas"></div>
-  <div style="display:flex;gap:8px;margin-top:10px">
-    <input id="travelDestInput" placeholder="e.g. Enchanted Forest, Pirate Ship, Wizard Tower, Snowy Peaks…">
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <select id="mapRealmSelect" style="flex:1;min-width:190px"></select>
+    <input id="travelDestInput" placeholder="Or type any custom destination…" style="flex:1;min-width:190px">
     <button type="button" id="travelGoBtn" class="primary" style="white-space:nowrap">Travel →</button>
   </div>
   <div class="row"><button type="button" id="closeMap">Close</button></div>
@@ -305,8 +305,8 @@
     </div>
   </div>
   <div class="grid-2">
-    <div><label for="mpCharLook">3D Chibi Archetype</label><select id="mpCharLook"></select></div>
-    <div><label for="mpCharColor">Outfit Color</label><input id="mpCharColor" type="color" value="#54408c" style="height:36px;padding:2px"></div>
+    <div><label for="mpCharLook">Pixel Sprite (100 Choices)</label><select id="mpCharLook"></select></div>
+    <div><label for="mpCharColor">Badge Color</label><input id="mpCharColor" type="color" value="#54408c" style="height:36px;padding:2px"></div>
   </div>
   <label for="mpRoomCode">Join Existing Room Code (leave blank to Host)</label>
   <input id="mpRoomCode" placeholder="e.g. WIZ-4821">
