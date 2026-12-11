@@ -1,4 +1,4 @@
-/* WIZARDSPIRE: THE ARCANE EXPERIMENT — BETA 0.1 (The Living World Update) */
+/* WIZARDSPIRE: THE ARCANE EXPERIMENT — BETA 0.3 (HD Pixel Living World Update) */
 (() => {
   const $ = id => document.getElementById(id);
   const SAVE_KEY = 'wizardspire-beta-save-v4';
@@ -6,11 +6,11 @@
   const DM_KEY_STORAGE = 'magic-town-gemini-key';
   const DM_MODEL_STORAGE = 'magic-town-gemini-model';
 
-  const FALLBACK_SYSTEM_INSTRUCTION = `# WIZARDSPIRE: THE ARCANE EXPERIMENT — BETA 0.1
-Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary language (combat optional).
+  const FALLBACK_SYSTEM_INSTRUCTION = `# WIZARDSPIRE: THE ARCANE EXPERIMENT — BETA 0.3
+Simulate a living dark-fantasy HD pixel-art sandbox. Players can do anything in ordinary language (combat optional).
 - Never offer multiple choices, numbered options, or closing questions. Never control any player character.
-- Begin every response with **🔮 PARTY | ...**. Strictly obey the [DICE ROLL] outcome. No HP/damage logs in prose.
-- Write 150-240 words of vivid sensory prose, then append ONE JSON object wrapped in <<<STATE>>>...<<<END>>> with keys: party, location, time, time_of_day, location_changed, camera, world_gen (seed, environment, sky_color, primary_color, secondary_color, accent_color, weather, glitch_decor), npcs (id, name, role, color, scale, anim, emotion, held_item, speech, occupation, relationship, memory_note), background_npcs, props (id, kind, state, label), action_fx (type, school, actor, target, color), ledger (possessions, gold, wanted, factions, quests, businesses, threads, injuries), new_card (optional), recap_line.`;
+- Begin every response with **🔮 PARTY | ...**. When a [DICE ROLL] is provided, strictly obey its outcome; when a turn is a [FREE NARRATIVE TURN], resolve routine exploration or conversation naturally without forcing artificial failures. No HP/damage logs in prose.
+- Write 150-240 words of vivid sensory prose, then append ONE JSON object wrapped in <<<STATE>>>...<<<END>>> with keys: party, location, time, time_of_day, location_changed, camera, world_gen (seed, environment, sky_color, primary_color, secondary_color, accent_color, weather, glitch_decor), npcs (id, name, role, alignment, color, scale, anim, emotion, held_item, speech, occupation, relationship, memory_note), background_npcs, props (id, kind, state, label), action_fx (type, school, actor, target, color), ledger (possessions, gold, wanted, factions, quests, businesses, threads, injuries), new_card (optional), recap_line.`;
 
   // --- Pokémon BW2 Move Card Deck & 3/3 Energy ---
   const EL_COLORS = {
@@ -72,8 +72,8 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       crt: false,
       party: [{
         id: 'party_0_rook', emoji: '🧙', name: 'Rook', role: 'Wizard', look: 'wizard',
-        color: '#54408c', hairColor: '#30283d', skin: '#f2c8a8', hairstyle: 'short',
-        hat: 'wizard_hat', accessory: 'cape', held_item: 'staff', emotion: 'determined', anim: 'idle'
+        color: '#54408c', spriteHue: 0, spriteSat: 100, spriteBr: 100, aura: '#a855f7', stature: 1,
+        held_item: 'staff', emotion: 'determined', anim: 'idle'
       }],
       location: 'The Bent Wand Tavern',
       time: 'Golden Dusk',
@@ -99,7 +99,10 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
   let streamingNow = false;
   let lastActivitySummary = '';
   let activeCodexTab = 'inv';
-  let studioSelectedSkin = '#f2c8a8';
+  let studioSelectedLook = 'wizard';
+  let studioAnimMode = 'idle';
+  let studioFilterCat = 'all';
+  let studioPreviewRaf = null;
   let lastStreamBroadcast = 0;
   let lastActionHash = '', lastActionAt = 0;
 
@@ -140,7 +143,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     if (serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key) {
       let reg = serverHealth.registry || {};
       el.className = 'dm-status ok';
-      el.textContent = `Connected to local Python server · .env key active · ${reg.environments || 21} dioramas, ${reg.character_archetypes || 32} chibi archetypes, Python d20 + Activities ready!`;
+      el.textContent = `Connected to local Python server · .env key active · ${reg.environments || 50} locations, ${reg.character_archetypes || 100} pixel sprites, Smart Conditional Python d20 + Activities ready!`;
       kw.style.opacity = '0.55';
     } else if (getBrowserApiKey()) {
       el.className = 'dm-status ok';
@@ -177,8 +180,12 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       title: ($('mpCharTitle')?.value || lead.role || 'Wizard').trim().slice(0, 24) || 'Wizard',
       look: $('mpCharLook')?.value || lead.look || 'wizard',
       color: $('mpCharColor')?.value || lead.color || '#54408c',
-      hairstyle: lead.hairstyle || 'short',
-      hat: lead.hat, accessory: lead.accessory, skin: lead.skin, hairColor: lead.hairColor, held_item: lead.held_item || 'staff'
+      spriteHue: lead.spriteHue ?? 0,
+      spriteSat: lead.spriteSat ?? 100,
+      spriteBr: lead.spriteBr ?? 100,
+      aura: lead.aura ?? '',
+      stature: lead.stature ?? 1,
+      held_item: lead.held_item || 'staff'
     };
   }
   function peerIdFromCode(code) { return 'wizardspire-room-' + String(code || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -193,7 +200,8 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     state.party = [
       ...mp.players.map((p, i) => ({
         id: `mp_${p.id}`, emoji: p.emoji, name: p.name, role: p.title, look: p.look, color: p.color,
-        hairstyle: p.hairstyle, hat: p.hat, accessory: p.accessory, skin: p.skin, hairColor: p.hairColor, held_item: p.held_item || 'staff'
+        spriteHue: p.spriteHue, spriteSat: p.spriteSat, spriteBr: p.spriteBr, aura: p.aura, stature: p.stature,
+        held_item: p.held_item || 'staff'
       })),
       ...npcs
     ].slice(0, 6);
@@ -258,7 +266,8 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
             title: String(p.title || 'Adventurer').slice(0, 24),
             look: window.WS_REGISTRY.resolveArchetype(p.look),
             color: p.color || '#4f7a6e',
-            hairstyle: p.hairstyle || 'short', hat: p.hat, accessory: p.accessory, skin: p.skin, hairColor: p.hairColor, held_item: p.held_item || 'wand'
+            spriteHue: p.spriteHue, spriteSat: p.spriteSat, spriteBr: p.spriteBr, aura: p.aura, stature: p.stature,
+            held_item: p.held_item || 'wand'
           };
           mp.players = mp.players.filter(x => x.id !== conn.peer);
           mp.players.push(joined);
@@ -339,6 +348,8 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
         } else if (msg.type === 'roll' && msg.roll) {
           let isMine = mp.players.find(p => p.id === mp.selfId)?.name === msg.actorName;
           showDiceRoll(msg.roll, isMine);
+        } else if (msg.type === 'no_roll') {
+          showNoRollNotice(msg.reason);
         } else if (msg.type === 'stream_delta') {
           if (msg.partyHud) $('partyHud').textContent = msg.partyHud;
           updateLiveBeatProse(msg.text || '');
@@ -351,6 +362,33 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       conn.on('close', () => { if (mp.mode === 'guest') { leaveRoom(true); notice('Disconnected from host.'); } });
     });
     peer.on('error', err => { $('mpStatus').textContent = 'Could not join: ' + (err?.message || err?.type); });
+  }
+
+  // --- Smart Conditional Dice (Combat / Magic / Teleport / Risky Deeds Only!) ---
+  const ROLL_REQUIRED_RE = /\b(attack|fight|hit|punch|kick|slap|stab|slash|shoot|fire at|blast|strike|duel|ambush|kill|murder|brawl|tackle|choke|throw hands|sucker punch|smack|smash|break|destroy|shatter|dodge|parry|block|flee|escape|run away|sprint|chase|grapple|disarm|throw|hurl|yeet|detonate|explode|cast|spell|magic|teleport|blink|warp|portal|summon|conjure|transmute|curse|hex|enchant|heal|mend|rewind|reverse time|time travel|freeze|burn|incinerate|shock|zap|lightning|fireball|meteor|beam|levitate|telekinesis|transform|polymorph|invisible|vanish|ritual|banish|resurrect|necromanc|steal|pickpocket|lockpick|sneak|hide|creep|infiltrate|heist|rob|bribe|persuade|convince|bluff|lie|deceive|intimidate|threaten|seduce|charm|gamble|bet|wager|cheat|investigate|interrogate|hack|forge|climb|leap|jump across|defuse|resist|negotiate|bargain|unleash)\b/i;
+  const ROUTINE_NO_ROLL_RE = /^\s*(i\s+)?(step\s+out|walk\s+out|leave\s+the|exit\s+the|go\s+outside|head\s+outside|go\s+out|walk\s+to|walk\s+over|go\s+to|head\s+to|enter\s+the|sit\s+down|stand\s+up|look\s+around|examine|check\s+my|order\s+a|drink|eat|sleep|rest|wait|listen|ask\s+|say\s+|tell\s+|greet|wave|nod|smile|laugh|talk\s+to|chat\s+with)\b/i;
+
+  function isInCombatNow() {
+    return (state.npcs || []).some(n =>
+      ['attack', 'hurt'].includes(String(n.anim || '').toLowerCase()) ||
+      /combat|fighting|attacking|brawl|duel/i.test(String(n.relationship || ''))
+    );
+  }
+
+  function shouldRollClient(actionText, cardName = '', inCombat = false) {
+    if (cardName && String(cardName).trim()) return { roll: true, reason: `Move Card (${cardName})` };
+    let txt = String(actionText || '').trim();
+    if (!txt) return { roll: false, reason: 'Idle' };
+    if (ROLL_REQUIRED_RE.test(txt)) return { roll: true, reason: 'Combat / Magic / Risky Action' };
+    if (ROUTINE_NO_ROLL_RE.test(txt)) return { roll: false, reason: 'Routine Exploration / Social' };
+    if (inCombat) return { roll: true, reason: 'Active Combat Encounter' };
+    return { roll: false, reason: 'Free Roleplay' };
+  }
+
+  function showNoRollNotice(reason = 'Routine Action') {
+    $('diceStagePill').classList.add('hidden');
+    $('lastRollMini').textContent = `✨ Free Narrative Turn (${reason})`;
+    $('lastRollMini').style.color = '#6fe3c4';
   }
 
   // --- Dice Roll UI, Move Cards & Energy ---
@@ -471,7 +509,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     $('bgStrip').classList.toggle('hidden', !(inWorld && state.background_npcs.length > 0));
 
     let envObj = window.WS_REGISTRY.ENVIRONMENTS[state.world_gen?.environment] || window.WS_REGISTRY.ENVIRONMENTS.tavern;
-    $('modeBadge').textContent = inWorld ? `TURN ${state.turn} · ${state.difficulty.replace('_', ' ').toUpperCase()}` : 'BETA 0.1 · LIVING WORLD';
+    $('modeBadge').textContent = inWorld ? `TURN ${state.turn} · ${state.difficulty.replace('_', ' ').toUpperCase()}` : 'BETA 0.3 · HD PIXEL WORLD';
     $('chapter').textContent = `${(state.time || 'DUSK').toUpperCase()} · ${envObj.name.toUpperCase()} · ${(state.world_gen?.weather || 'CLEAR').toUpperCase()}`;
     $('location').textContent = state.location || 'The Bent Wand Tavern';
 
@@ -611,6 +649,73 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     document.body.classList.toggle('crt', !!state.crt);
   }
 
+  // --- Color-Coded Character Names in Chat (Green=Allies, Red=Enemies, Blue=Police, Gold=Neutral) ---
+  function inferAlignment(npc) {
+    if (!npc) return 'neutral';
+    let explicit = String(npc.alignment || '').toLowerCase();
+    if (['ally', 'enemy', 'police', 'neutral'].includes(explicit)) return explicit;
+    let role = String(npc.role || npc.look || '').toLowerCase();
+    let name = String(npc.name || '').toLowerCase();
+    let rel = String(npc.relationship || '').toLowerCase();
+    if (role === 'guard' || /cop|police|constable|marshal|guard|warden|sheriff|inquisitor|detective/.test(name + ' ' + role + ' ' + (npc.occupation || '').toLowerCase())) return 'police';
+    if (/mafia|syndicate|collector|loan_shark|demon|boss|skeleton|necromancer|goblin|lich|horror/.test(role + ' ' + name) || /hostile|enemy|rival|furious|attack/.test(rel)) return 'enemy';
+    if (/ally|friend|companion|loyal|trusted/.test(rel)) return 'ally';
+    let archKey = window.WS_REGISTRY?.resolveArchetype?.(role);
+    if (archKey && window.WS_REGISTRY?.ARCHETYPES?.[archKey]?.align) return window.WS_REGISTRY.ARCHETYPES[archKey].align;
+    return 'neutral';
+  }
+
+  function buildNameColorMap() {
+    let entries = [];
+    let seen = new Set();
+    const addName = (name, align) => {
+      let clean = String(name || '').trim();
+      if (clean.length < 2) return;
+      let key = clean.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      entries.push({ name: clean, align });
+    };
+    // 1. Party members & allies -> GREEN
+    for (let m of (state.party || [])) addName(m.name, 'ally');
+    // 2. Foreground & archived NPCs -> inferred or explicit alignment
+    for (let n of (state.npcs || [])) addName(n.name, inferAlignment(n));
+    for (let bn of (state.background_npcs || [])) addName(bn.name, inferAlignment(bn));
+    for (let an of Object.values(state.npcArchive || {})) addName(an.name, inferAlignment(an));
+    // 3. Common faction keywords for law enforcement (BLUE) & Arcane Syndicate mafia (RED)
+    for (let kw of ['Wizard Cops', 'Wizard Cop', 'Arcane Constables', 'Arcane Constable', 'Arcane Marshals', 'Arcane Police']) {
+      addName(kw, 'police');
+    }
+    for (let kw of ['Arcane Syndicate', 'Soul Collectors', 'Soul Collector', 'Magical Mafia']) {
+      addName(kw, 'enemy');
+    }
+    // Sort longest first so multi-word names match before substrings
+    entries.sort((a, b) => b.name.length - a.name.length);
+    return entries;
+  }
+
+  function setColorCodedText(el, text) {
+    let str = String(text || '');
+    el.textContent = '';
+    if (!str) return;
+    let entries = buildNameColorMap();
+    if (!entries.length) { el.textContent = str; return; }
+    let esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let lookup = new Map(entries.map(e => [e.name.toLowerCase(), e.align]));
+    let re = new RegExp('\\b(' + entries.map(e => esc(e.name)).join('|') + ')\\b', 'gi');
+    let lastIdx = 0, m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > lastIdx) el.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+      let sp = document.createElement('span');
+      let al = lookup.get(m[0].toLowerCase()) || 'neutral';
+      sp.className = 'name-' + al;
+      sp.textContent = m[0];
+      el.appendChild(sp);
+      lastIdx = re.lastIndex;
+    }
+    if (lastIdx < str.length) el.appendChild(document.createTextNode(str.slice(lastIdx)));
+  }
+
   function renderStoryFeed(liveBeat = null, scrollBottom = true) {
     let el = $('story'); el.innerHTML = '';
     let beats = Array.isArray(state.feed) && state.feed.length
@@ -618,15 +723,15 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       : (state.lastProse ? [{ turn: state.turn, actor: '', action: '', prose: state.lastProse }] : []);
     for (let b of beats) {
       let w = document.createElement('div'); w.className = 'beat';
-      if (b.action) { let a = document.createElement('div'); a.className = 'beat-action'; a.textContent = b.actor ? `${b.actor}: ${b.action}` : b.action; w.appendChild(a); }
+      if (b.action) { let a = document.createElement('div'); a.className = 'beat-action'; setColorCodedText(a, b.actor ? `${b.actor}: ${b.action}` : b.action); w.appendChild(a); }
       if (b.roll) { let r = document.createElement('div'); r.className = 'beat-roll'; r.style.setProperty('--roll-col', b.roll.color || '#e6bc78'); r.textContent = formatRollLine(b.roll); w.appendChild(r); }
-      let p = document.createElement('div'); p.className = 'beat-prose'; p.textContent = b.prose || ''; w.appendChild(p);
+      let p = document.createElement('div'); p.className = 'beat-prose'; setColorCodedText(p, b.prose || ''); w.appendChild(p);
       el.appendChild(w);
     }
     if (liveBeat) {
       let w = document.createElement('div'); w.className = 'beat'; w.id = 'liveBeatWrap';
-      if (liveBeat.action) { let a = document.createElement('div'); a.className = 'beat-action'; a.textContent = liveBeat.actor ? `${liveBeat.actor}: ${liveBeat.action}` : liveBeat.action; w.appendChild(a); }
-      let p = document.createElement('div'); p.className = 'beat-prose'; p.id = 'liveBeatProse'; p.textContent = liveBeat.prose || '…'; w.appendChild(p);
+      if (liveBeat.action) { let a = document.createElement('div'); a.className = 'beat-action'; setColorCodedText(a, liveBeat.actor ? `${liveBeat.actor}: ${liveBeat.action}` : liveBeat.action); w.appendChild(a); }
+      let p = document.createElement('div'); p.className = 'beat-prose'; p.id = 'liveBeatProse'; setColorCodedText(p, liveBeat.prose || '…'); w.appendChild(p);
       el.appendChild(w);
     }
     if (scrollBottom) el.scrollTop = el.scrollHeight;
@@ -637,7 +742,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     let near = (el.scrollHeight - el.scrollTop - el.clientHeight) < 85;
     let pr = $('liveBeatProse');
     if (!pr) { renderStoryFeed({ actor: '', action: '', prose: text }, true); return; }
-    pr.textContent = text;
+    setColorCodedText(pr, text);
     if (near) el.scrollTop = el.scrollHeight;
   }
 
@@ -663,12 +768,16 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     let prevLoc = state.location;
     if (st && typeof st === 'object') {
       if (Array.isArray(st.party) && st.party.length) {
-        // Preserve player custom studio visuals on party[0] while incorporating AI equipment/companions!
+        // Preserve player custom 2D pixel sprite visuals on party[0] while incorporating AI companions!
         let oldLead = state.party[0] || {};
         state.party = st.party.slice(0, 6).map((m, i) => i === 0 ? {
           ...oldLead, ...m,
-          hairstyle: oldLead.hairstyle || 'short', skin: oldLead.skin || '#f2c8a8',
-          hat: oldLead.hat !== undefined ? oldLead.hat : undefined, accessory: oldLead.accessory
+          look: oldLead.look || m.look || 'wizard',
+          spriteHue: oldLead.spriteHue ?? 0,
+          spriteSat: oldLead.spriteSat ?? 100,
+          spriteBr: oldLead.spriteBr ?? 100,
+          aura: oldLead.aura ?? '',
+          stature: oldLead.stature ?? 1
         } : m);
       }
       let newLoc = String(st.location || state.location || 'The Bent Wand Tavern').trim();
@@ -748,7 +857,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     }
   }
 
-  async function streamServer(payload, onDelta, onRoll, onValidated) {
+  async function streamServer(payload, onDelta, onRoll, onNoRoll, onValidated) {
     let res = await fetch('/api/dm/stream', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!res.ok) { let e = await res.json().catch(() => ({})); throw new Error(e.error || ('HTTP ' + res.status)); }
     let reader = res.body.getReader(), dec = new TextDecoder(), buf = '', finalId = null;
@@ -761,6 +870,7 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
         if (!line.startsWith('data: ')) continue;
         let ev = JSON.parse(line.slice(6));
         if (ev.type === 'roll' && ev.roll) onRoll(ev.roll);
+        else if (ev.type === 'no_roll') onNoRoll(ev.reason || 'Routine Action');
         else if (ev.type === 'delta' && ev.text) onDelta(ev.text);
         else if (ev.type === 'validated_state' && ev.state) onValidated(ev.state);
         else if (ev.type === 'done') finalId = ev.interaction_id || finalId;
@@ -770,14 +880,20 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     return finalId;
   }
 
-  async function streamBrowser(payload, onDelta, onRoll) {
+  async function streamBrowser(payload, onDelta, onRoll, onNoRoll) {
     let apiKey = getBrowserApiKey();
     if (!apiKey) throw new Error('No API key. Run play.bat or add a session key in Settings.');
     let inp = payload.input, fb = payload.fallback_input;
-    if (!payload.skip_roll) {
+    let check = payload.skip_roll ? { roll: false, reason: 'Opening Scene' } : shouldRollClient(payload.raw_action || inp, payload.card_name, payload.in_combat);
+    if (check.roll) {
       let roll = rollBrowserFallback(payload.roll_modifier, payload.card_name);
+      roll.reason = check.reason;
       onRoll(roll);
-      let hdr = `[DICE ROLL] d20(${roll.raw}) = ${roll.total} -> ${roll.label}. ${roll.directive}\n\n`;
+      let hdr = `[DICE ROLL — ${check.reason}] d20(${roll.raw}) = ${roll.total} -> ${roll.label}. ${roll.directive}\n\n`;
+      inp = hdr + inp; fb = hdr + fb;
+    } else {
+      onNoRoll(check.reason);
+      let hdr = `[FREE NARRATIVE TURN — NO DICE ROLL NEEDED (${check.reason})]\nResolve this routine exploration or conversation naturally without forcing an artificial roll failure.\n\n`;
       inp = hdr + inp; fb = hdr + fb;
     }
     async function go(txt, prevId) {
@@ -816,12 +932,13 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     streamingNow = true; state.active = true;
     $('dmInput').value = '';
     renderUI();
-    notice(opts.skip_roll ? 'Summoning stylized 3D diorama world…' : 'Rolling Python d20…', true);
+    notice(opts.skip_roll ? 'Summoning HD Pixel Living World…' : (opts.expect_roll ? 'Rolling Python d20…' : '✨ Narrative turn — streaming…'), true);
     renderStoryFeed({ actor: '', action: state.turn === 0 ? '' : actionLabel, prose: '' }, true);
 
     let rawBuf = '', turnRoll = null, serverValidated = null;
     let payload = {
       model: getSelectedModel(), input: promptText, fallback_input: fallbackText,
+      raw_action: String(opts.raw_action || ''), in_combat: !!opts.in_combat,
       previous_interaction_id: state.interactionId, skip_roll: !!opts.skip_roll,
       roll_modifier: Number(opts.roll_modifier || 0), card_name: String(opts.card_name || ''),
       difficulty: state.difficulty, tone: state.tone
@@ -832,6 +949,11 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
       showDiceRoll(r, selfAct);
       if (mp.mode === 'host') broadcastToGuests({ type: 'roll', roll: r, actorName: opts.actorName || '' });
       notice(`${formatRollLine(r)} — streaming…`, true);
+    };
+    let onNoRoll = reason => {
+      showNoRollNotice(reason);
+      if (mp.mode === 'host') broadcastToGuests({ type: 'no_roll', reason });
+      notice(`✨ Free Narrative Turn (${reason}) — streaming…`, true);
     };
     let onDelta = chunk => {
       rawBuf += chunk;
@@ -848,17 +970,63 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
 
     try {
       let useSrv = serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key;
-      let newId = useSrv ? await streamServer(payload, onDelta, onRoll, v => { serverValidated = v; }) : await streamBrowser(payload, onDelta, onRoll);
+      let newId = useSrv ? await streamServer(payload, onDelta, onRoll, onNoRoll, v => { serverValidated = v; }) : await streamBrowser(payload, onDelta, onRoll, onNoRoll);
       state.interactionId = newId || state.interactionId;
       state.turn += 1;
       let cleanProse = stripPartyLine(visibleProseFromBuffer(rawBuf));
       let parsed = serverValidated || parseClientTrailer(rawBuf);
       streamingNow = false;
       applySceneUpdate(parsed, actionLabel, cleanProse, turnRoll);
-      notice(`Auto-saved · Turn ${state.turn}${turnRoll ? ' · ' + formatRollLine(turnRoll) : ''}`);
+      notice(`Auto-saved · Turn ${state.turn}${turnRoll ? ' · ' + formatRollLine(turnRoll) : ' · ✨ Free Turn'}`);
     } catch (err) {
       streamingNow = false; renderUI(); notice('Gemini DM error: ' + err.message);
     }
+  }
+
+  function localAmnesiaRunSeed() {
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const [don_name, don_role, don_desc] = pick([
+      ['Don Vespero the Gilded', 'mafia_don', 'an ivory-horned arch-fiend who collects souls in crystal hourglasses'],
+      ['Madame Belladonna', 'witch', 'the velvet-voiced queenpin of the Arcane Syndicate who never loses a wager'],
+      ["Boss Skrix 'Seven-Eyes'", 'goblin_boss', 'a ruthless goblin crime lord who rigged the enchanted bone dice'],
+      ['Lord Malakor the Creditor', 'crimson_demon', 'a towering demonic syndicate enforcer who brands debtors with glowing runes']
+    ]);
+    const clue = pick([
+      'a cracked obsidian die still warm with forbidden luck magic',
+      "a blood-signed cocktail napkin reading 'DOUBLE OR NOTHING — MEET AT THE OBSERVATORY'",
+      'a stolen Wizard Cop badge with teeth marks on the brass star',
+      'a whispering brass locket containing half of a torn soul-contract',
+      "a glowing tavern receipt for 14 barrels of dragon-pepper whiskey and one 'lightly used soul'"
+    ]);
+    const [witness_name, witness_role, witness_desc] = pick([
+      ['Barnaby', 'merchant', 'claims he watched you roll snake-eyes against a Syndicate lieutenant at midnight'],
+      ['Pip', 'lantern_fairy', 'swears someone slipped a loaded chaos-die into your cup before the final throw'],
+      ['Marmalade', 'ginger_cat', 'keeps pawing nervously at the glowing crimson debt-mark burned into your palm'],
+      ['Sera', 'ranger', "whispers that the Syndicate's Soul Collectors are already blocking the alley outside"]
+    ]);
+    const debt_gold = pick([85000, 120000, 150000, 200000, 250000]);
+    return {
+      don_name, don_role, don_desc, debt_gold, clue, witness_name, witness_role, witness_desc,
+      main_quest: {
+        title: 'The Soul-Debt of the Arcane Syndicate',
+        status: 'Active — Main Quest',
+        summary: `You woke with amnesia owing ${debt_gold.toLocaleString()}g—and your own soul lost in a rigged dice game—to ${don_name}. Uncover last night's truth and reclaim your soul.`
+      }
+    };
+  }
+
+  async function fetchAmnesiaRunSeed() {
+    if (serverHealth.ok) {
+      try {
+        let r = await fetch('/api/new-seed', { cache: 'no-store' });
+        if (r.ok) {
+          let data = await r.json();
+          let s = data.seed || data;
+          if (s && s.don_name && s.debt_gold) return s;
+        }
+      } catch {}
+    }
+    return localAmnesiaRunSeed();
   }
 
   async function startNewWorld(customHook = '') {
@@ -869,12 +1037,27 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     state.difficulty = diff; state.tone = tone; state.quality = q; state.crt = crt;
     deckState = state.deckState;
     state.hook = customHook.trim();
+
+    let seed = await fetchAmnesiaRunSeed();
+    state.ledger.quests = [seed.main_quest];
+    state.ledger.factions = [
+      { name: 'Arcane Syndicate (Magical Mafia)', standing: `Blood-Debt (${seed.debt_gold.toLocaleString()}g + Your Soul)` },
+      { name: 'Wizard Cops', standing: 'Watching' }
+    ];
+    state.ledger.possessions = ['Glowing Crimson Debt-Mark on Palm', seed.clue, 'Worn arcane staff'];
+    state.ledger.threads = [`Reclaim your lost soul from ${seed.don_name}`, `Figure out who rigged last night's dice game`];
+
     let lead = state.party[0];
-    let hookLine = state.hook
-      ? `Player opening hook: "${state.hook}". Protagonist is ${lead.name} (${lead.emoji} ${lead.role}, look: ${lead.look}).`
-      : `Start immediately in Magic Town's Bent Wand Tavern (environment: "tavern") with ${lead.name} (${lead.emoji} ${lead.role}), Brunna the bartender demanding an 80,000-gold forged tab, a simmering hearth cauldron, and 3 lively background NPCs.`;
-    let prompt = `START CAMPAIGN (Turn 1).\n${hookLine}\nSet location_changed=true in <<<STATE>>> so the chibi 3D diorama builds. Include 2-4 props (table, cauldron, etc.). Write 170-230 words with NO choices or closing questions.`;
-    await runTurn('Entered the Living World', prompt, prompt, { skip_roll: true });
+    let extraTwist = state.hook ? `\nADDITIONAL PLAYER TWIST: "${state.hook}". Weave this naturally into the amnesia opening.` : '';
+    let prompt = `START CAMPAIGN (Turn 1 — MAIN QUEST SEED).
+Protagonist: ${lead.name} (${lead.emoji} ${lead.role}, look: ${lead.look}).
+CORE OPENING SEED (every run starts here, but branches uniquely!):
+- ${lead.name} jolts awake face-down at a scarred booth in **The Bent Wand Tavern** (environment: "tavern") with total **amnesia** about last night and a pulsing crimson debt-sigil seared into their palm.
+- Brunna the bartender (role: "bartender", alignment: "neutral") slaps down a smoldering Arcane Syndicate ledger: according to witnesses, ${lead.name} owes the **Magical Mafia (Arcane Syndicate)** under **${seed.don_name}** (${seed.don_desc}) an astronomical **${seed.debt_gold.toLocaleString()} gold**—AND allegedly wagered and LOST their own **soul** in a high-stakes enchanted dice game last night, so Syndicate Soul Collectors are already hunting them!
+- In ${lead.name}'s pocket is a fresh clue: **${seed.clue}**.
+- Present in the tavern: Brunna plus a nervous Syndicate envoy/enforcer (role: "mafia_enforcer", alignment: "enemy") or watching Wizard Cop (role: "wizard_cop", alignment: "police"), AND background NPC **${seed.witness_name}** (role: "${seed.witness_role}", ${seed.witness_desc}) plus 2 lively background tavern patrons wandering behind the tables!${extraTwist}
+- Include the Main Quest "The Soul-Debt of the Arcane Syndicate" in ledger.quests, set location_changed=true in <<<STATE>>>, set alignment ("ally"|"enemy"|"police"|"neutral") on every NPC, and write 180-240 words of atmospheric dark-fantasy prose with NO multiple choices or closing questions.`;
+    await runTurn('Awakened at The Bent Wand', prompt, prompt, { skip_roll: true });
   }
 
   async function sendPlayerInput(text, actingPlayerName = '', opts = {}) {
@@ -885,14 +1068,19 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     if (clean === lastActionHash && now - lastActionAt < 800) return;
     lastActionHash = clean; lastActionAt = now;
 
-    if (!opts.alreadyPaidEnergy && !actingPlayerName && deckState.energy > 0) deckState.energy = Math.max(0, deckState.energy - 1);
+    let inCombat = isInCombatNow();
+    let rollCheck = shouldRollClient(clean, opts.card_name || '', inCombat);
+    // Only spend 1 Energy on free-form actions when they actually trigger a combat/magic/risky dice roll!
+    if (!opts.alreadyPaidEnergy && !actingPlayerName && rollCheck.roll && deckState.energy > 0) {
+      deckState.energy = Math.max(0, deckState.energy - 1);
+    }
 
     if (mp.mode === 'guest') {
       if (!isMyTurn()) { notice(`Wait for ${activeTurnPlayer()?.name}'s turn.`); return; }
       if (!mp.hostConn?.open) { notice('Disconnected from host.'); return; }
       $('dmInput').value = '';
       mp.hostConn.send({ type: 'action', text: clean, roll_modifier: opts.roll_modifier || 0, card_name: opts.card_name || '', vfx: opts.vfx || '', school: opts.school || 'arcane' });
-      renderUI(); notice('Sent to Host for Python d20 roll…', true);
+      renderUI(); notice(rollCheck.roll ? 'Sent to Host for Python d20 roll…' : 'Sent to Host…', true);
       return;
     }
 
@@ -904,72 +1092,172 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
 
     let mpNote = (mp.mode === 'host' && mp.players.length > 1)
       ? `MULTIPLAYER PARTY: ${mp.players.map(p => `${p.emoji} ${p.name} (${p.title})`).join(', ')}. ACTING PLAYER: ${actorName}.` : '';
-    let prompt = `PLAYER ACTION (Turn ${state.turn + 1}) [${actorName}]: ${clean}\n\n[${mpNote} Location: "${state.location}" (${state.world_gen.environment}). Keep persistent NPC/prop IDs and set location_changed=false unless traveling.]`;
-    let fallback = `RESUME CAMPAIGN (Turn ${state.turn + 1}).\n${rollingMemoryContext()}\n${mpNote}\nPLAYER ACTION [${actorName}]: ${clean}\nObey the dice roll honestly and include <<<STATE>>>...<<<END>>>.`;
-    await runTurn(`${actorName}: ${clean}`, prompt, fallback, { roll_modifier: opts.roll_modifier || 0, card_name: opts.card_name || '', actorName });
+    let prompt = `PLAYER ACTION (Turn ${state.turn + 1}) [${actorName}]: ${clean}\n\n[${mpNote} Location: "${state.location}" (${state.world_gen.environment}). Keep persistent NPC/prop IDs, set alignment on all NPCs, and set location_changed=false unless traveling.]`;
+    let fallback = `RESUME CAMPAIGN (Turn ${state.turn + 1}).\n${rollingMemoryContext()}\n${mpNote}\nPLAYER ACTION [${actorName}]: ${clean}\nObey the dice roll (if any) honestly and include <<<STATE>>>...<<<END>>>.`;
+    await runTurn(`${actorName}: ${clean}`, prompt, fallback, {
+      raw_action: clean, in_combat: inCombat, expect_roll: rollCheck.roll,
+      roll_modifier: opts.roll_modifier || 0, card_name: opts.card_name || '', actorName
+    });
   }
 
-  // --- Character Studio, Sandbox Activities, World Map, Codex & Settings UI ---
+  // --- 2D Pixel Sprite Character Studio, Sandbox Activities, World Map, Codex & Settings UI ---
   function populateSelects() {
     let reg = window.WS_REGISTRY;
-    let fill = (el, entries) => {
-      el.innerHTML = '';
-      for (let [val, lbl] of entries) { let o = document.createElement('option'); o.value = val; o.textContent = lbl; el.appendChild(o); }
-    };
-    let archEntries = Object.entries(reg.ARCHETYPES).map(([k, v]) => [k, v.label]);
-    fill($('stArchetype'), archEntries);
-    fill($('mpCharLook'), archEntries);
-    fill($('stHair'), reg.CUSTOMIZATION.hairstyles.map(x => [x, x.toUpperCase()]));
-    fill($('stHat'), reg.CUSTOMIZATION.hats.map(x => [x, x.replace('_', ' ').toUpperCase()]));
-    fill($('stAccessory'), reg.CUSTOMIZATION.accessories.map(x => [x, x.replace('_', ' ').toUpperCase()]));
-    fill($('stWeapon'), reg.CUSTOMIZATION.weapons.map(x => [x, x.replace('_', ' ').toUpperCase()]));
+    // Populate Multiplayer 100-sprite picker grouped into Characters (50) and Animals & Monsters (50)
+    let mpSel = $('mpCharLook');
+    mpSel.innerHTML = '';
+    let ogChar = document.createElement('optgroup'); ogChar.label = 'Characters (50)';
+    let ogCrea = document.createElement('optgroup'); ogCrea.label = 'Animals & Monsters (50)';
+    for (let [k, v] of Object.entries(reg.ARCHETYPES)) {
+      let o = document.createElement('option');
+      o.value = k; o.textContent = v.label;
+      (v.cat === 'creature' ? ogCrea : ogChar).appendChild(o);
+    }
+    mpSel.appendChild(ogChar); mpSel.appendChild(ogCrea);
 
-    let sw = $('stSkinSwatches'); sw.innerHTML = '';
-    reg.CUSTOMIZATION.skinTones.forEach(hex => {
-      let b = document.createElement('button');
-      b.type = 'button'; b.className = 'swatch'; b.style.background = hex;
-      b.onclick = () => {
-        studioSelectedSkin = hex;
-        sw.querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b));
-      };
-      sw.appendChild(b);
+    // Populate Pixel Aura Glow picker
+    let auraSel = $('stAura');
+    auraSel.innerHTML = '';
+    for (let a of (reg.AURAS || [])) {
+      let o = document.createElement('option');
+      o.value = a.id; o.textContent = a.label;
+      auraSel.appendChild(o);
+    }
+
+    // Populate World Map 50-Realm selector
+    let realmSel = $('mapRealmSelect');
+    realmSel.innerHTML = '';
+    let defOpt = document.createElement('option');
+    defOpt.value = ''; defOpt.textContent = `— Pick from ${Object.keys(reg.ENVIRONMENTS).length} Living Realms —`;
+    realmSel.appendChild(defOpt);
+    for (let [k, env] of Object.entries(reg.ENVIRONMENTS)) {
+      let o = document.createElement('option');
+      let lbl = env.name || k.replace(/_/g, ' ');
+      o.value = lbl; o.textContent = `✦ ${lbl}`;
+      realmSel.appendChild(o);
+    }
+  }
+
+  function getStudioDraftConfig() {
+    return {
+      look: studioSelectedLook,
+      spriteHue: Number($('stHue').value || 0),
+      spriteSat: Number($('stSat').value || 100),
+      spriteBr: Number($('stBr').value || 100),
+      aura: $('stAura').value || '',
+      stature: Number($('stStature').value || 1)
+    };
+  }
+
+  function syncStudioSliderLabels() {
+    $('stHueTxt').textContent = `${$('stHue').value}°`;
+    $('stSatTxt').textContent = `${$('stSat').value}%`;
+    $('stBrTxt').textContent = `${$('stBr').value}%`;
+  }
+
+  function applyArchetypeDefaultsToStudio(archKey) {
+    let arch = window.WS_REGISTRY.ARCHETYPES[archKey] || window.WS_REGISTRY.ARCHETYPES.wizard;
+    $('stHue').value = String(arch.hue || 0);
+    $('stSat').value = String(arch.sat || 100);
+    $('stBr').value = String(arch.br || 100);
+    let auraVal = arch.aura || '';
+    let hasOpt = Array.from($('stAura').options).some(o => o.value === auraVal);
+    $('stAura').value = hasOpt ? auraVal : '';
+    syncStudioSliderLabels();
+  }
+
+  function renderStudioSpriteGrid() {
+    let grid = $('studioSpriteGrid');
+    grid.innerHTML = '';
+    let q = ($('stSearch').value || '').trim().toLowerCase();
+    let entries = Object.entries(window.WS_REGISTRY.ARCHETYPES).filter(([k, v]) => {
+      if (studioFilterCat !== 'all' && v.cat !== studioFilterCat) return false;
+      if (q && !v.label.toLowerCase().includes(q) && !k.includes(q)) return false;
+      return true;
     });
+    for (let [key, arch] of entries) {
+      let btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sprite-tile' + (key === studioSelectedLook ? ' active' : '');
+      btn.title = `${arch.label} (${arch.cat === 'creature' ? 'Animal / Monster' : 'Character'})`;
+      let thumb = document.createElement('canvas');
+      thumb.width = 48; thumb.height = 48;
+      let lbl = document.createElement('span');
+      lbl.textContent = arch.label;
+      btn.appendChild(thumb); btn.appendChild(lbl);
+      btn.onclick = () => {
+        studioSelectedLook = key;
+        applyArchetypeDefaultsToStudio(key);
+        grid.querySelectorAll('.sprite-tile').forEach(el => el.classList.toggle('active', el === btn));
+      };
+      grid.appendChild(btn);
+      // Render crisp mini pixel preview onto each tile
+      window.WS_RENDERER?.renderSpritePreview(thumb, { look: key }, 'idle', 0);
+    }
+    if (!entries.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);padding:12px;text-align:center;font-size:12px">No sprites match that filter.</div>';
+    }
+  }
+
+  function stopStudioPreviewLoop() {
+    if (studioPreviewRaf) { cancelAnimationFrame(studioPreviewRaf); studioPreviewRaf = null; }
+  }
+
+  function startStudioPreviewLoop() {
+    stopStudioPreviewLoop();
+    const tick = now => {
+      if (!$('studioDialog').open) { studioPreviewRaf = null; return; }
+      window.WS_RENDERER?.renderSpritePreview($('studioPreviewCanvas'), getStudioDraftConfig(), studioAnimMode, now * 0.001);
+      studioPreviewRaf = requestAnimationFrame(tick);
+    };
+    studioPreviewRaf = requestAnimationFrame(tick);
   }
 
   function openCharacterStudio() {
     let lead = state.party[0] || freshState().party[0];
+    studioSelectedLook = window.WS_REGISTRY.resolveArchetype(lead.look || 'wizard');
+    let arch = window.WS_REGISTRY.ARCHETYPES[studioSelectedLook] || window.WS_REGISTRY.ARCHETYPES.wizard;
     $('stName').value = lead.name || 'Rook';
     $('stEmoji').value = lead.emoji || '🧙';
     $('stTitle').value = lead.role || 'Wizard';
-    $('stArchetype').value = window.WS_REGISTRY.resolveArchetype(lead.look);
-    $('stHair').value = lead.hairstyle || 'short';
-    $('stHat').value = lead.hat || window.WS_REGISTRY.ARCHETYPES[window.WS_REGISTRY.resolveArchetype(lead.look)].hat || 'none';
-    $('stAccessory').value = lead.accessory || 'cape';
-    $('stWeapon').value = lead.held_item || 'staff';
-    $('stOutfitColor').value = lead.color || '#54408c';
-    $('stHairColor').value = lead.hairColor || '#30283d';
-    studioSelectedSkin = lead.skin || '#f2c8a8';
+    $('stHue').value = String(lead.spriteHue !== undefined ? lead.spriteHue : (arch.hue || 0));
+    $('stSat').value = String(lead.spriteSat !== undefined ? lead.spriteSat : (arch.sat || 100));
+    $('stBr').value = String(lead.spriteBr !== undefined ? lead.spriteBr : (arch.br || 100));
+    let auraVal = lead.aura !== undefined ? lead.aura : (arch.aura || '');
+    $('stAura').value = Array.from($('stAura').options).some(o => o.value === auraVal) ? auraVal : '';
+    $('stStature').value = String(lead.stature || 1);
+    syncStudioSliderLabels();
+    studioAnimMode = 'idle';
+    $('studioAnimBtns').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.anim === 'idle'));
+    $('stSearch').value = '';
+    studioFilterCat = 'all';
+    $('studioFilterTabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
     $('studioDialog').showModal();
+    renderStudioSpriteGrid();
+    startStudioPreviewLoop();
+    // Re-draw thumbnails shortly after opening in case sprite sheets just finished decoding
+    setTimeout(() => { if ($('studioDialog').open) renderStudioSpriteGrid(); }, 250);
   }
 
   function applyCharacterStudio() {
     let lead = state.party[0] || freshState().party[0];
+    let arch = window.WS_REGISTRY.ARCHETYPES[studioSelectedLook] || window.WS_REGISTRY.ARCHETYPES.wizard;
     Object.assign(lead, {
       name: ($('stName').value || 'Rook').trim().slice(0, 24),
       emoji: ($('stEmoji').value || '🧙').trim().slice(0, 4),
       role: ($('stTitle').value || 'Wizard').trim().slice(0, 24),
-      look: $('stArchetype').value,
-      hairstyle: $('stHair').value,
-      hat: $('stHat').value,
-      accessory: $('stAccessory').value,
-      held_item: $('stWeapon').value,
-      color: $('stOutfitColor').value,
-      hairColor: $('stHairColor').value,
-      skin: studioSelectedSkin
+      look: studioSelectedLook,
+      spriteHue: Number($('stHue').value || 0),
+      spriteSat: Number($('stSat').value || 100),
+      spriteBr: Number($('stBr').value || 100),
+      aura: $('stAura').value || '',
+      stature: Number($('stStature').value || 1),
+      color: $('stAura').value || lead.color || '#54408c'
     });
     // Sync to multiplayer lobby fields too!
     $('mpCharName').value = lead.name; $('mpCharEmoji').value = lead.emoji;
-    $('mpCharTitle').value = lead.role; $('mpCharLook').value = lead.look; $('mpCharColor').value = lead.color;
+    $('mpCharTitle').value = lead.role; $('mpCharLook').value = lead.look;
+    if (lead.color && /^#[0-9a-f]{6}$/i.test(lead.color)) $('mpCharColor').value = lead.color;
 
     if (mp.mode === 'host') {
       let me = mp.players.find(p => p.id === mp.selfId);
@@ -978,13 +1266,14 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     } else if (mp.mode === 'guest' && mp.hostConn?.open) {
       mp.hostConn.send({ type: 'profile_update', profile: { ...lead, title: lead.role } });
     } else if (state.active) {
-      window.WS_RENDERER?.syncEntities(state.party, state.npcs, state.background_npcs, state.props);
+      window.WS_RENDERER?.syncEntities(state.party, state.npcs, state.background_npcs);
     } else {
       showTitle();
     }
     autoSave(); renderUI();
+    stopStudioPreviewLoop();
     $('studioDialog').close();
-    notice(`🎨 Updated 3D Chibi Avatar: ${lead.emoji} ${lead.name}!`);
+    notice(`🎨 Applied Pixel Sprite: ${lead.emoji} ${lead.name} (${arch.label})!`);
   }
 
   function openActivities() {
@@ -1192,14 +1481,23 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
 
   function showTitle() {
     state.active = false;
+    state.npcs = [
+      { id: 'title_bartender', name: 'Brunna', role: 'bartender', alignment: 'neutral', anim: 'talk', speech: '' },
+      { id: 'title_cop', name: 'Constable Vance', role: 'wizard_cop', alignment: 'police', anim: 'idle', speech: '' }
+    ];
+    state.background_npcs = [
+      { id: 't_fairy', name: 'Pip', role: 'lantern_fairy', alignment: 'ally' },
+      { id: 't_cat', name: 'Marmalade', role: 'ginger_cat', alignment: 'neutral' },
+      { id: 't_goblin', name: 'Skrix', role: 'goblin_outlaw', alignment: 'enemy' }
+    ];
     window.WS_RENDERER?.buildDiorama({ environment: 'tavern', weather: 'fireflies', seed: 4219 });
-    window.WS_RENDERER?.syncEntities(
-      [state.party[0]],
-      [{ id: 'title_bartender', name: 'Brunna', role: 'bartender', color: '#8b4533', anim: 'talk', emotion: 'smug', held_item: 'mug', speech: 'Welcome back!' }],
-      [{ id: 't_fairy', name: 'Pip', role: 'fairy', color: '#f472b6' }, { id: 't_cat', name: 'Marmalade', role: 'cat', color: '#d97706' }],
-      [{ id: 't_tbl', kind: 'table', state: 'intact' }, { id: 't_caul', kind: 'cauldron', state: 'glowing' }]
-    );
-    $('story').textContent = 'Welcome to WIZARDSPIRE: THE ARCANE EXPERIMENT — Beta 0.1.\n\nExplore a stylized cel-shaded 3D chibi fantasy diorama, customize your character, play tavern games & sandbox activities, command 13 schools of magic with your Pokémon BW2 Move Card Deck & Python Dark Souls d20 rolls, or host a live multiplayer room with friends!';
+    window.WS_RENDERER?.syncEntities([state.party[0]], state.npcs, state.background_npcs);
+    let storyEl = $('story');
+    storyEl.innerHTML = '';
+    let intro = document.createElement('div');
+    intro.className = 'beat-prose';
+    setColorCodedText(intro, 'Welcome to WIZARDSPIRE — HD Pixel Living World!\n\nYou wake in the Bent Wand Tavern with amnesia, owing the Arcane Syndicate a fortune—and allegedly having lost your own soul in a dice game last night! Brunna glares from behind the bar while Constable Vance of the Wizard Cops keeps watch, and Pip, Marmalade, and Skrix wander in the background.');
+    storyEl.appendChild(intro);
     renderUI();
   }
 
@@ -1218,17 +1516,27 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
 
     $('studioBtn').onclick = openCharacterStudio;
     $('studioTitleBtn').onclick = openCharacterStudio;
-    $('stArchetype').addEventListener('change', () => {
-      let arch = window.WS_REGISTRY.ARCHETYPES[$('stArchetype').value];
-      if (!arch) return;
-      $('stHat').value = arch.hat || 'none';
-      $('stAccessory').value = arch.accessory || 'none';
-      $('stWeapon').value = arch.weapon || 'none';
-      $('stOutfitColor').value = arch.outfit || '#54408c';
-      $('stHairColor').value = arch.hair || '#30283d';
-      studioSelectedSkin = arch.skin || '#f2c8a8';
+    $('studioAnimBtns').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        studioAnimMode = b.dataset.anim || 'idle';
+        $('studioAnimBtns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+      };
     });
-    $('closeStudio').onclick = () => $('studioDialog').close();
+    $('studioFilterTabs').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        studioFilterCat = b.dataset.cat || 'all';
+        $('studioFilterTabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        renderStudioSpriteGrid();
+      };
+    });
+    $('stSearch').addEventListener('input', renderStudioSpriteGrid);
+    ['stHue', 'stSat', 'stBr'].forEach(id => $(id).addEventListener('input', syncStudioSliderLabels));
+    $('stResetBtn').onclick = () => {
+      applyArchetypeDefaultsToStudio(studioSelectedLook);
+      $('stStature').value = '1';
+    };
+    $('studioDialog').addEventListener('close', stopStudioPreviewLoop);
+    $('closeStudio').onclick = () => { stopStudioPreviewLoop(); $('studioDialog').close(); };
     $('applyStudioBtn').onclick = applyCharacterStudio;
 
     $('activitiesBtn').onclick = openActivities;
@@ -1244,9 +1552,9 @@ Simulate a living 3D chibi fantasy sandbox. Players can do anything in ordinary 
     $('openMapMini').onclick = openWorldMap;
     $('closeMap').onclick = () => $('mapDialog').close();
     $('travelGoBtn').onclick = () => {
-      let d = ($('travelDestInput').value || '').trim();
+      let d = ($('travelDestInput').value || '').trim() || ($('mapRealmSelect').value || '').trim();
       if (!d) return;
-      $('travelDestInput').value = ''; $('mapDialog').close();
+      $('travelDestInput').value = ''; $('mapRealmSelect').value = ''; $('mapDialog').close();
       if (state.active) sendPlayerInput(`I travel to ${d}.`, '', { alreadyPaidEnergy: true });
       else startNewWorld(`Start in ${d}.`);
     };
