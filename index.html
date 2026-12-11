@@ -55,8 +55,36 @@ canvas{display:block;width:100%;height:100%}
 #story{font:16.5px/1.6 Georgia,serif;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;color:#f5e9d9;padding-right:6px;display:flex;flex-direction:column;gap:14px}
 .beat{white-space:pre-wrap;border-bottom:1px solid #352f42;padding-bottom:12px}
 .beat:last-child{border-bottom:0;padding-bottom:4px}
-.beat-action{font:600 12.5px system-ui,sans-serif;color:#d6bcff;background:#1e1930;border-left:3px solid var(--gold);padding:5px 10px;border-radius:0 6px 6px 0;margin-bottom:8px;white-space:pre-wrap}
+.beat-action{font:600 12.5px system-ui,sans-serif;color:#d6bcff;background:#1e1930;border-left:3px solid var(--gold);padding:5px 10px;border-radius:0 6px 6px 0;margin-bottom:6px;white-space:pre-wrap}
+.beat-roll{display:inline-flex;align-items:center;gap:6px;font:700 11.5px system-ui,sans-serif;letter-spacing:.05em;padding:3px 9px;border-radius:6px;background:#141322;border:1px solid var(--roll-col,#e6bc78);color:var(--roll-col,#e6bc78);margin-bottom:7px}
 .beat-prose{white-space:pre-wrap}
+/* --- Pokémon Black & White 2 Inspired Tactical Battle Deck & Dark Souls Dice HUD --- */
+.dice-stage-pill{position:absolute;top:14px;right:16px;padding:6px 12px;border-radius:8px;background:rgba(15,14,26,.88);border:1.5px solid var(--roll-col,#e6bc78);color:var(--roll-col,#f4e5ce);font:700 12px system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 4px 18px #0009;pointer-events:none;transition:transform .2s ease,opacity .2s ease}
+.bw2-dock{background:linear-gradient(180deg,#202332,#131521);border:1px solid #4e5673;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 1px 0 #ffffff1a,0 4px 16px #0007}
+.bw2-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px}
+.bw2-head-left,.bw2-head-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.energy-bar{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:#0e1220;border:1px solid #38bdf866;font-weight:700;color:#7dd3fc;letter-spacing:.05em}
+.energy-pips{display:inline-flex;gap:3px}
+.energy-pip{width:14px;height:10px;border-radius:2px;transform:skewX(-18deg);background:#1e293b;border:1px solid #475569;transition:background .15s,box-shadow .15s}
+.energy-pip.on{background:linear-gradient(135deg,#38bdf8,#facc15);border-color:#fef08a;box-shadow:0 0 8px #38bdf8aa}
+.bw2-mini-btn{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;background:#1e2336;border:1px solid #536085;color:#dbe4ff}
+.bw2-mini-btn:hover:not(:disabled){background:#2d3652;border-color:var(--gold)}
+.bw2-mini-btn.recharge{border-color:#38bdf8;color:#bae6fd;background:#16263a}
+.bw2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bw2-move{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:7px 10px 7px 13px;border-radius:7px;background:linear-gradient(180deg,#2b3042 0%,#1a1d2b 52%,#141622 100%);border:1.5px solid #4b5570;border-left:5px solid var(--el-col,#a855f7);text-align:left;box-shadow:inset 0 1px 0 #ffffff24,0 2px 6px #0006;transition:transform .12s,border-color .12s,box-shadow .12s,opacity .15s}
+.bw2-move:hover:not(:disabled){transform:translateY(-2px);border-color:var(--el-col,#facc15);box-shadow:inset 0 1px 0 #ffffff33,0 4px 12px #0009}
+.bw2-move:active:not(:disabled){transform:translateY(0)}
+.bw2-move.cant-afford{opacity:.42;filter:grayscale(.35)}
+.bw2-move-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.bw2-move-name{font:700 12.5px system-ui,sans-serif;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw2-cost{font:800 10.5px system-ui,sans-serif;padding:1px 6px;border-radius:4px;background:#0d1424;border:1px solid #38bdf888;color:#7dd3fc;flex-shrink:0}
+.bw2-move-meta{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px}
+.bw2-type{font:800 9.5px system-ui,sans-serif;letter-spacing:.09em;padding:1px 6px;border-radius:3px;background:var(--el-col,#a855f7);color:#0b0c12;text-transform:uppercase}
+.bw2-bonus{font:700 10.5px monospace;color:#fde68a}
+.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:240px;overflow-y:auto;margin:8px 0;padding-right:4px}
+.deck-card-row{padding:7px 9px;border-radius:6px;background:#151624;border:1px solid #444963;border-left:4px solid var(--el-col,#a855f7);font-size:12px}
+.deck-card-row b{color:#f8fafc;display:flex;justify-content:space-between;gap:6px}
+.deck-card-row small{color:#a8adc0;display:block;margin-top:2px;font-size:11px}
 .ledger{min-height:0;overflow-y:auto;scrollbar-width:thin}
 .ledger h3{font:700 15px Georgia;margin:0 0 8px;color:var(--gold);letter-spacing:.04em}
 .ledger-sec{border-top:1px solid #393444;padding-top:7px;margin-top:7px;font-size:12px;line-height:1.45}
@@ -126,6 +154,11 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
 .party-hud{font-size:12px;padding:5px 9px;margin-bottom:6px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .storyhead{margin-bottom:4px}
 #story{font-size:15.5px;line-height:1.55;min-height:110px;touch-action:pan-y}
+.bw2-dock{padding:5px 6px;gap:5px}
+.bw2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.bw2-move{padding:5px 7px 5px 10px}
+.bw2-move-name{font-size:11.5px}
+.dice-stage-pill{top:8px;right:8px;font-size:10.5px;padding:4px 8px}
 .dm-bar{padding:6px 8px 6px 12px;border-radius:12px}
 .dm-bar textarea{font-size:16px;min-height:24px;max-height:84px}
 .dm-bar button{padding:7px 14px;font-size:14px}
@@ -161,13 +194,14 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
       <div class="small mode" id="chapter">LOCATION</div>
       <h2 id="location"></h2>
     </div>
+    <div class="dice-stage-pill hidden" id="diceStagePill">🎲 d20</div>
     <div class="stage-bottom">
       <div class="actor-label hidden" id="actor">ROOK</div>
     </div>
     <div class="title-card" id="titleCard">
       <div class="eyebrow">LIVING PROCEDURAL VOXEL WORLD</div>
       <h1>Wizardspire<em>THE ARCANE EXPERIMENT</em></h1>
-      <p>Type anything in ordinary language. No choices, no meters, no game overs—just a living world that reacts.</p>
+      <p>Play Move Cards with 3/3 Energy or type anything to fight—every turn obeys a brutal Dark Souls Python d20 roll.</p>
     </div>
   </div>
 
@@ -239,9 +273,29 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
   </div>
 
   <div class="composer-dock">
+    <div class="bw2-dock hidden" id="bw2Dock">
+      <div class="bw2-head">
+        <div class="bw2-head-left">
+          <div class="energy-bar" id="energyBar">
+            <span>⚡ ENERGY</span>
+            <span class="energy-pips" id="energyPips">
+              <span class="energy-pip on"></span><span class="energy-pip on"></span><span class="energy-pip on"></span>
+            </span>
+            <span id="energyText">3/3</span>
+          </div>
+          <span id="lastRollMini" style="font:700 11px system-ui,sans-serif;color:#a4a6b0">🎲 Python Dark Souls d20</span>
+        </div>
+        <div class="bw2-head-right">
+          <button type="button" class="bw2-mini-btn recharge" id="rechargeBtn" title="Refill 3/3 Energy & draw 4 fresh moves">⚡ Recharge 3/3</button>
+          <button type="button" class="bw2-mini-btn" id="deckBtn">🃏 Deck (<span id="deckCount">12</span>)</button>
+          <button type="button" class="bw2-mini-btn" id="toggleMovesBtn">Hide Moves ▾</button>
+        </div>
+      </div>
+      <div class="bw2-grid" id="bw2Grid"></div>
+    </div>
     <div id="notice" role="status"></div>
     <form class="dm-bar hidden" id="dmForm">
-      <textarea id="dmInput" rows="1" placeholder="Say, cast, or fight anyone… (Enter to send · Shift+Enter for new line)"></textarea>
+      <textarea id="dmInput" rows="1" placeholder="Click a Move Card above OR type anything to fight / talk… (Enter to send)"></textarea>
       <button type="submit" id="dmActBtn">Send ↵</button>
     </form>
   </div>
@@ -251,7 +305,7 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
 
 <dialog id="helpDialog">
   <h2>WIZARDSPIRE: How it plays</h2>
-  <p><b>Pure Living World:</b> Type anything in ordinary language—dialogue, actions, experimental spells, time skips, world-building, 4th-wall breaks, or out-of-character notes. There are no choice buttons, no HP/MP meters, and no game overs; setbacks always fail forward.</p>
+  <p><b>Dark Souls Python Dice &amp; 3/3 Energy Deck:</b> Every action triggers a real server-side Python d20 roll with brutal Dark Souls odds (you fail more than you win—so earned victories and crits hit hard!). Pick from 4 Move Cards in your Pokémon BW2 battle bar (spending 0–3 Energy for dice bonuses), click <b>⚡ Recharge 3/3</b> to refill &amp; redraw, forge custom cards in <b>🃏 Deck</b>, or just type anything free-form!</p>
   <p><b>Stable 3D Voxel World &amp; Background Life:</b> Your 3D voxel environment stays steady until you actually travel to a new location. Up to 4 foreground NPCs can stand onstage with you at once, while ambient NPCs move around in the background—click one or mention them in text to draw them into the scene!</p>
   <p><b>Fight Anyone &amp; Live 3D VFX:</b> You can duel, ambush, cast wild spells at, or throw hands with anyone—foreground or background NPCs alike—with live 3D voxel spell &amp; combat animations and zero screen shake.</p>
   <p><b>Controls &amp; Saves:</b> Drag the 3D scene to orbit smoothly · <b>F2</b> Reduced FX · <b>Esc</b> Title · Auto-saves every turn + portable JSON Export/Import.</p>
@@ -293,6 +347,51 @@ header{padding-bottom:5px;gap:6px;flex-wrap:nowrap}
   <h2>Continuity Ledger</h2>
   <div id="mobLedgerBody" style="max-height:65vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
   <div class="row"><button id="closeLedger">Close</button></div>
+</dialog>
+
+<dialog id="deckDialog">
+  <h2>🃏 Arcane Move Deck</h2>
+  <div id="deckSummary" class="dm-status ok">Hand: 4 · Draw Pile: 8 · Discard: 0</div>
+  <div class="deck-grid" id="deckCardList"></div>
+  <div style="border-top:1px solid #47404b;margin-top:10px;padding-top:8px">
+    <strong style="color:var(--gold);font-size:12px;letter-spacing:.08em">FORGE CUSTOM MOVE CARD</strong>
+    <div class="mp-grid">
+      <div>
+        <label for="newCardName">Move Name</label>
+        <input id="newCardName" maxlength="28" placeholder="e.g. Cursed Glock Barrage">
+      </div>
+      <div>
+        <label for="newCardEl">Element &amp; Cost</label>
+        <div style="display:flex;gap:6px">
+          <select id="newCardEl">
+            <option value="FIRE">FIRE</option>
+            <option value="VOLT">VOLT</option>
+            <option value="ICE">ICE</option>
+            <option value="DARK">DARK</option>
+            <option value="ARCANE">ARCANE</option>
+            <option value="STRIKE">STRIKE</option>
+            <option value="GUARD">GUARD</option>
+            <option value="CHAOS">CHAOS</option>
+            <option value="SWARM">SWARM</option>
+            <option value="LIFE">LIFE</option>
+            <option value="TRICK">TRICK</option>
+          </select>
+          <select id="newCardCost" style="width:92px">
+            <option value="0">0⚡ (+0)</option>
+            <option value="1" selected>1⚡ (+1)</option>
+            <option value="2">2⚡ (+2)</option>
+            <option value="3">3⚡ (+4)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <label for="newCardDesc">Move Flavor / Effect</label>
+    <input id="newCardDesc" maxlength="90" placeholder="What happens when you unleash this move?">
+  </div>
+  <div class="row">
+    <button type="button" id="forgeCardBtn" class="primary">+ Add to Deck</button>
+    <button type="button" id="closeDeck">Close</button>
+  </div>
 </dialog>
 
 <dialog id="mpDialog">
@@ -383,7 +482,7 @@ canvas.addEventListener('pointermove', e => { if (dragX !== null) { orbit = Math
 canvas.addEventListener('pointerup', () => dragX = null);
 canvas.addEventListener('pointercancel', () => dragX = null);
 
-let staticGroup, renderer, stage3d, cam3d, keyLight, fillLight, hemisphere, glowLights = [], pool = [], cursor = 0, gradient;
+let staticGroup, renderer, stage3d, cam3d, keyLight, fillLight, hemisphere, glowLights = [], pool = [], cursor = 0, gradient, voxelTex, glowTex;
 const mats = new Map();
 const identity = () => [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 function mul(a, b) { let c = Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) c[i*4+j] += a[k*4+j] * b[i*4+k]; return c; }
@@ -436,24 +535,60 @@ function mesh(name, verts) {
 function tri(arr, a, b, c, na, nb, nc) { let n = norm(cross(sub(b, a), sub(c, a))); for (let [p, q] of [[a, na], [b, nb], [c, nc]]) arr.push(...p, ...(q || n)); }
 function quad(v, a, b, c, d) { tri(v, a, b, c); tri(v, a, c, d); }
 
+function makeVoxelTextures() {
+  // Crisp 16x16 Minecraft-style beveled grain texture (grayscale so material color tints it cleanly!)
+  let c1 = document.createElement('canvas'); c1.width = 16; c1.height = 16;
+  let g1 = c1.getContext('2d');
+  let rng = mulberry32(9001);
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      let edge = (x === 0 || y === 0 || x === 15 || y === 15);
+      let inner = (x === 1 || y === 1);
+      let base = edge ? 192 : inner ? 248 : (224 + Math.floor((rng() - 0.5) * 28));
+      g1.fillStyle = `rgb(${base},${base},${base})`;
+      g1.fillRect(x, y, 1, 1);
+    }
+  }
+  let t1 = new THREE.CanvasTexture(c1);
+  t1.magFilter = THREE.NearestFilter; t1.minFilter = THREE.NearestFilter; t1.colorSpace = THREE.SRGBColorSpace;
+
+  // Glowing carved rune/crystal bevel texture for emissive voxels
+  let c2 = document.createElement('canvas'); c2.width = 16; c2.height = 16;
+  let g2 = c2.getContext('2d');
+  g2.fillStyle = '#d4d4d4'; g2.fillRect(0, 0, 16, 16);
+  g2.fillStyle = '#ffffff'; g2.fillRect(2, 2, 12, 12);
+  g2.fillStyle = '#bfbfbf'; g2.fillRect(4, 4, 8, 8);
+  g2.fillStyle = '#ffffff'; g2.fillRect(5, 5, 6, 6);
+  g2.fillStyle = '#f5f5f5'; g2.fillRect(7, 2, 2, 12); g2.fillRect(2, 7, 12, 2);
+  let t2 = new THREE.CanvasTexture(c2);
+  t2.magFilter = THREE.NearestFilter; t2.minFilter = THREE.NearestFilter; t2.colorSpace = THREE.SRGBColorSpace;
+  return [t1, t2];
+}
+
 function init() {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
   stage3d = new THREE.Scene();
-  cam3d = new THREE.PerspectiveCamera(32, 1, .1, 80);
-  hemisphere = new THREE.HemisphereLight(0xffebd8, 0x655b9c, 1.05); stage3d.add(hemisphere);
-  keyLight = new THREE.DirectionalLight(0xffd7ab, 1.85); keyLight.position.set(-4, 9, 6); keyLight.castShadow = true; keyLight.shadow.mapSize.set(1024, 1024); Object.assign(keyLight.shadow.camera, { left: -11, right: 11, top: 10, bottom: -10, near: 1, far: 28 }); keyLight.shadow.normalBias = .035; stage3d.add(keyLight);
-  fillLight = new THREE.DirectionalLight(0xa08fff, 1.25); fillLight.position.set(5, 5, -4); stage3d.add(fillLight);
-  for (let i = 0; i < 3; i++) { let l = new THREE.PointLight(0xffbb66, 7.5, 9, 1.5); l.position.set((i - 1) * 4.5, 3.2, -1.7); stage3d.add(l); glowLights.push(l); }
-  gradient = new THREE.DataTexture(new Uint8Array([95, 167, 235, 255]), 4, 1, THREE.RedFormat);
+  cam3d = new THREE.PerspectiveCamera(32, 1, .1, 95);
+  hemisphere = new THREE.HemisphereLight(0xfff1e0, 0x5c5394, 1.12); stage3d.add(hemisphere);
+  keyLight = new THREE.DirectionalLight(0xffdbb0, 1.95); keyLight.position.set(-4.5, 10, 6.5); keyLight.castShadow = true;
+  let smSize = window.innerWidth > 780 ? 2048 : 1024;
+  keyLight.shadow.mapSize.set(smSize, smSize);
+  Object.assign(keyLight.shadow.camera, { left: -12, right: 12, top: 11, bottom: -11, near: 1, far: 30 });
+  keyLight.shadow.normalBias = .032; stage3d.add(keyLight);
+  fillLight = new THREE.DirectionalLight(0xa08fff, 1.3); fillLight.position.set(5.5, 5.5, -4.5); stage3d.add(fillLight);
+  for (let i = 0; i < 3; i++) { let l = new THREE.PointLight(0xffbb66, 8.2, 10.5, 1.45); l.position.set((i - 1) * 4.5, 3.1, -1.7); stage3d.add(l); glowLights.push(l); }
+  gradient = new THREE.DataTexture(new Uint8Array([92, 165, 232, 255]), 4, 1, THREE.RedFormat);
   gradient.minFilter = THREE.NearestFilter; gradient.magFilter = THREE.NearestFilter; gradient.needsUpdate = true;
+  [voxelTex, glowTex] = makeVoxelTextures();
 
-  let v = [], p = [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]];
-  for (let f of [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]]) quad(v, ...f.map(i => p[i]));
-  mesh('box', v);
+  // Built-in BoxGeometry carries clean per-face UVs so our pixel-art bevel/grain voxel textures pop!
+  meshes['box'] = new THREE.BoxGeometry(1, 1, 1);
 }
 
 const item = (kind, color, x, y, z, sx, sy, sz, rx=0, ry=0, rz=0, glow=0) => ({ kind, color: rgb(color), m: transform(x, y, z, sx, sy, sz, rx, ry, rz), glow });
@@ -465,7 +600,14 @@ function material(o) {
   let k = o.color.join(',') + ':' + o.glow;
   if (mats.has(k)) return mats.get(k);
   let col = new THREE.Color().setRGB(...o.color, THREE.SRGBColorSpace);
-  let m = new THREE.MeshToonMaterial({ color: col, gradientMap: gradient, emissive: col, emissiveIntensity: o.glow * .82, side: THREE.DoubleSide });
+  let m = new THREE.MeshToonMaterial({
+    color: col,
+    map: o.glow >= 0.45 ? glowTex : voxelTex,
+    gradientMap: gradient,
+    emissive: col,
+    emissiveIntensity: o.glow * .85,
+    side: THREE.DoubleSide
+  });
   mats.set(k, m); return m;
 }
 function buildSet() {
@@ -656,11 +798,24 @@ function makeVoxelParts(role, customColor=null, heldItem='') {
     P('torso','box',coat,0,.95,0,.74,1.10,.46,0,0,0,.65);
     P('torso','box',trim,0,.36,0,.52,.32,.34,0,0,0,.55);
   } else {
-    P('legL','box',role === 'skeleton' ? '#ebe6dc' : '#181523',-.19*wMul,.30,0,.26*wMul,.60,.28);
-    P('legR','box',role === 'skeleton' ? '#ebe6dc' : '#181523',.19*wMul,.30,0,.26*wMul,.60,.28);
+    P('legL','box',role === 'skeleton' ? '#ebe6dc' : '#1b1826',-.19*wMul,.34,0,.26*wMul,.52,.28);
+    P('legR','box',role === 'skeleton' ? '#ebe6dc' : '#1b1826',.19*wMul,.34,0,.26*wMul,.52,.28);
+    // Layered voxel boots
+    P('legL','box',role === 'skeleton' ? '#d6d1c7' : shadeHex(coat, 0.55),-.19*wMul,.09,.04,.28*wMul,.18,.34);
+    P('legR','box',role === 'skeleton' ? '#d6d1c7' : shadeHex(coat, 0.55),.19*wMul,.09,.04,.28*wMul,.18,.34);
+    // Layered torso, belt & gold buckle
     P('torso','box',coat,0,.96,0,.74*wMul,.78,.42*wMul);
-    P('torso','box',trim,0,.64,0,.78*wMul,.14,.46*wMul);
-    P('torso','box',accent,0,.84,.22*wMul,.22,.16,.06,0,0,0,.4);
+    P('torso','box',shadeHex(coat, 0.65),0,.64,0,.80*wMul,.13,.47*wMul);
+    P('torso','box',accent,0,.64,.24*wMul,.18,.13,.06,0,0,0,.45);
+    P('torso','box',accent,0,.96,.22*wMul,.24,.18,.06,0,0,0,.35);
+    // Shoulder pauldrons
+    P('armL','box',shadeHex(coat, 1.18),-.52*wMul,1.28,0,.30*wMul,.20,.34);
+    P('armR','box',shadeHex(coat, 1.18),.52*wMul,1.28,0,.30*wMul,.20,.34);
+  }
+  // Flowing back cape for robed / heroic / villain archetypes
+  if (['rook','vesper','knight','cultist','demon','angel','guard','null'].includes(role)) {
+    P('cape','box',shadeHex(coat, 0.78),0,.82,-.28*wMul,.68*wMul,.92,.08,.12,0,0);
+    P('cape','box',accent,0,.38,-.34*wMul,.68*wMul,.10,.09,.12,0,0,.3);
   }
 
   P('armL','box',role === 'skeleton' ? '#ebe6dc' : trim,-.50*wMul,1.02,0,.22*wMul,.66,.24,0,0,-.08);
@@ -902,6 +1057,43 @@ function buildVoxelTerrain(wg) {
         add('box', aHex, nx, 2.7, -4.5, 1.8, 0.72, 0.18, 0, 0, 0, 0.9);
       }
     }
+  }
+
+  // Decorative stage border tiles, glowing lanterns/torches, barrels, grass tufts & sky clouds/moon!
+  for (let bx of [-5.5, 5.5]) {
+    add('box', '#3a2c24', bx, 0.9, -1.8, 0.22, 1.8, 0.22);
+    add('box', '#52433a', bx, 1.85, -1.8, 0.36, 0.22, 0.36);
+    animProps.push({ kind: 'torch_flame', x: bx, y: 2.15, z: -1.8, color: aHex, phase: bx });
+  }
+  // Micro-voxel ground detail (pebbles, grass tufts, glowing mushrooms, crates) around perimeter
+  for (let i = 0; i < 18; i++) {
+    let px = (rng() < 0.5 ? -1 : 1) * (5.2 + rng() * 3.4);
+    let pz = -4.2 + rng() * 6.8;
+    let pick = rng();
+    if (pick < 0.38) {
+      add('box', shadeHex(pHex, 1.25), px, 0.14, pz, 0.18, 0.28, 0.18, 0, rng() * 3, 0);
+      add('box', shadeHex(pHex, 1.10), px + 0.14, 0.10, pz + 0.10, 0.14, 0.20, 0.14, 0, rng() * 3, 0);
+    } else if (pick < 0.68) {
+      add('box', '#ebe4d8', px, 0.11, pz, 0.12, 0.22, 0.12);
+      add('box', aHex, px, 0.26, pz, 0.28, 0.14, 0.28, 0, 0, 0, 0.72);
+    } else if (pick < 0.86) {
+      add('box', shadeHex(sHex, 1.15), px, 0.10, pz, 0.32, 0.20, 0.28, 0, rng() * 3, 0);
+    } else {
+      add('box', '#6e472b', px, 0.36, pz, 0.68, 0.72, 0.68, 0, rng() * 0.5, 0);
+      add('box', '#3f3b47', px, 0.36, pz, 0.72, 0.14, 0.72, 0, 0, 0);
+    }
+  }
+  // Distant drifting voxel clouds & glowing celestial orb/moon in the upper sky!
+  for (let ci = 0; ci < 5; ci++) {
+    animProps.push({
+      kind: 'cloud', x: -12 + ci * 6.2, y: 6.4 + (ci % 2) * 1.1, z: -12.5 - (ci % 3) * 2.2,
+      color: shadeHex(skyHex, 1.65), phase: ci * 1.4
+    });
+  }
+  add('box', shadeHex(aHex, 1.2), 6.2, 7.6, -16.5, 1.65, 1.65, 0.4, 0, 0, 0, 0.92);
+  add('box', '#ffffff', 6.2, 7.6, -16.2, 1.05, 1.05, 0.2, 0, 0, 0, 1.0);
+  for (let si = 0; si < 16; si++) {
+    add('box', '#fffbeb', (rng() - 0.5) * 26, 5.2 + rng() * 5.2, -16.8, 0.14, 0.14, 0.14, 0, 0, 0, 0.9);
   }
 
   for (let i = 0; i < 34; i++) {
@@ -1452,6 +1644,8 @@ function drawArticulatedActor(a, t, now, reduced, isBg = false) {
   let flap = reduced ? 0 : Math.sin(t * (a.role === 'fairy' ? 16 : 7) + a.x) * 0.36;
   let mWingL = flap ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, flap, 0)) : baseM;
   let mWingR = flap ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, -flap, 0)) : baseM;
+  let capeSway = reduced ? 0 : (Math.sin(t * 2.6 + a.x) * 0.10);
+  let mCape = capeSway ? mul(baseM, pivotRotX(0, 1.25, -.28, capeSway)) : baseM;
   let mBee = (!reduced && a.role === 'bee_swarm') ? mul(baseM, transform(0, 0, 0, 1, 1, 1, 0, t * 4.5, 0)) : baseM;
 
   for (let o of a.l) {
@@ -1463,6 +1657,7 @@ function drawArticulatedActor(a, t, now, reduced, isBg = false) {
     else if (o.tag === 'head') pm = mHead;
     else if (o.tag === 'wingL') pm = mWingL;
     else if (o.tag === 'wingR') pm = mWingR;
+    else if (o.tag === 'cape') pm = mCape;
     else if (o.tag === 'bee') pm = mBee;
     else if (o.tag === 'orb') {
       let pulse = reduced ? 1 : (1 + Math.sin(t * 5.2 + a.x) * 0.14);
@@ -1500,13 +1695,21 @@ function frame(now) {
   glowLights.forEach((l, i) => { l.color.setRGB(...palette.accent, THREE.SRGBColorSpace); l.intensity = 7.2 + (vfxEffects.length ? 1.8 : 0); });
   cursor = 0;
 
-  // Animated environment props (floating books, crystal orbs)
+  // Animated environment props (floating books, crystal orbs, torch flames, drifting voxel clouds)
   for (let pr of animProps) {
     let py = pr.y + (reduced ? 0 : Math.sin(t * 2.1 + pr.phase) * 0.22);
     if (pr.kind === 'book') {
       draw(item('box', pr.color, pr.x, py, pr.z, 0.45, 0.55, 0.22, 0.1, t * 0.7 + pr.phase, 0.14, 0.65));
     } else if (pr.kind === 'crystal_orb') {
       draw(item('box', pr.color, pr.x, py, pr.z, 0.34, 0.34, 0.34, t * 0.8, t * 1.3 + pr.phase, 0, 0.92));
+    } else if (pr.kind === 'torch_flame') {
+      let fl = reduced ? 1 : (0.88 + Math.sin(t * 7.5 + pr.phase) * 0.16);
+      draw(item('box', '#f97316', pr.x, pr.y, pr.z, 0.24 * fl, 0.34 * fl, 0.24 * fl, 0, t * 2.5, 0, 0.95));
+      draw(item('box', '#fef08a', pr.x, pr.y + 0.12, pr.z, 0.14 * fl, 0.20 * fl, 0.14 * fl, 0, -t * 3.0, 0, 1.0));
+    } else if (pr.kind === 'cloud') {
+      let cx = ((pr.x + (reduced ? 0 : t * 0.28) + 18) % 36) - 18;
+      draw(item('box', pr.color, cx, pr.y, pr.z, 2.8, 0.55, 1.3, 0, 0, 0, 0.12));
+      draw(item('box', pr.color, cx + 0.7, pr.y + 0.32, pr.z, 1.5, 0.45, 1.0, 0, 0, 0, 0.15));
     }
   }
 
@@ -1548,6 +1751,269 @@ function frame(now) {
   for (let i = cursor; i < pool.length; i++) pool[i].visible = false;
   renderer.render(stage3d, cam3d);
   requestAnimationFrame(frame);
+}
+
+// --- Pokémon BW2 Move Card Deck, 3/3 Energy & Dark Souls d20 Engine ---
+const EL_COLORS = {
+  FIRE: '#f97316', VOLT: '#facc15', ICE: '#38bdf8', DARK: '#a855f7',
+  ARCANE: '#c084fc', STRIKE: '#ef4444', GUARD: '#3b82f6', CHAOS: '#ec4899',
+  SWARM: '#eab308', LIFE: '#22c55e', TRICK: '#14b8a6'
+};
+const EL_VFX = {
+  FIRE: 'fireball', VOLT: 'lightning', ICE: 'ice_shard', DARK: 'shadow_slash',
+  ARCANE: 'arcane_beam', STRIKE: 'melee_clash', GUARD: 'shield_block', CHAOS: 'bullet_barrage',
+  SWARM: 'swarm', LIFE: 'heal_aura', TRICK: 'teleport_blink'
+};
+const STARTER_DECK = () => ([
+  { id: 'c1', name: 'Arcane Bolt', element: 'ARCANE', cost: 1, bonus: 1, vfx: 'arcane_beam', desc: 'Fire a focused violet lance of raw spellcraft.' },
+  { id: 'c2', name: 'Cinder Nova', element: 'FIRE', cost: 2, bonus: 2, vfx: 'fireball', desc: 'Hurl a roaring voxel fireball that scorches everything nearby.' },
+  { id: 'c3', name: 'Storm Fork', element: 'VOLT', cost: 2, bonus: 2, vfx: 'lightning', desc: 'Call down jagged chain lightning to stagger your foe.' },
+  { id: 'c4', name: 'Void Cleave', element: 'DARK', cost: 1, bonus: 1, vfx: 'shadow_slash', desc: 'Carve a dark crescent arc through guard and shadow.' },
+  { id: 'c5', name: 'Aegis Ward', element: 'GUARD', cost: 1, bonus: 2, vfx: 'shield_block', desc: 'Raise a shimmering hex barrier to parry incoming hits.' },
+  { id: 'c6', name: 'Frost Lance', element: 'ICE', cost: 1, bonus: 1, vfx: 'ice_shard', desc: 'Unleash razor-sharp crystal shards that chill the target.' },
+  { id: 'c7', name: 'Conjure Glock', element: 'CHAOS', cost: 2, bonus: 2, vfx: 'bullet_barrage', desc: 'Summon an illicit iron sidearm and unload arcane rounds.' },
+  { id: 'c8', name: 'Bee Swarm Hex', element: 'SWARM', cost: 1, bonus: 1, vfx: 'swarm', desc: 'Unleash an angry cloud of buzzing cursed bees.' },
+  { id: 'c9', name: 'Brawler Haymaker', element: 'STRIKE', cost: 0, bonus: 0, vfx: 'melee_clash', desc: 'Throw heavy hands at zero Energy cost—pure grit.' },
+  { id: 'c10', name: 'Blink Step', element: 'TRICK', cost: 0, bonus: 1, vfx: 'teleport_blink', desc: 'Phase-warp out of danger or behind an enemy blind spot.' },
+  { id: 'c11', name: 'Cataclysm Meteor', element: 'FIRE', cost: 3, bonus: 4, vfx: 'meteor', desc: 'Spend full Energy to drop a flaming voxel meteor from orbit.' },
+  { id: 'c12', name: 'Siphon & Mend', element: 'LIFE', cost: 1, bonus: 1, vfx: 'heal_aura', desc: 'Draw ambient magic to patch wounds and steady your stance.' }
+]);
+
+function shuffleArr(arr) {
+  let a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makeFreshDeckState() {
+  let deck = shuffleArr(STARTER_DECK());
+  return {
+    energy: 3,
+    maxEnergy: 3,
+    hand: deck.slice(0, 4),
+    drawPile: deck.slice(4),
+    discardPile: [],
+    movesCollapsed: false,
+    lastRoll: null
+  };
+}
+
+let deckState = makeFreshDeckState();
+
+function drawReplacementCard(slotIdx) {
+  if (!deckState.drawPile.length && deckState.discardPile.length) {
+    deckState.drawPile = shuffleArr(deckState.discardPile);
+    deckState.discardPile = [];
+  }
+  let next = deckState.drawPile.shift();
+  if (next) deckState.hand[slotIdx] = next;
+  else deckState.hand.splice(slotIdx, 1);
+  while (deckState.hand.length < 4 && (deckState.drawPile.length || deckState.discardPile.length)) {
+    if (!deckState.drawPile.length) {
+      deckState.drawPile = shuffleArr(deckState.discardPile);
+      deckState.discardPile = [];
+    }
+    let c = deckState.drawPile.shift();
+    if (c) deckState.hand.push(c);
+  }
+}
+
+function rechargeEnergyAndHand() {
+  if (streamingNow) return;
+  deckState.energy = deckState.maxEnergy;
+  deckState.discardPile.push(...deckState.hand);
+  deckState.hand = [];
+  for (let i = 0; i < 4; i++) {
+    if (!deckState.drawPile.length && deckState.discardPile.length) {
+      deckState.drawPile = shuffleArr(deckState.discardPile);
+      deckState.discardPile = [];
+    }
+    let c = deckState.drawPile.shift();
+    if (c) deckState.hand.push(c);
+  }
+  let me = (mp.mode !== 'solo' ? mp.players.find(p => p.id === mp.selfId)?.name : state.party?.[0]?.name) || 'Rook';
+  if (renderOK) spawnVfx({ type: 'heal_aura', actor: me, target: me, color: '#38bdf8' });
+  state.deckState = deckState;
+  autoSave();
+  renderUI();
+  notice('⚡ Recharged 3/3 Energy & drew 4 fresh Move Cards!');
+}
+
+function rollDarkSoulsFallback(modifier = 0, cardName = '') {
+  let mod = Math.max(-3, Math.min(4, Number(modifier) || 0));
+  let raw = Math.floor(Math.random() * 20) + 1;
+  let total = raw + mod;
+  let tier, label, color, energy_refund = 0, directive;
+  if (raw === 1 || total <= 2) {
+    tier = 'catastrophic'; label = '☠️ CATASTROPHIC BLUNDER'; color = '#ef4444';
+    directive = 'BRUTAL DARK SOULS PUNISHMENT! Action goes catastrophically wrong, enemy counters hard, still fail forward.';
+  } else if (total <= 8) {
+    tier = 'failure'; label = '🩸 FAILURE'; color = '#f97316';
+    directive = 'CLEAN FAILURE! Enemy reads your move or spell fizzles; you lose ground or take a hit.';
+  } else if (total <= 13) {
+    tier = 'struggle'; label = '⚠️ GRIM STRUGGLE'; color = '#eab308';
+    directive = 'COSTLY PARTIAL SUCCESS! Barely scrape through at a painful price.';
+  } else if (raw === 20 || total >= 19) {
+    tier = 'critical'; label = '👑 CRITICAL TRIUMPH'; color = '#facc15'; energy_refund = 1;
+    directive = 'GLORIOUS DARK SOULS CRITICAL TRIUMPH! Devastating earned win; optionally award a new_card!';
+  } else {
+    tier = 'success'; label = '⚔️ HARD-EARNED SUCCESS'; color = '#4ade80';
+    directive = 'CRISP, EARNED VICTORY! Your move lands cleanly with real impact.';
+  }
+  return { raw, modifier: mod, total, tier, label, color, card_name: cardName, energy_refund, directive, source: 'browser' };
+}
+
+function formatRollLine(r) {
+  if (!r) return '';
+  let modStr = r.modifier ? ` ${r.modifier > 0 ? '+' : ''}${r.modifier}` : '';
+  let src = r.source === 'python' ? '🐍' : '🎲';
+  return `${src} d20(${r.raw})${modStr} = ${r.total} · ${r.label}`;
+}
+
+function showDiceRoll(roll, grantRefund = false) {
+  if (!roll) return;
+  deckState.lastRoll = roll;
+  let line = formatRollLine(roll);
+  let pill = $('diceStagePill');
+  pill.classList.remove('hidden');
+  pill.style.setProperty('--roll-col', roll.color || '#e6bc78');
+  pill.textContent = line;
+  let mini = $('lastRollMini');
+  mini.textContent = line;
+  mini.style.color = roll.color || '#e6bc78';
+
+  if (grantRefund && roll.energy_refund > 0) {
+    deckState.energy = Math.min(deckState.maxEnergy, deckState.energy + roll.energy_refund);
+    notice(`👑 CRITICAL TRIUMPH! +${roll.energy_refund} Energy refunded!`);
+  }
+  // Attach roll pill directly onto live beat in #story if present
+  let liveWrap = $('liveBeatWrap');
+  if (liveWrap) {
+    let rb = liveWrap.querySelector('.beat-roll');
+    if (!rb) {
+      rb = document.createElement('div');
+      rb.className = 'beat-roll';
+      let proseEl = $('liveBeatProse');
+      liveWrap.insertBefore(rb, proseEl);
+    }
+    rb.style.setProperty('--roll-col', roll.color || '#e6bc78');
+    rb.textContent = line;
+  }
+}
+
+function playMoveCard(slotIdx) {
+  if (streamingNow || !isMyTurn()) return;
+  let card = deckState.hand[slotIdx];
+  if (!card) return;
+  if (deckState.energy < card.cost) {
+    notice(`Need ${card.cost}⚡ Energy for ${card.name} (you have ${deckState.energy}/${deckState.maxEnergy}). Click ⚡ Recharge 3/3 or play a 0⚡ move!`);
+    return;
+  }
+  deckState.energy = Math.max(0, deckState.energy - card.cost);
+  deckState.discardPile.push(card);
+  drawReplacementCard(slotIdx);
+  state.deckState = deckState;
+
+  let customNote = $('dmInput').value.trim();
+  let actionText = customNote
+    ? `I unleash [${card.name}] (${card.element}): ${customNote}`
+    : `I unleash [${card.name}] (${card.element}) — ${card.desc}`;
+  $('dmInput').value = '';
+  $('dmInput').style.height = '26px';
+  sendPlayerInput(actionText, '', {
+    roll_modifier: card.bonus || 0,
+    card_name: card.name,
+    vfx: card.vfx || EL_VFX[card.element] || 'flourish',
+    alreadyPaidEnergy: true
+  });
+}
+
+function openDeckDialog() {
+  let total = deckState.hand.length + deckState.drawPile.length + deckState.discardPile.length;
+  $('deckSummary').textContent = `Total Cards: ${total} · In Hand: ${deckState.hand.length} · Draw Pile: ${deckState.drawPile.length} · Discard: ${deckState.discardPile.length}`;
+  let list = $('deckCardList'); list.innerHTML = '';
+  const all = [
+    ...deckState.hand.map(c => ({ ...c, zone: 'IN HAND' })),
+    ...deckState.drawPile.map(c => ({ ...c, zone: 'DRAW' })),
+    ...deckState.discardPile.map(c => ({ ...c, zone: 'DISCARD' }))
+  ];
+  for (let c of all) {
+    let div = document.createElement('div');
+    div.className = 'deck-card-row';
+    div.style.setProperty('--el-col', EL_COLORS[c.element] || '#a855f7');
+    div.innerHTML = `<b><span></span><span></span></b><small></small>`;
+    div.querySelector('b span:first-child').textContent = `${c.name} (${c.element})`;
+    div.querySelector('b span:last-child').textContent = `${c.cost}⚡ · +${c.bonus} · ${c.zone}`;
+    div.querySelector('small').textContent = c.desc || '';
+    list.appendChild(div);
+  }
+  $('deckDialog').showModal();
+}
+
+function forgeCustomCard() {
+  let name = ($('newCardName').value || '').trim().slice(0, 28);
+  if (!name) { notice('Give your custom Move Card a name first.'); return; }
+  let el = $('newCardEl').value || 'ARCANE';
+  let cost = Number($('newCardCost').value || 1);
+  let bonusMap = { 0: 0, 1: 1, 2: 2, 3: 4 };
+  let desc = ($('newCardDesc').value || '').trim().slice(0, 90) || `Custom ${el} technique.`;
+  let card = {
+    id: 'custom-' + Date.now(),
+    name, element: el, cost, bonus: bonusMap[cost] ?? 1,
+    vfx: EL_VFX[el] || 'flourish', desc
+  };
+  deckState.drawPile.unshift(card);
+  $('newCardName').value = '';
+  $('newCardDesc').value = '';
+  state.deckState = deckState;
+  autoSave();
+  renderUI();
+  openDeckDialog();
+  notice(`🃏 Forged new Move Card: ${name} (${cost}⚡, +${card.bonus})!`);
+}
+
+function renderBW2Deck() {
+  let inWorld = state.active;
+  $('bw2Dock').classList.toggle('hidden', !inWorld);
+  if (!inWorld) { $('diceStagePill').classList.add('hidden'); return; }
+
+  // Energy pips
+  $('energyText').textContent = `${deckState.energy}/${deckState.maxEnergy}`;
+  let pips = $('energyPips'); pips.innerHTML = '';
+  for (let i = 0; i < deckState.maxEnergy; i++) {
+    let sp = document.createElement('span');
+    sp.className = 'energy-pip' + (i < deckState.energy ? ' on' : '');
+    pips.appendChild(sp);
+  }
+  let totalCards = deckState.hand.length + deckState.drawPile.length + deckState.discardPile.length;
+  $('deckCount').textContent = String(totalCards);
+
+  let grid = $('bw2Grid');
+  grid.classList.toggle('hidden', !!deckState.movesCollapsed);
+  $('toggleMovesBtn').textContent = deckState.movesCollapsed ? 'Show Moves ▴' : 'Hide Moves ▾';
+
+  let canAct = !streamingNow && isMyTurn();
+  $('rechargeBtn').disabled = streamingNow;
+  grid.innerHTML = '';
+  deckState.hand.slice(0, 4).forEach((card, idx) => {
+    let affordable = deckState.energy >= card.cost;
+    let btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bw2-move' + (!affordable ? ' cant-afford' : '');
+    btn.style.setProperty('--el-col', EL_COLORS[card.element] || '#a855f7');
+    btn.title = `${card.desc} (Cost: ${card.cost}⚡ · Dice Bonus: +${card.bonus})`;
+    btn.disabled = !canAct;
+    btn.innerHTML = `<div class="bw2-move-top"><span class="bw2-move-name"></span><span class="bw2-cost"></span></div><div class="bw2-move-meta"><span class="bw2-type"></span><span class="bw2-bonus"></span></div>`;
+    btn.querySelector('.bw2-move-name').textContent = card.name;
+    btn.querySelector('.bw2-cost').textContent = `${card.cost}⚡`;
+    btn.querySelector('.bw2-type').textContent = card.element;
+    btn.querySelector('.bw2-bonus').textContent = card.bonus ? `+${card.bonus} d20` : 'd20';
+    btn.onclick = () => playMoveCard(idx);
+    grid.appendChild(btn);
+  });
 }
 
 // --- Living World Campaign State & Streaming Engine ---
@@ -1751,7 +2217,12 @@ function hostRoom() {
           conn.send({ type: 'notice', text: `It is currently ${cur.name}'s turn.` });
           return;
         }
-        sendPlayerInput(String(msg.text || ''), sender.name);
+        sendPlayerInput(String(msg.text || ''), sender.name, {
+          roll_modifier: Number(msg.roll_modifier || 0),
+          card_name: String(msg.card_name || ''),
+          vfx: String(msg.vfx || ''),
+          alreadyPaidEnergy: true
+        });
       }
     });
     conn.on('close', () => {
@@ -1820,10 +2291,14 @@ function joinRoom() {
         renderUI();
       } else if (msg.type === 'turn_start') {
         streamingNow = true;
-        notice(`${msg.actorName || 'Player'} acts — streaming from Gemini…`, true);
-        triggerInstantActionVfx(msg.text || '', msg.actorName);
+        notice(`${msg.actorName || 'Player'} acts — rolling Python d20…`, true);
+        if (msg.vfx && renderOK) spawnVfx({ type: msg.vfx, actor: msg.actorName, target: state.npcs?.[0]?.name || 'center' });
+        else triggerInstantActionVfx(msg.text || '', msg.actorName);
         renderStoryFeed({ actor: msg.actorName || 'Player', action: msg.text || '', prose: '' }, true);
         renderUI();
+      } else if (msg.type === 'roll' && msg.roll) {
+        let isMine = mp.players.find(p => p.id === mp.selfId)?.name === msg.actorName;
+        showDiceRoll(msg.roll, isMine);
       } else if (msg.type === 'stream_delta') {
         if (msg.partyHud) $('partyHud').textContent = msg.partyHud;
         updateLiveBeatProse(msg.text || '');
@@ -2013,13 +2488,14 @@ function renderUI() {
     $('dmActBtn').textContent = 'Waiting';
   } else if (inMp && curP) {
     $('dmInput').placeholder = mp.turnMode === 'round_robin'
-      ? `🎯 Your turn, ${curP.name}! Say, cast, or fight anyone… (Enter to send)`
-      : `Say, cast, or fight anyone… (Free-for-All · Enter to send)`;
+      ? `🎯 Your turn, ${curP.name}! Click a Move Card OR type anything…`
+      : `Click a Move Card OR type anything… (Free-for-All)`;
     $('dmActBtn').textContent = 'Send ↵';
   } else {
-    $('dmInput').placeholder = 'Say, cast, or fight anyone… (Enter to send · Shift+Enter for new line)';
+    $('dmInput').placeholder = 'Click a Move Card above OR type anything to fight / talk… (Enter to send)';
     $('dmActBtn').textContent = 'Send ↵';
   }
+  renderBW2Deck();
 }
 
 function renderStoryFeed(liveBeat = null, scrollBottom = true) {
@@ -2037,6 +2513,13 @@ function renderStoryFeed(liveBeat = null, scrollBottom = true) {
       act.className = 'beat-action';
       act.textContent = b.actor ? `${b.actor}: ${b.action}` : b.action;
       wrap.appendChild(act);
+    }
+    if (b.roll) {
+      let rb = document.createElement('div');
+      rb.className = 'beat-roll';
+      rb.style.setProperty('--roll-col', b.roll.color || '#e6bc78');
+      rb.textContent = formatRollLine(b.roll);
+      wrap.appendChild(rb);
     }
     let pr = document.createElement('div');
     pr.className = 'beat-prose';
@@ -2122,7 +2605,7 @@ function sanitizeRole(r) {
   return VALID_ROLES.includes(r) ? r : 'moss';
 }
 
-function applyStreamedState(st, actionLabel, cleanProse) {
+function applyStreamedState(st, actionLabel, cleanProse, turnRoll = null) {
   let prevLoc = state.location;
   if (st && typeof st === 'object') {
     if (Array.isArray(st.party) && st.party.length) {
@@ -2214,12 +2697,35 @@ function applyStreamedState(st, actionLabel, cleanProse) {
     : [{ type: 'flourish', actor: state.party?.[0]?.name || 'Rook', target: state.npcs?.[0]?.name || 'center', color: state.world_gen?.accent_color || '#e6bc78' }];
   if (renderOK) queueActionFx(fxOut);
 
+  // Reward new Move Card if Gemini granted one on a Critical Triumph or breakthrough!
+  if (st && st.new_card && typeof st.new_card === 'object' && st.new_card.name) {
+    let nc = st.new_card;
+    let elKey = EL_COLORS[String(nc.element || '').toUpperCase()] ? String(nc.element).toUpperCase() : 'ARCANE';
+    let costNum = Math.max(0, Math.min(3, Math.floor(Number(nc.cost ?? 1))));
+    let bonusNum = Math.max(0, Math.min(4, Math.floor(Number(nc.bonus ?? (costNum === 3 ? 4 : costNum)))));
+    let added = {
+      id: 'reward-' + Date.now(),
+      name: String(nc.name).slice(0, 28),
+      element: elKey,
+      cost: costNum,
+      bonus: bonusNum,
+      vfx: VFX_DEFAULTS[nc.vfx] ? nc.vfx : (EL_VFX[elKey] || 'flourish'),
+      desc: String(nc.desc || `Earned ${elKey} technique.`).slice(0, 90)
+    };
+    if (![...deckState.hand, ...deckState.drawPile, ...deckState.discardPile].some(c => c.name.toLowerCase() === added.name.toLowerCase())) {
+      deckState.drawPile.unshift(added);
+      notice(`🃏 Unlocked new Move Card: ${added.name} (${added.cost}⚡, +${added.bonus})!`);
+    }
+  }
+  state.deckState = deckState;
+
   state.lastProse = cleanProse;
   if (!Array.isArray(state.feed)) state.feed = [];
   state.feed.push({
     turn: state.turn,
     actor: '',
     action: state.turn === 1 ? '' : actionLabel,
+    roll: turnRoll || null,
     prose: cleanProse
   });
   if (state.feed.length > 24) state.feed = state.feed.slice(-24);
@@ -2238,7 +2744,7 @@ function applyStreamedState(st, actionLabel, cleanProse) {
 }
 
 // --- Streaming Transport (Local SSE server.py OR Direct Browser Interactions SSE) ---
-async function streamFromServer(payload, onDelta) {
+async function streamFromServer(payload, onDelta, onRoll) {
   let res = await fetch('/api/dm/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -2260,7 +2766,8 @@ async function streamFromServer(payload, onDelta) {
     for (let line of lines) {
       if (!line.startsWith('data: ')) continue;
       let ev = JSON.parse(line.slice(6));
-      if (ev.type === 'delta' && ev.text) onDelta(ev.text);
+      if (ev.type === 'roll' && ev.roll && onRoll) onRoll(ev.roll);
+      else if (ev.type === 'delta' && ev.text) onDelta(ev.text);
       else if (ev.type === 'done') finalId = ev.interaction_id || finalId;
       else if (ev.type === 'error') throw new Error(ev.error || 'Stream error');
     }
@@ -2268,10 +2775,20 @@ async function streamFromServer(payload, onDelta) {
   return finalId;
 }
 
-async function streamDirectBrowser(payload, onDelta) {
+async function streamDirectBrowser(payload, onDelta, onRoll) {
   let apiKey = getBrowserApiKey();
   if (!apiKey) throw new Error('No API key configured. Run play.bat or open World Setup.');
   let thinkingLevel = payload.model === 'gemini-3.5-flash-lite' ? 'minimal' : 'low';
+
+  let inputStr = payload.input, fallbackStr = payload.fallback_input;
+  if (!payload.skip_roll) {
+    let roll = rollDarkSoulsFallback(payload.roll_modifier || 0, payload.card_name || '');
+    if (onRoll) onRoll(roll);
+    let modStr = roll.modifier ? ` + ${roll.modifier} (${roll.card_name || 'card'})` : '';
+    let hdr = `[DICE ROLL — BINDING OUTCOME]\nRoll: d20(${roll.raw})${modStr} = ${roll.total} -> ${roll.label}\nDirective: ${roll.directive}\n\n`;
+    inputStr = hdr + inputStr;
+    fallbackStr = hdr + fallbackStr;
+  }
 
   async function doFetch(inputText, prevId) {
     let body = {
@@ -2313,9 +2830,9 @@ async function streamDirectBrowser(payload, onDelta) {
     return finalId;
   }
 
-  try { return await doFetch(payload.input, payload.previous_interaction_id); }
+  try { return await doFetch(inputStr, payload.previous_interaction_id); }
   catch (err) {
-    if (payload.previous_interaction_id) return await doFetch(payload.fallback_input, null);
+    if (payload.previous_interaction_id) return await doFetch(fallbackStr, null);
     throw err;
   }
 }
@@ -2327,7 +2844,7 @@ function ledgerContext() {
   return `Current location: ${state.location} (${state.time}). Foreground NPCs: ${fg}. Background NPCs currently visible: ${bg}. Party: ${formatPartyHud(state.party)}.\nRecent chronicle:\n${recaps}`;
 }
 
-async function runStreamingTurn(actionLabel, promptText, fallbackText) {
+async function runStreamingTurn(actionLabel, promptText, fallbackText, opts = {}) {
   if (streamingNow) return;
   if (!dmReady()) {
     openDmDialog();
@@ -2338,22 +2855,34 @@ async function runStreamingTurn(actionLabel, promptText, fallbackText) {
   state.active = true;
   $('dmInput').value = '';
   renderUI();
-  notice('Streaming from Gemini…', true);
+  notice(opts.skip_roll ? 'Building living voxel world…' : 'Rolling Python Dark Souls d20…', true);
 
   renderStoryFeed({ actor: '', action: state.turn === 0 ? '' : actionLabel, prose: '' }, true);
-  let rawBuffer = '';
+  let rawBuffer = '', turnRoll = null;
 
   let payload = {
     model: getSelectedModel(),
     input: promptText,
     fallback_input: fallbackText,
-    previous_interaction_id: state.interactionId
+    previous_interaction_id: state.interactionId,
+    skip_roll: !!opts.skip_roll,
+    roll_modifier: Number(opts.roll_modifier || 0),
+    card_name: String(opts.card_name || '')
+  };
+
+  let onRoll = roll => {
+    turnRoll = roll;
+    let actingSelf = !opts.actorName || mp.mode === 'solo' || (mp.players.find(p => p.id === mp.selfId)?.name === opts.actorName);
+    showDiceRoll(roll, actingSelf);
+    if (mp.mode === 'host') {
+      broadcastToGuests({ type: 'roll', roll, actorName: opts.actorName || '' });
+    }
+    notice(`${formatRollLine(roll)} — streaming…`, true);
   };
 
   let onDelta = chunk => {
     rawBuffer += chunk;
     let vis = visibleProseFromBuffer(rawBuffer);
-    // Live-extract Party HUD if present on line 1 while streaming
     let lines = vis.split('\n');
     let hudText = '', bodyText = vis;
     if (lines[0] && lines[0].includes('PARTY |')) {
@@ -2373,8 +2902,8 @@ async function runStreamingTurn(actionLabel, promptText, fallbackText) {
 
   try {
     let newId = (serverHealth.ok && serverHealth.sdk_installed && serverHealth.has_key)
-      ? await streamFromServer(payload, onDelta)
-      : await streamDirectBrowser(payload, onDelta);
+      ? await streamFromServer(payload, onDelta, onRoll)
+      : await streamDirectBrowser(payload, onDelta, onRoll);
 
     state.interactionId = newId || state.interactionId;
     state.turn += 1;
@@ -2382,8 +2911,10 @@ async function runStreamingTurn(actionLabel, promptText, fallbackText) {
     let cleanProse = stripLeadingPartyLine(visibleProseFromBuffer(rawBuffer));
     let parsedState = parseStateTrailer(rawBuffer);
     streamingNow = false;
-    applyStreamedState(parsedState, actionLabel, cleanProse);
-    notice(`Auto-saved · Turn ${state.turn}`);
+    applyStreamedState(parsedState, actionLabel, cleanProse, turnRoll);
+    if (!turnRoll || turnRoll.energy_refund === 0) {
+      notice(`Auto-saved · Turn ${state.turn}${turnRoll ? ' · ' + formatRollLine(turnRoll) : ''}`);
+    }
   } catch (err) {
     streamingNow = false;
     renderUI();
@@ -2394,6 +2925,8 @@ async function runStreamingTurn(actionLabel, promptText, fallbackText) {
 async function startNewWorld(customHook = '') {
   let fx = state.fx;
   state = freshState();
+  deckState = makeFreshDeckState();
+  state.deckState = deckState;
   state.fx = fx;
   state.hook = customHook.trim();
   activeWorldKey = '';
@@ -2403,20 +2936,33 @@ async function startNewWorld(customHook = '') {
     : `Start immediately in a concrete scene inside Magic Town's Bent Wand tavern (with Rook waking up with a brass signet, a disputed 80,000-gold tab, Brunna polishing a glass, and 3 lively background NPCs doing odd things around the room).`;
 
   let prompt = `START CAMPAIGN (Turn 1).\n${hookLine}\nSet location_changed=true in <<<STATE>>> so the initial procedural voxel world builds. Write 170-240 words of rich sensory prose and end on an organic beat with NO choices or closing questions.`;
-  await runStreamingTurn('Entered the world', prompt, prompt);
+  await runStreamingTurn('Entered the world', prompt, prompt, { skip_roll: true });
 }
 
-async function sendPlayerInput(text, actingPlayerName = '') {
+async function sendPlayerInput(text, actingPlayerName = '', opts = {}) {
   let clean = String(text || '').trim();
   if (!clean || streamingNow) return;
 
-  // Guest sends action over WebRTC to the Host!
+  // Spend 1 Energy on free-form combat/action if player has Energy (0 cost when already at 0 so you never soft-lock!)
+  if (!opts.alreadyPaidEnergy && !actingPlayerName && deckState.energy > 0) {
+    deckState.energy = Math.max(0, deckState.energy - 1);
+    state.deckState = deckState;
+  }
+
+  // Guest sends action + card roll bonus over WebRTC to the Host!
   if (mp.mode === 'guest') {
     if (!isMyTurn()) { notice(`Wait for ${activeTurnPlayer()?.name || 'the active player'}'s turn.`); return; }
     if (!mp.hostConn || !mp.hostConn.open) { notice('Not connected to Host.'); return; }
     $('dmInput').value = '';
-    mp.hostConn.send({ type: 'action', text: clean });
-    notice('Sent to Host…', true);
+    mp.hostConn.send({
+      type: 'action',
+      text: clean,
+      roll_modifier: Number(opts.roll_modifier || 0),
+      card_name: String(opts.card_name || ''),
+      vfx: String(opts.vfx || '')
+    });
+    renderUI();
+    notice('Sent to Host for Python d20 roll…', true);
     return;
   }
 
@@ -2426,9 +2972,10 @@ async function sendPlayerInput(text, actingPlayerName = '') {
     return;
   }
 
-  triggerInstantActionVfx(clean, actorName);
+  if (opts.vfx && renderOK) spawnVfx({ type: opts.vfx, actor: actorName, target: state.npcs?.[0]?.name || 'center' });
+  else triggerInstantActionVfx(clean, actorName);
   if (mp.mode === 'host') {
-    broadcastToGuests({ type: 'turn_start', actorName, text: clean });
+    broadcastToGuests({ type: 'turn_start', actorName, text: clean, vfx: opts.vfx || '' });
   }
 
   let partyNote = mp.mode === 'host' && mp.players.length > 1
@@ -2436,8 +2983,12 @@ async function sendPlayerInput(text, actingPlayerName = '') {
     : '';
 
   let prompt = `PLAYER INPUT (Turn ${state.turn + 1}) [${actorName}]: ${clean}\n\n[${partyNote} Current visible background NPCs: ${(state.background_npcs || []).map(b => `${b.name} (${b.activity})`).join('; ') || 'none'}. If the player fights or engages a background NPC, pull them into foreground npcs and include dramatic action_fx! Stay in "${state.location}" with location_changed=false UNLESS the player actually moves to a new location.]`;
-  let fallback = `RESUME CAMPAIGN (Turn ${state.turn + 1}).\n${ledgerContext()}\n${partyNote}\n\nPLAYER INPUT [${actorName}]: ${clean}\nContinue seamlessly in rich prose (150-260 words), no choices, no numeric meters, open combat allowed against anyone, and include <<<STATE>>>...<<<END>>> with action_fx.`;
-  await runStreamingTurn(`${actorName}: ${clean}`, prompt, fallback);
+  let fallback = `RESUME CAMPAIGN (Turn ${state.turn + 1}).\n${ledgerContext()}\n${partyNote}\n\nPLAYER INPUT [${actorName}]: ${clean}\nContinue seamlessly in rich prose (150-260 words), obey the dice roll honestly, open combat allowed against anyone, and include <<<STATE>>>...<<<END>>> with action_fx.`;
+  await runStreamingTurn(`${actorName}: ${clean}`, prompt, fallback, {
+    roll_modifier: Number(opts.roll_modifier || 0),
+    card_name: String(opts.card_name || ''),
+    actorName
+  });
 }
 
 // --- Portable Save Export & Legacy-Friendly Load/Import ---
@@ -2474,6 +3025,12 @@ function loadCampaignObject(rawObj) {
     ? rawObj.feed.slice(-24)
     : [{ turn: next.turn, actor: '', action: '', prose: next.lastProse }];
   next.history = Array.isArray(rawObj.history) ? rawObj.history : (Array.isArray(rawObj.dmHistory) ? rawObj.dmHistory : []);
+  if (rawObj.deckState && Array.isArray(rawObj.deckState.hand)) {
+    deckState = { ...makeFreshDeckState(), ...rawObj.deckState };
+  } else {
+    deckState = makeFreshDeckState();
+  }
+  next.deckState = deckState;
 
   state = next;
   activeWorldKey = state.location + ':' + (state.world_gen?.seed || 4219);
@@ -2576,6 +3133,16 @@ $('mobLedgerBtn').onclick = () => {
 };
 $('closeLedger').onclick = () => $('ledgerDialog').close();
 
+// Pokémon BW2 Deck, Recharge, Forge & Collapse buttons
+$('rechargeBtn').onclick = rechargeEnergyAndHand;
+$('deckBtn').onclick = openDeckDialog;
+$('closeDeck').onclick = () => $('deckDialog').close();
+$('forgeCardBtn').onclick = forgeCustomCard;
+$('toggleMovesBtn').onclick = () => {
+  deckState.movesCollapsed = !deckState.movesCollapsed;
+  renderBW2Deck();
+};
+
 // Multiplayer dialog & room controls
 $('mpBtn').onclick = () => $('mpDialog').showModal();
 $('joinTitleBtn').onclick = () => $('mpDialog').showModal();
@@ -2646,7 +3213,7 @@ $('dmInput').addEventListener('keydown', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if ($('helpDialog').open || $('dmDialog').open || $('chronicleDialog').open) return;
+  if ($('helpDialog').open || $('dmDialog').open || $('chronicleDialog').open || $('mpDialog').open || $('ledgerDialog').open || $('deckDialog').open) return;
   let tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   let k = e.key.toLowerCase();
