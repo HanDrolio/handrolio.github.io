@@ -1019,7 +1019,11 @@ Simulate a living dark-fantasy HD pixel-art sandbox. Players can do anything in 
     if (serverHealth.ok) {
       try {
         let r = await fetch('/api/new-seed', { cache: 'no-store' });
-        if (r.ok) return await r.json();
+        if (r.ok) {
+          let data = await r.json();
+          let s = data.seed || data;
+          if (s && s.don_name && s.debt_gold) return s;
+        }
       } catch {}
     }
     return localAmnesiaRunSeed();
@@ -1231,8 +1235,9 @@ CORE OPENING SEED (every run starts here, but branches uniquely!):
     $('studioDialog').showModal();
     renderStudioSpriteGrid();
     startStudioPreviewLoop();
-    // Re-draw thumbnails shortly after opening in case sprite sheets just finished decoding
+    // Re-draw thumbnails shortly after opening in case sprite atlases just finished decoding
     setTimeout(() => { if ($('studioDialog').open) renderStudioSpriteGrid(); }, 250);
+    setTimeout(() => { if ($('studioDialog').open) renderStudioSpriteGrid(); }, 900);
   }
 
   function applyCharacterStudio() {

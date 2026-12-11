@@ -21,28 +21,41 @@ window.WS_RENDERER = (() => {
   }
 
   const BG_FILES = {
-    tavern: './assets/bg_tavern.jpg',
-    forest: './assets/bg_forest.jpg',
-    prison: './assets/bg_prison.jpg',
-    tower:  './assets/bg_tower.jpg'
+    tavern:    './assets/bg_tavern.jpg',
+    speakeasy: './assets/bg_speakeasy.jpg',
+    village:   './assets/bg_village.jpg',
+    forest:    './assets/bg_forest.jpg',
+    prison:    './assets/bg_prison.jpg',
+    tower:     './assets/bg_tower.jpg',
+    volcano:   './assets/bg_volcano.jpg',
+    snow:      './assets/bg_snow.jpg',
+    harbor:    './assets/bg_harbor.jpg',
+    cosmic:    './assets/bg_cosmic.jpg'
   };
 
-  // All sheets are pre-normalized in Python PIL to 256x256 cells with feet planted at y=250
-  // and real-world relative body heights baked directly into pixel dimensions!
+  // All 100 sprites are bespoke HD pixel art pre-normalized to 256x256 cells with feet planted at y=250
+  // and true relative body heights baked directly into pixel dimensions!
   const BASE_SHEETS = {
-    wizard:    { src: './assets/sprite_wizard.png',  frames: 6 },
-    cop:       { src: './assets/sprite_cop.png',     frames: 6 },
-    demon:     { src: './assets/sprite_demon.png',   frames: 6 },
-    goblin:    { src: './assets/sprite_goblin.png',  frames: 6 },
-    bartender: { src: './assets/npc_bartender.png',  frames: 1 },
-    merchant:  { src: './assets/npc_merchant.png',   frames: 1 },
-    knight:    { src: './assets/npc_knight.png',     frames: 1 },
-    skeleton:  { src: './assets/npc_skeleton.png',   frames: 1 },
-    fairy:     { src: './assets/npc_fairy.png',      frames: 1 },
-    cat:       { src: './assets/npc_cat.png',        frames: 1 },
-    dragon:    { src: './assets/npc_dragon.png',     frames: 1 },
-    mushroom:  { src: './assets/npc_mushroom.png',   frames: 1 },
-    atlas:     { src: './assets/creatures_extra.png',frames: 1, isAtlas: true }
+    wizard:    { src: './assets/sprite_wizard.png',      frames: 6 },
+    cop:       { src: './assets/sprite_cop.png',         frames: 6 },
+    demon:     { src: './assets/sprite_demon.png',       frames: 6 },
+    goblin:    { src: './assets/sprite_goblin.png',      frames: 6 },
+    bartender: { src: './assets/npc_bartender.png',      frames: 1 },
+    merchant:  { src: './assets/npc_merchant.png',       frames: 1 },
+    knight:    { src: './assets/npc_knight.png',         frames: 1 },
+    skeleton:  { src: './assets/npc_skeleton.png',       frames: 1 },
+    fairy:     { src: './assets/npc_fairy.png',          frames: 1 },
+    cat:       { src: './assets/npc_cat.png',            frames: 1 },
+    dragon:    { src: './assets/npc_dragon.png',         frames: 1 },
+    mushroom:  { src: './assets/npc_mushroom.png',       frames: 1 },
+    c1:        { src: './assets/atlas_chars_1.png',      frames: 1, cols: 4 },
+    c2:        { src: './assets/atlas_chars_2.png',      frames: 1, cols: 4 },
+    c3:        { src: './assets/atlas_chars_3.png',      frames: 1, cols: 4 },
+    c4:        { src: './assets/atlas_chars_4.png',      frames: 1, cols: 4 },
+    m1:        { src: './assets/atlas_creatures_1.png',  frames: 1, cols: 4 },
+    m2:        { src: './assets/atlas_creatures_2.png',  frames: 1, cols: 4 },
+    m3:        { src: './assets/atlas_creatures_3.png',  frames: 1, cols: 4 },
+    m4:        { src: './assets/atlas_creatures_4.png',  frames: 1, cols: 3 }
   };
 
   let activeEnv = 'tavern';
@@ -65,9 +78,10 @@ window.WS_RENDERER = (() => {
     let arch = reg?.ARCHETYPES?.[key] || { base: 'wizard', hue: 0, sat: 100, br: 100, sizeMul: 1.0, aura: '', hover: false };
     let base = arch.base || 'wizard';
     let atlasIdx = -1;
-    if (base.startsWith('atlas:')) {
-      atlasIdx = Number(base.slice(6)) || 0;
-      base = 'atlas';
+    if (base.includes(':')) {
+      let parts = base.split(':');
+      base = parts[0];
+      atlasIdx = Number(parts[1]) || 0;
     }
     return {
       archKey: key,
@@ -131,8 +145,8 @@ window.WS_RENDERER = (() => {
     targetCtx.scale(facing, 1);
     targetCtx.filter = buildFilterString(spec.hue, spec.sat, spec.br, isBg);
 
-    if (sheet.isAtlas) {
-      let col = spec.atlasIdx % 4, row = Math.floor(spec.atlasIdx / 4);
+    if (sheet.cols > 1 && spec.atlasIdx >= 0) {
+      let col = spec.atlasIdx % sheet.cols, row = Math.floor(spec.atlasIdx / sheet.cols);
       targetCtx.drawImage(rec.img, col * 256, row * 256, 256, 256, -cellPx / 2, -cellPx, cellPx, cellPx);
     } else if (sheet.frames > 1) {
       let fw = rec.img.width / sheet.frames;
